@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://psevdogroup.github.io/sitemap.xml
+Sitemap: https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/sitemap.xml
