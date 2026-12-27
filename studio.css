@@ -11,3 +11,6 @@
 
 /* FreeRide: distinguish the game and project type at a glance. */
 .project-identity{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin:0 0 12px}.project-identity>span{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border:1px solid #ffffff24;border-radius:7px;line-height:1.35}.project-identity .identity-label{font-size:.72rem;font-weight:650;color:#d2cbdc}.project-game{background:#80ff000c;border-color:#80ff0040!important}.project-game strong{font-size:1rem;color:#b5ff77;font-weight:800}.project-type{background:#a020f016;border-color:#c05af650!important}.project-type strong{font-size:.93rem;color:#e1b4ff;font-weight:800}.project .freeride-title span{color:#b5ff77}.project-copy .project-identity{margin-top:0}@media(max-width:520px){.project-identity{gap:6px}.project-identity>span{padding:5px 9px}.project-game strong{font-size:.95rem}}
+
+/* Keep release metadata secondary to the game and mod identity. */
+.freeride-release-info{border-top:1px solid #ffffff14;padding-top:10px;margin-top:2px;color:#aaa6b5;font-size:.78rem;line-height:1.5}.project .freeride-release-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 3px;color:#c4c0ce;font-size:.78rem;font-weight:600}.project .freeride-release-note{font-size:.78rem;color:#aaa6b5;margin:0}
