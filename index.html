@@ -76,26 +76,43 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--m
   .primary:hover { transform: none; }
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="brand.svg">
+<style>
+body{background:radial-gradient(ellipse at 12% 0%,#211135 0,transparent 34rem),radial-gradient(ellipse at 100% 75%,#10200e 0,transparent 30rem),#080810}
+main,header,footer{width:min(1160px,calc(100% - 56px))}
+header{padding:16px 0;gap:22px}header strong{display:flex;align-items:center;gap:10px;font-size:1.25rem;letter-spacing:-.045em;line-height:1}header img{width:37px;height:37px}
+header a{border:1px solid #513960;border-radius:8px;padding:7px 13px;color:white}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:290px;display:flex;flex-direction:column;justify-content:center;padding-right:36%}
+.hero::after{content:"";position:absolute;z-index:-1;right:4%;top:50%;width:29%;aspect-ratio:1;background:url("brand.svg") center/contain no-repeat;transform:translateY(-50%);filter:drop-shadow(0 0 26px #a020f040)}
+.hero h1{font-size:clamp(2.2rem,6vw,4.7rem);overflow-wrap:anywhere}
+.hero .eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;margin-bottom:15px}
+.project{display:grid;grid-template-columns:1fr minmax(240px,32%);gap:28px;align-items:center}
+.project-art{position:relative;min-height:240px;border-radius:14px;overflow:hidden;background:linear-gradient(0deg,#0b0915a0,transparent 65%),url("forest-hero.svg") center/cover;border:1px solid #513960;align-self:stretch}
+.project-art span{position:absolute;bottom:9px;right:12px;color:#e0dcea;font-size:.7rem}
+.project .project-tag{display:inline-block;color:var(--accent);font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px}
+footer{display:flex;align-items:center;gap:15px;flex-wrap:wrap}footer img{width:30px;height:30px}footer p{margin:0;flex:1}
+@media(max-width:760px){main,header,footer{width:calc(100% - 32px)}.hero{padding:28px 20px;min-height:0}.hero::after{opacity:.18;right:0;width:38%;top:50%}.project{grid-template-columns:1fr;gap:20px}.project-art{min-height:185px;grid-row:1}}
+</style>
 </head>
 <body>
-<header><strong><span class="brand-first">Psevdo</span><span class="brand-second">Group</span></strong><a href="https://github.com/PsevdoGroup">GitHub profile</a></header>
+<header><strong><img src="brand.svg" alt="" width="37" height="37"><span class="brand-first">Psevdo</span><span class="brand-second">Group</span></strong><a href="https://github.com/PsevdoGroup">GitHub profile</a></header>
 <main>
-<div class="hero">
+<div class="hero"><div class="eyebrow">Independent game modding</div>
 <h1><span class="brand-first">Psevdo</span><span class="brand-second">Group</span></h1>
 <p class="lead">Game modding projects, downloads and documentation.</p>
 <p lang="ru">Игровые модификации, загрузки и документация проектов PsevdoGroup.</p>
 </div>
 <section aria-labelledby="projects">
 <h2 id="projects">Projects / Проекты</h2>
-<article class="project">
+<article class="project"><div class="project-copy"><span class="project-tag">The Forest · Windows x64 · Free mod</span>
 <h3>FreeRide — The Forest Zipline Mod</h3>
 <p>Free zipline mod for the original The Forest 1.11b on Windows. Removes the standard zipline length limit, adds uphill travel and uphill log transportation, with configurable controls and experimental private co-op.</p>
 <p lang="ru">Бесплатный мод на тросы и зиплайны для The Forest: снятие стандартного ограничения длины, подъём по тросу и перевозка брёвен вверх.</p>
 <div class="actions"><a class="primary" href="https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/">English website</a><a href="https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/ru/" lang="ru">Русская версия</a><a href="https://github.com/PsevdoGroup/FreeRide-The-Forest-Zipline-Mod">GitHub</a><a href="https://github.com/PsevdoGroup/FreeRide-The-Forest-Zipline-Mod/releases">Downloads / Скачать</a></div>
 <p class="notice">Current build is a pre-release; full three-player co-op is not yet verified. / Кооперативная версия находится на стадии проверки.</p>
-</article>
+</div><div class="project-art" role="img" aria-label="Concept illustration of a forest zipline"><span>Concept illustration / Иллюстрация</span></div></article>
 </section>
 </main>
-<footer>Independent community projects by PsevdoGroup.</footer>
+<footer><img src="brand.svg" alt="" width="30" height="30"><p>Independent community projects by PsevdoGroup.</p><a href="https://github.com/PsevdoGroup">GitHub</a></footer>
 </body>
 </html>
