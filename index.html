@@ -10,16 +10,78 @@
 <meta property="og:title" content="PsevdoGroup — FreeRide &amp; Game Modding Projects">
 <meta property="og:description" content="Official project links, downloads and documentation.">
 <meta property="og:url" content="https://psevdogroup.github.io/">
-<meta name="theme-color" content="#111914">
+<meta name="theme-color" content="#05050d">
 <style>
-:root{color-scheme:dark;--bg:#111914;--panel:#1a2820;--ink:#f2f6ef;--muted:#bbc9bd;--accent:#d0ee94;--line:#3b4d3e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main,header,footer{width:min(880px,calc(100% - 40px));margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid white;outline-offset:4px}h1,h2,h3{line-height:1.18}h1{font-size:clamp(2.2rem,7vw,3.8rem);letter-spacing:-.04em;margin:12px 0}h2{font-size:1.55rem;margin-top:0}h3{margin-top:0}.hero{padding:48px 0 28px}.lead{color:var(--muted);font-size:1.1rem}.project{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:28px}.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.primary{background:var(--accent);color:#142017;padding:10px 16px;border-radius:7px;font-weight:700;text-decoration:none}p{max-width:75ch}.notice{color:var(--muted);font-size:.9rem}footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:.9rem}
+:root {
+  color-scheme: dark;
+  --bg: #05050d;
+  --panel: #100e1c;
+  --ink: #ffffff;
+  --muted: #c7c5d4;
+  --accent: #80ff00;
+  --purple: #a020f0;
+  --purple-light: #d29aff;
+  --line: #30243e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 0% 0%, #a020f01c, transparent 38rem),
+    radial-gradient(ellipse at 100% 22%, #80ff0012, transparent 32rem), var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+main, header, footer { width: min(1080px, calc(100% - 48px)); margin: auto; }
+header { padding: 24px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+header strong { font-size: 1.14rem; letter-spacing: -.04em; }
+header a { color: var(--muted); font-weight: 600; text-decoration: none; }
+.brand-first { color: var(--accent); }
+.brand-second { color: var(--purple-light); }
+a { color: var(--accent); text-underline-offset: .22em; transition: color .18s ease, box-shadow .18s ease, transform .18s ease; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 3px solid white; outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.18; }
+h1 { font-size: clamp(2.25rem, 8vw, 4.75rem); letter-spacing: -.055em; margin: 0 0 16px; font-weight: 850; }
+h1 .brand-first { color: var(--accent); }
+h1 .brand-second { color: #c050ff; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 20px; letter-spacing: -.035em; color: var(--purple-light); }
+h2::before { content: ""; display: inline-block; width: 4px; height: .83em; border-radius: 3px; margin-right: 12px; background: var(--purple); }
+h3 { margin: 0 0 12px; font-size: clamp(1.25rem, 3vw, 1.75rem); letter-spacing: -.025em; }
+.hero { margin: 30px 0 38px; padding: clamp(24px, 6vw, 64px); border: 1px solid transparent; border-radius: 24px; background: linear-gradient(125deg, #1b102c, #090a13 62%, #111c0b) padding-box, linear-gradient(125deg, #a020f0, #36213e 50%, #80ff00) border-box; box-shadow: 0 12px 50px #0005; }
+.hero p { margin: 8px 0; }
+.hero p[lang="ru"] { color: var(--muted); }
+.lead { color: var(--ink); font-size: 1.15rem; }
+.project { background: linear-gradient(145deg, #171022, var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 4vw, 36px); margin-bottom: 38px; }
+.project h3::before { content: ""; display: block; width: 34px; height: 3px; border-radius: 3px; margin-bottom: 16px; background: linear-gradient(90deg, var(--accent), var(--purple)); }
+.project p { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 26px 0; }
+.actions a:not(.primary) { color: var(--purple-light); font-weight: 600; text-decoration: none; }
+.actions a:not(.primary):hover { color: white; text-decoration: underline; }
+.primary { display: inline-block; background: linear-gradient(135deg, #b0ff55, var(--accent)); color: #101609; padding: 13px 22px; border-radius: 10px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 20px #80ff0029; }
+.primary:hover { color: #101609; transform: translateY(-2px); box-shadow: 0 6px 26px #80ff0045; }
+p { max-width: 75ch; }
+.notice { color: var(--muted); font-size: .9rem; border-left: 3px solid var(--purple-light); padding: 12px 16px; background: #a020f012; border-radius: 0 9px 9px 0; margin-bottom: 0; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: .9rem; }
+::selection { color: white; background: #7924b7; }
+@media (max-width: 600px) {
+  main, header, footer { width: calc(100% - 32px); }
+  header { gap: 12px; padding: 18px 0; flex-wrap: wrap; }
+  .hero { margin-top: 20px; padding: 30px 18px; border-radius: 18px; }
+  .primary { width: 100%; text-align: center; }
+  .actions { gap: 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .primary:hover { transform: none; }
+}
 </style>
 </head>
 <body>
-<header><strong>PsevdoGroup</strong><a href="https://github.com/PsevdoGroup">GitHub profile</a></header>
+<header><strong><span class="brand-first">Psevdo</span><span class="brand-second">Group</span></strong><a href="https://github.com/PsevdoGroup">GitHub profile</a></header>
 <main>
 <div class="hero">
-<h1>PsevdoGroup</h1>
+<h1><span class="brand-first">Psevdo</span><span class="brand-second">Group</span></h1>
 <p class="lead">Game modding projects, downloads and documentation.</p>
 <p lang="ru">Игровые модификации, загрузки и документация проектов PsevdoGroup.</p>
 </div>
