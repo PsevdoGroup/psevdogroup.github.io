@@ -8,9 +8,9 @@ Independent software, games and game mods. / Независимые програ
 
 ### FreeRide — The Forest Zipline Mod
 
-Free mod for the original The Forest 1.11b on Windows x64: longer ziplines, uphill travel, log transportation, configurable controls and Smart Rope Cost (maximum 12 ropes for new ziplines). Client travel and cargo were tested in a three-player session on the preceding build; the latest long-construction fix remains experimental.
+Free mod for the original The Forest 1.11b on Windows x64: longer ground and tree ziplines, uphill travel, uphill log transportation, F8 settings and Smart Rope Cost (maximum one rope for a new zipline). The current single-player build has been tested, including log delivery on a previously failing 530.8 m tree-to-tree line. Co-op on this build remains unverified; a new graphical installer is being validated.
 
-Бесплатный мод на длинные тросы, подъём по зиплайнам и перевозку брёвен. Smart Rope Cost — максимум 12 верёвок для новых зиплайнов. Подъём клиента и перевозка брёвен проверены в сессии втроём на предыдущей сборке; последнее исправление строительства остаётся экспериментальным.
+Бесплатный мод на длинные наземные тросы и тросы между деревьями, подъём и перевозку брёвен вверх, настройки F8. Smart Rope Cost ограничивает стоимость нового троса максимум одной верёвкой. Текущая одиночная сборка проверена, в том числе перевозка бревна по ранее проблемному тросу длиной 530,8 м. Кооператив на этой сборке ещё не проверялся; новый графический установщик проходит проверку.
 
 [English website](https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/) · [Русская версия](https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/ru/) · [Repository](https://github.com/PsevdoGroup/FreeRide-The-Forest-Zipline-Mod) · [Releases / Скачать](https://github.com/PsevdoGroup/FreeRide-The-Forest-Zipline-Mod/releases)
 
