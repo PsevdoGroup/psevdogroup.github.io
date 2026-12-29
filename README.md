@@ -4,6 +4,8 @@ Independent software, games and game mods. / Независимые програ
 
 **Official website / Официальный сайт:** [English](https://psevdogroup.github.io/en/) · [Русский](https://psevdogroup.github.io/)
 
+[Privacy / Конфиденциальность](PRIVACY.md)
+
 ## Published projects / Опубликовано
 
 ### FreeRide — The Forest Zipline Mod
