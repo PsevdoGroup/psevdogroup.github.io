@@ -252,3 +252,10 @@ html{scrollbar-gutter:stable}
 @supports not (scrollbar-gutter:stable){html{overflow-y:scroll}}
 /* Keep keyboard focus clear of the viewport edge. */
 .studio-site :is(.project-stack article,.development-entry,.support-section,[id^="support-"]){scroll-margin-top:24px}
+
+/* Approved header details from the editorial concept; no other theme changes. */
+.studio-site .header .language-switch{border:0;border-radius:0;background:transparent}
+.studio-site .header .language-switch a[aria-current]{background:transparent;color:var(--ink);box-shadow:none;text-decoration:underline;text-decoration-color:var(--purple);text-underline-offset:5px}
+.studio-site .header .github{border-color:#34303f;border-radius:100px;background:transparent;color:var(--ink);box-shadow:none;padding-inline:20px}
+.studio-site .header .github:hover{background:#211b2b;border-color:var(--purple)}
+@media(max-width:460px){.studio-site .header .github{padding-inline:10px}}
