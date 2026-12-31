@@ -1,5 +1,5 @@
 /* PsevdoGroup: shared layout and visual system, scoped to the studio pages. */
-.studio-site{--bg:#0b0b13;--panel:#161420;--ink:#f7f5fa;--muted:#c7c2d0;--accent:#a1ed50;--purple:#d3a0f4;--line:#393244;--surface:#14121e;--soft-line:#312b3d;--page-width:1160px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 0 0,#21172e 0,transparent 30rem),radial-gradient(ellipse at 100% 20%,#142016 0,transparent 30rem),var(--bg);font-size:16px;line-height:1.6}
+.studio-site{--bg:#090910;--panel:#191526;--ink:#fcfaff;--muted:#d0cbd9;--accent:#80ff00;--purple:#c866ff;--line:#483653;--surface:#191423;--soft-line:#3b304a;--page-width:1160px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 0 0,#301640 0,transparent 33rem),radial-gradient(ellipse at 100% 20%,#1d3213 0,transparent 34rem),var(--bg);font-size:16px;line-height:1.6}
 .studio-site :is(header,main,footer){width:min(var(--page-width),calc(100% - 48px));margin-inline:auto}
 .studio-site main{flex:1;min-width:0;padding:0 0 44px}
 .studio-site h1,.studio-site h2,.studio-site h3{line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere}
@@ -12,16 +12,16 @@
 .studio-site .header .site-nav{grid-area:nav;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:auto;min-width:0;margin:0;padding:0;gap:4px;background:none;border:0;border-radius:0}
 .studio-site .header .site-nav a{display:flex;align-items:center;min-height:42px;padding:9px 10px;border:1px solid transparent;border-radius:8px;font-size:.86rem;font-weight:650;line-height:1.35;color:var(--muted);white-space:nowrap;box-shadow:none;text-decoration:none}
 .studio-site .header .site-nav a:hover{color:var(--ink);background:#ffffff08}
-.studio-site .header .site-nav a[aria-current]{color:#dbfbb9;background:#a1ed5010;border-color:#a1ed5042}
+.studio-site .header .site-nav a[aria-current]{color:#bbff75;background:#80ff0015;border-color:#80ff0060}
 .studio-site .language-switch{padding:2px;border-color:var(--soft-line);border-radius:8px}
 .studio-site .language-switch a{min-width:34px;min-height:38px;font-size:.78rem}
 .studio-site .language-switch a[aria-current]{background:#352741;color:#fff}
 .studio-site .button{min-height:44px;padding:10px 15px;border-radius:9px;font-size:.91rem;line-height:1.4;white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere}
 .studio-site .header .github{font-size:.82rem;padding:9px 11px;white-space:nowrap}
-.studio-site .primary{background:#a1ed50;border-color:#a1ed50;color:#15200b;box-shadow:none}
-.studio-site .primary:hover{color:#15200b;background:#baf77c;transform:none}
-.studio-site .secondary{background:#1b1725;color:#eee8f5;border-color:#51445f}
-.studio-site .secondary:hover{background:#292134;border-color:#b88bd5}
+.studio-site .primary{background:linear-gradient(125deg,#a8ff46,#80ff00);border-color:#80ff00;color:#142009;box-shadow:0 4px 18px #80ff0022}
+.studio-site .primary:hover{color:#142009;background:#b7ff67;transform:none}
+.studio-site .secondary{background:#24172f;color:#f3e7ff;border-color:#754798}
+.studio-site .secondary:hover{background:#332044;border-color:#c866ff}
 .studio-site .hero{margin:28px 0 32px;padding:clamp(24px,4vw,48px);gap:24px;border-radius:18px;min-height:0}
 .studio-site .hero h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.08;letter-spacing:-.055em;margin:0 0 16px}
 .studio-site .hero .tagline{font-size:clamp(1.05rem,2vw,1.35rem);margin-bottom:10px;font-weight:650}
@@ -38,10 +38,10 @@
 .studio-site .section-tile p{margin:0 0 16px}
 .studio-site .section-tile .actions{margin:auto 0 0;gap:8px}
 .studio-site .home-grid .section-tile{position:relative;min-height:172px;overflow:hidden}
-.studio-site .home-grid .section-tile.featured{border-color:#526243;background:linear-gradient(120deg,#1d2419,#15151e 75%)}
-.studio-site .home-grid .section-tile.featured:nth-child(2){border-color:#514060;background:linear-gradient(120deg,#221a2d,#15151e 75%)}
-.studio-site .home-grid .tile-kicker{font-size:.78rem;font-weight:700;letter-spacing:.025em;color:#d4cddd;margin:0 0 12px}
-.studio-site .home-grid .tile-link{color:#e7f9d5;text-decoration:none;font-size:.92rem;font-weight:700;display:inline-flex;align-items:center;min-height:44px;gap:6px;align-self:flex-start;margin-top:auto}
+.studio-site .home-grid .section-tile.featured{border-color:#608e35;background:linear-gradient(120deg,#253b16,#191c21 75%)}
+.studio-site .home-grid .section-tile.featured:nth-child(2){border-color:#8052a5;background:linear-gradient(120deg,#352044,#1a1626 75%)}
+.studio-site .home-grid .tile-kicker{font-size:.78rem;font-weight:700;letter-spacing:.025em;color:#dcd3e7;margin:0 0 12px}
+.studio-site .home-grid .tile-link{color:#acff60;text-decoration:none;font-size:.92rem;font-weight:700;display:inline-flex;align-items:center;min-height:44px;gap:6px;align-self:flex-start;margin-top:auto}
 .studio-site .home-grid .tile-link:after{content:"";position:absolute;inset:0}
 .studio-site .home-grid .section-tile:focus-within,.studio-site .home-grid .section-tile:hover{border-color:#a1ed5080}
 .studio-site .home-grid .section-tile:focus-within{outline:2px solid #e1b4ff;outline-offset:3px}
@@ -49,8 +49,8 @@
 .studio-site .home-grid .tile-link:hover{text-decoration:underline}
 .studio-site .catalog-tabs{gap:8px;margin:0 0 24px;padding:0 0 12px;border-color:var(--soft-line)}
 .studio-site .catalog-tabs a{min-height:46px;font-size:.93rem;padding:10px 15px}
-.studio-site .catalog-tabs a[aria-selected="true"]{color:#d8fbb5;border-color:#a1ed5070;background:#a1ed5010}
-.studio-site .catalog-tabs a[data-catalog-tab="development"][aria-selected="true"]{color:#ecd3fb;border-color:#c995e475;background:#c995e414}
+.studio-site .catalog-tabs a[aria-selected="true"]{color:#bdff79;border-color:#80ff0099;background:#80ff001a}
+.studio-site .catalog-tabs a[data-catalog-tab="development"][aria-selected="true"]{color:#f0c7ff;border-color:#c866ff99;background:#c866ff1c}
 .studio-site .catalog-tabs .count{display:inline-block;font-size:.78rem;color:inherit}
 .studio-site .catalog-group{margin-bottom:0}
 .studio-site .group-heading{margin:0 0 16px;gap:10px}
@@ -106,3 +106,16 @@
 
 /* Match the app title hierarchy and maintain consistent focus/brand controls. */
 .studio-site .neposeda-card h2 span{color:#c9f49c}.studio-site .header .language-switch a{min-height:44px}.studio-site .header .language-switch{flex:none}.studio-site .section-tile .actions .button{align-self:flex-start}.studio-site .catalog-group:focus-visible{outline:2px solid #d3a0f4;outline-offset:4px}.studio-site .header .site-nav a[aria-current]:hover{color:#e6ffd0;background:#a1ed501c}
+
+/* Restore the brand's luminous accents while preserving the reviewed layout. */
+.studio-site .hero:not(.neposeda-page .hero){background:radial-gradient(ellipse at 88% 55%,#263d194d,transparent 48%) padding-box,linear-gradient(115deg,#231231,#101019 58%,#152412) padding-box,linear-gradient(125deg,#b34aff,#5a336c 52%,#80d82f) border-box;border:1px solid transparent;box-shadow:0 8px 36px #00000028}
+.studio-site:not(.neposeda-page) .hero-logo img{width:min(100%,260px);mask-image:radial-gradient(ellipse at center,black 58%,#000f 64%,transparent 77%)}
+.studio-site .brand b:first-child,.studio-site:not(.neposeda-page) .hero h1 span:first-child{color:#80ff00}.studio-site .brand b:last-child,.studio-site:not(.neposeda-page) .hero h1 span:last-child{color:#c866ff}
+.studio-site .section-intro{position:relative}.studio-site .section-intro:after{content:"";position:absolute;bottom:-1px;left:0;width:72px;height:2px;background:linear-gradient(90deg,#80ff00,#c866ff);border-radius:2px}
+.studio-site .home-grid .section-tile.featured:first-child .tile-kicker{color:#bbff7c}.studio-site .home-grid .section-tile.featured:nth-child(2) .tile-kicker,.studio-site .home-grid .section-tile.featured:nth-child(2) .tile-link{color:#e2b4ff}.studio-site .home-grid .section-tile:not(.featured) .tile-link{color:#e0b0ff}
+.studio-site .home-grid .section-tile.featured:after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,#80ff00,transparent 75%);pointer-events:none}.studio-site .home-grid .section-tile.featured:nth-child(2):after{background:linear-gradient(90deg,#c866ff,transparent 75%)}
+.studio-site .project{background:linear-gradient(125deg,#21182e,#15131e 72%);border-color:#51405e}.studio-site .project.neposeda-card{background:linear-gradient(125deg,#1b2c21,#15151e 72%);border-color:#42634c}.studio-site .development-entry{background:linear-gradient(140deg,#231831,#161321);border-color:#57386b}.studio-site .development-entry h3{color:#ecd4ff}
+.studio-site .news-item{border-left:3px solid #c866ff}.studio-site .news-meta span{color:#e1b4ff}.studio-site .support-section .section-tile{background:linear-gradient(135deg,#21182c,#17141f)}.studio-site .support-section .section-tile:nth-child(2){background:linear-gradient(135deg,#1b2b21,#17141f);border-color:#42634c}
+.studio-site .footer-links a:hover{color:#b6ff6b}.studio-site.neposeda-page .primary{background:linear-gradient(125deg,#ddffb0,#b8f17d);border-color:#c9f49c;box-shadow:0 4px 18px #a6e46c18}.studio-site.neposeda-page .hero{background:radial-gradient(ellipse at top right,#286547,#081c19 72%);border-color:#568d65}
+@media(max-width:560px){.studio-site:not(.neposeda-page) .hero-logo img{width:145px}.studio-site .home-grid .section-tile.featured:after{left:18px;right:18px}}
+@media(prefers-reduced-motion:no-preference){.studio-site .home-grid .section-tile{transition:border-color .18s,background-color .18s,box-shadow .18s}.studio-site .home-grid .section-tile:hover{box-shadow:0 8px 24px #0003}}
