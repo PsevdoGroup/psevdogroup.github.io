@@ -224,3 +224,25 @@
 @media(max-width:350px){
   .studio-site .catalog-tabs a{font-size:.77rem;gap:4px;padding-inline:5px}
 }
+
+/* Desktop refinement: widen the shared grid without stretching reading lines. */
+@media(min-width:1440px){
+  .studio-site{--page-width:clamp(1160px,82vw,1360px);--space-grid:24px;--space-card:28px}
+  .studio-site .header .site-nav a{font-size:.92rem;padding-inline:12px}
+  .studio-site .header .github{font-size:.875rem}
+  .studio-site .project{grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:28px;padding:20px}
+  .studio-site .project-art,.studio-site .neposeda-art{min-height:320px;width:100%;aspect-ratio:16/11}
+  .studio-site .project-copy{padding:8px 12px 8px 0}
+  .studio-site .project-copy>p{max-width:65ch}
+  .studio-site .footer-links a{font-size:.9rem}
+}
+.studio-site .about-grid{gap:var(--space-grid)}
+.studio-site .project-copy .project-identity .identity-label{font-size:.8rem}
+.studio-site .project-copy .specs{font-size:.875rem}
+.studio-site .project .freeride-release-meta,.studio-site .project .freeride-release-note{font-size:.875rem}
+.studio-site .support-section .section-content{max-width:76ch}
+@media(min-width:1000px){
+  .studio-site .news-feed .news-item{display:grid;grid-template-columns:minmax(140px, .19fr) minmax(0, 1fr);column-gap:24px;align-items:start}
+  .studio-site .news-item .news-meta{flex-direction:column;align-items:flex-start;gap:8px;margin:2px 0 0}
+  .studio-site .news-copy p{max-width:78ch}
+}
