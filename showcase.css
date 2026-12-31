@@ -85,3 +85,15 @@
   .studio-site.home-page .showcase-art{padding:16px}
   .studio-site.home-page .home-secondary a{padding:8px 0}
 }
+
+/* Optical balance on full-width desktop displays. */
+@media(min-width:1440px){
+  .studio-site.home-page .showcase-grid{gap:var(--space-grid)}
+  .studio-site.home-page .showcase-art{aspect-ratio:2.45}
+  .studio-site.home-page .hero{padding:40px 48px;gap:32px}
+  .studio-site.home-page .hero-logo img{width:min(100%,280px)}
+  .studio-site.home-page .showcase-art.apps-art img{width:clamp(112px,10vw,148px)}
+}
+.studio-site.home-page .showcase-art.apps-art img{justify-self:end}
+.studio-site.home-page .home-secondary a{padding-right:var(--space-card)}
+@media(max-width:720px){.studio-site.home-page .home-secondary a{padding-right:0}}
