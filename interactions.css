@@ -1,0 +1,40 @@
+/* Optional interaction layer. Existing desktop layout and palette are unchanged. */
+.studio-site .nav-toggle{display:none}
+.studio-site .header.nav-enhanced .site-nav[hidden]{display:none!important}
+@media(max-width:720px){
+  .studio-site .header.nav-enhanced{grid-template-areas:"brand tools" "toggle toggle" "nav nav"}
+  .studio-site .header.nav-enhanced .nav-toggle{grid-area:toggle;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;text-align:left}
+  .studio-site .nav-toggle:focus-visible{outline:2px solid #e1b4ff;outline-offset:3px}
+  .studio-site .nav-toggle-icon{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px}
+  .studio-site .nav-toggle[aria-expanded="true"] .nav-toggle-icon{transform:rotate(225deg);margin-top:5px}
+  .studio-site .header.nav-enhanced .site-nav{display:grid;grid-template-columns:1fr;gap:4px;padding-top:8px}
+  .studio-site .header.nav-enhanced .site-nav a{justify-content:flex-start;padding-inline:12px;font-size:.95rem;min-height:44px}
+}
+@media(max-width:350px){.studio-site .header.nav-enhanced{grid-template-areas:"brand" "tools" "toggle" "nav"}}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .studio-site main{view-transition-name:studio-content}
+  .studio-site .header{view-transition-name:studio-header}
+  ::view-transition-group(root),::view-transition-group(studio-header),::view-transition-group(studio-content){animation:none}
+  ::view-transition-old(root),::view-transition-old(studio-header){display:none}
+  ::view-transition-new(root),::view-transition-new(studio-header){animation:none}
+  ::view-transition-old(studio-content){animation:studio-exit 100ms ease-out both;mix-blend-mode:normal}
+  ::view-transition-new(studio-content){animation:studio-enter 180ms ease-out both;mix-blend-mode:normal}
+  @keyframes studio-exit{to{opacity:0}}
+  @keyframes studio-enter{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .studio-site :is(.site-nav a,.catalog-tabs a,.button,.nav-toggle){transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,box-shadow 160ms ease,transform 120ms ease}
+  .studio-site .nav-toggle-icon{transition:transform 160ms ease}
+  @media(max-width:720px){.studio-site .header.nav-enhanced .site-nav:not([hidden]){animation:studio-menu-in 160ms ease-out both}}
+  @keyframes studio-menu-in{from{opacity:.6;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .studio-site .catalog-group[data-tab-enter]:not([hidden]){animation:studio-enter 180ms ease-out both}
+  .studio-site :is(.showcase-cta span,.home-secondary .arrow){display:inline-block;transition:transform 180ms ease}
+  @media(hover:hover) and (pointer:fine){
+    .studio-site .showcase-card:hover .showcase-cta span,.studio-site .home-secondary a:hover .arrow{transform:translateX(4px)}
+  }
+  .studio-site :is(.button,.nav-toggle,.catalog-tabs a):active{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  html{scroll-behavior:auto}
+  .studio-site *, .studio-site *::before,.studio-site *::after{animation:none!important;transition:none!important}
+}
