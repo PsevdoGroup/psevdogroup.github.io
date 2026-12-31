@@ -19,13 +19,19 @@
     const target=document.getElementById(id);
     return Math.max(0,panels.findIndex(p=>p===target||p.contains(target)));
   };
+  let selected=-1;
   function select(index){
+    if(index===selected)return;
+    const animate=selected>=0;
     tabs.forEach((tab,i)=>{
       const active=i===index;
       tab.setAttribute('aria-selected',String(active));
       tab.tabIndex=active?0:-1;
+      panels[i].removeAttribute('data-tab-enter');
       panels[i].hidden=!active;
+      if(active&&animate)panels[i].setAttribute('data-tab-enter','');
     });
+    selected=index;
   }
   function activate(index,focus){
     select(index);
