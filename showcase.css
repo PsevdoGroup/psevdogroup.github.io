@@ -56,3 +56,32 @@
   .studio-site.home-page .showcase-art{aspect-ratio:16/7}
   .studio-site.home-page .home-secondary{padding-top:12px}
 }
+
+/* Optical alignment: preserve the approved composition and brand. */
+.studio-site.home-page .hero{padding:clamp(24px,3vw,40px);gap:24px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.studio-site.home-page .hero-logo img{width:min(100%,260px)}
+.studio-site.home-page .hero .tagline{max-width:none;font-size:clamp(1.1rem,1.9vw,1.4rem);text-wrap:wrap}
+.studio-site.home-page .hero .description{max-width:55ch}
+.studio-site.home-page .showcase-grid{grid-auto-rows:1fr}
+.studio-site.home-page .showcase-art{padding:24px;min-height:min-content}
+.studio-site.home-page .showcase-art .art-title,.studio-site.home-page .app-art-title{font-size:clamp(1.55rem,3.8vw,3.1rem);line-height:1.04;letter-spacing:-.045em;min-width:0;overflow-wrap:anywhere}
+.studio-site.home-page .showcase-art.apps-art{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+.studio-site.home-page .showcase-art.apps-art img{align-self:center;width:clamp(64px,9vw,112px)}
+.studio-site.home-page .showcase-copy .showcase-meta{font-size:.875rem;line-height:1.5;font-weight:600;margin:0 0 8px}
+.studio-site.home-page .showcase-copy h3{margin:0 0 8px}
+.studio-site.home-page .showcase-copy p:not(.showcase-meta){margin:0 0 16px}
+.studio-site.home-page .showcase-cta{font-size:.95rem;line-height:1.4}
+.studio-site.home-page .home-secondary a{padding:8px var(--space-card);min-width:0}
+.studio-site.home-page .home-secondary a small{font-size:.92rem}
+@media(min-width:721px) and (max-width:960px){
+  .studio-site.home-page .hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:24px;gap:20px}
+  .studio-site.home-page .showcase-art{padding:20px}
+}
+@media(max-width:720px){
+  .studio-site.home-page .hero{grid-template-columns:1fr;gap:16px;text-align:center;padding:24px 16px}
+  .studio-site.home-page .hero-logo img{width:136px}
+  .studio-site.home-page .hero .tagline,.studio-site.home-page .hero .description{margin-inline:auto}
+  .studio-site.home-page .showcase-grid{grid-auto-rows:auto}
+  .studio-site.home-page .showcase-art{padding:16px}
+  .studio-site.home-page .home-secondary a{padding:8px 0}
+}
