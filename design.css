@@ -246,3 +246,9 @@
   .studio-site .news-item .news-meta{flex-direction:column;align-items:flex-start;gap:8px;margin:2px 0 0}
   .studio-site .news-copy p{max-width:78ch}
 }
+
+/* Keep the same horizontal grid on short and scrollable pages. */
+html{scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){html{overflow-y:scroll}}
+/* Keep keyboard focus clear of the viewport edge. */
+.studio-site :is(.project-stack article,.development-entry,.support-section,[id^="support-"]){scroll-margin-top:24px}

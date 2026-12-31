@@ -97,3 +97,14 @@
 .studio-site.home-page .showcase-art.apps-art img{justify-self:end}
 .studio-site.home-page .home-secondary a{padding-right:var(--space-card)}
 @media(max-width:720px){.studio-site.home-page .home-secondary a{padding-right:0}}
+
+/* Fit the primary destinations comfortably on desktop screens of modest height.
+   Do not scale down text or touch the existing colors and illustration assets. */
+@media(min-width:1121px) and (max-height:1000px){
+  .studio-site.home-page .hero{padding-block:28px;margin-bottom:24px}
+  .studio-site.home-page .hero-logo img{width:min(100%,240px)}
+  .studio-site.home-page .showcase-art{aspect-ratio:2.6}
+  .studio-site.home-page .showcase-copy{padding-block:24px}
+  .studio-site.home-page .showcase-copy p:not(.showcase-meta){margin-bottom:12px}
+  .studio-site.home-page .home-secondary{margin-top:24px;padding-top:16px}
+}
