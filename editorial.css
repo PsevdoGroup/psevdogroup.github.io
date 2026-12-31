@@ -20,7 +20,7 @@
 .studio-next .section-intro{margin:clamp(36px,5vw,68px) 0 32px;padding-bottom:28px;border-color:var(--line)}
 .studio-next .section-intro h1{font-size:clamp(2.4rem,4.7vw,4.5rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 16px}
 .studio-next .section-intro p{font-size:1.05rem}
-.studio-next .catalog-tabs{gap:24px;padding-bottom:0;margin:0 0 32px;border-bottom:1px solid var(--line)}
+.studio-next .catalog-tabs,.studio-next .catalog-tabs[role="tablist"]{gap:24px;padding-bottom:0;margin:0 0 32px;border-bottom:1px solid var(--line)}
 .studio-next .catalog-tabs a{border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;padding:12px 0;color:var(--muted);box-shadow:none}
 .studio-next .catalog-tabs a[aria-selected="true"]{background:transparent;border-color:var(--accent);color:var(--accent)}
 .studio-next .catalog-tabs a[data-catalog-tab="development"][aria-selected="true"]{background:transparent;border-color:var(--purple);color:#e1b4ff}
@@ -58,7 +58,7 @@
 .studio-next.neposeda-page .neposeda-features{gap:var(--space-grid)}
 .studio-next footer{padding:24px 0 32px;gap:16px 24px;border-color:var(--line)}
 /* New homepage: open editorial masthead, product-first portfolio. */
-.studio-next .studio-intro{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:32px;padding:clamp(44px,6vw,90px) 0 clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}
+.studio-next .studio-intro{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:32px;padding:clamp(36px,4vw,64px) 0 clamp(36px,4vw,56px);border-bottom:1px solid var(--line)}
 .studio-next .intro-label{margin:0 0 16px;font-size:.85rem;font-weight:650;letter-spacing:.045em;color:var(--muted)}
 .studio-next .studio-intro h1{font-size:clamp(2.7rem,5.1vw,5.2rem);letter-spacing:-.06em;line-height:1.04;margin:0 0 24px;font-weight:800;overflow-wrap:normal}
 .studio-next .studio-intro h1 span{display:block;color:var(--accent)}
@@ -66,7 +66,7 @@
 .studio-next .studio-intro .intro-description{font-size:clamp(1rem,1.4vw,1.2rem);max-width:48ch;margin:0 0 28px}
 .studio-next .intro-action{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;border-bottom:1px solid var(--accent)}
 .studio-next .intro-action:hover{color:var(--accent)}
-.studio-next .intro-mark{display:grid;place-items:center;min-width:0;background:radial-gradient(ellipse at center,#241433 0%,transparent 67%);aspect-ratio:1.1}
+.studio-next .intro-mark{display:grid;place-items:center;min-width:0;background:radial-gradient(ellipse at center,#241433 0%,transparent 67%);aspect-ratio:1.45}
 .studio-next .intro-mark img{width:min(100%,360px);height:auto;display:block;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at center,#000 58%,transparent 77%)}
 .studio-next .portfolio{padding-top:36px}
 .studio-next .portfolio-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 24px}
@@ -97,3 +97,10 @@
 @media(max-width:720px){.studio-next .studio-intro{grid-template-columns:1fr;padding:32px 0;gap:20px}.studio-next .intro-mark{grid-row:1;aspect-ratio:auto;justify-content:start}.studio-next .intro-mark img{width:144px}.studio-next .studio-intro h1{font-size:clamp(2.2rem,8vw,3.8rem);letter-spacing:-.045em}.studio-next .portfolio-grid,.studio-next .studio-links,.studio-next .about-grid{grid-template-columns:1fr}.studio-next .portfolio-grid{gap:32px}.studio-next .header.nav-enhanced .site-nav a[aria-current]{border-bottom:0}.studio-next .header.nav-enhanced .site-nav a[aria-current]::after{inset:10px auto 10px 0;width:2px;height:auto}.studio-next .portfolio-heading{gap:8px}.studio-next .studio-links{gap:8px}.studio-next .portfolio-image.app img{width:112px}.studio-next .support-section{margin-top:32px}.studio-next .catalog-tabs{gap:16px}}
 @media(max-width:460px){.studio-site.studio-next{--gutter:16px}.studio-next .header{padding-block:12px}.studio-next .header .github{padding-inline:10px}.studio-next .catalog-tabs{gap:8px}.studio-next .catalog-tabs a{padding:10px 4px}.studio-next .project-copy .actions{width:100%}.studio-next .support-section .section-grid{grid-template-columns:1fr}.studio-next .portfolio-title{font-size:1.7rem}.studio-next .intro-mark img{width:120px}.studio-next .studio-intro h1{overflow-wrap:anywhere}}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.studio-next .portfolio-image{transition:filter .2s ease}.studio-next .portfolio-image:hover{filter:brightness(1.1)}.studio-next .portfolio-title .arrow,.studio-next .studio-links .arrow{transition:transform .18s ease}.studio-next .portfolio-title:hover .arrow,.studio-next .studio-links a:hover .arrow{transform:translateX(4px)}}
+
+/* Preserve a compact two-tab layout, including at enlarged text sizes. */
+.studio-next .portfolio-item h3{margin:0}
+.studio-next .catalog-tabs a:focus-visible{outline-offset:3px}
+.studio-next .portfolio-image:focus-visible,.studio-next .portfolio-title:focus-visible{outline:2px solid #e1b4ff;outline-offset:4px}
+@media(max-width:720px){.studio-next .catalog-tabs[role="tablist"]{gap:12px}.studio-next .studio-intro{padding:32px 0}.studio-next .intro-mark{aspect-ratio:auto}}
+@media(max-width:350px){.studio-next .catalog-tabs[role="tablist"]{gap:6px}.studio-next .catalog-tabs a{gap:4px;padding-inline:4px}}
