@@ -43,3 +43,11 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Removed remaining ornamental orbit from the home app art. Project names in development act as links, with understated color on hover. No arrow decorations or new symbols.
 - Progressive scroll-linked motion of existing forest artwork and app icon on supporting desktop engines; static on unsupported browsers, small screens and reduced-motion devices. No third-party runtime.
 - Original identity, facts, destinations and public release status preserved. No deployment.
+
+## Concept 06 — reference-led product explanation
+- Concept 05 passed all three browser engines.
+- Revisited https://i-shpak.ru/practica_event (expressive split headings), https://premixology.ru/ (interactive choices that serve actual product content), https://www.seesaw.website/websites/deeo (contrasting editorial and neutral typography), plus Rebrand Gallery typography and the Shopify design article. These are design principles, not copied layouts or code. Textual source access does not establish exact animation timings or original CSS.
+- Added a lightweight interactive FreeRide explainer using its three already documented capabilities. Original schematic SVG clearly labeled as conceptual; no gameplay footage or fake interface. Buttons show actual explanations, finite motion, keyboard and reduced-motion behavior, static no-JS fallback.
+- Used the real count of 110 ideas as an editorial numeral in the Neposeda composition, paired with the existing app icon. No invented metric, new brand mark, arrow or card frame.
+- Preserved original logo and brand colors; no speculative offerings.
+- Added interaction checks; new screenshot and CI review required. No deployment.

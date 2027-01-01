@@ -166,3 +166,51 @@ button{font:inherit}
 }
 @media(prefers-reduced-motion:reduce){.os-forest::before,.os-app-visual img{transform:none;translate:none}}
 @media(forced-colors:active){.os-lab-project h3{color:CanvasText!important}}
+
+/* Concept 06: typography as imagery, interaction as product explanation.
+   No substitute brand mark, cards, decorative arrows or continuous loops. */
+.os-hero .os-name{font-stretch:normal;letter-spacing:-.079em}
+.os-feature{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,6vw,90px);align-items:center;padding:clamp(32px,5.5vw,86px) var(--gutter);background:#10181a;color:var(--ink);border-top:1px solid #fcfaff20;overflow:hidden}
+.os-feature-copy{min-width:0}
+.os-feature h3{margin:0 0 16px;font-weight:530;font-size:clamp(1.7rem,3.8vw,4rem);line-height:1.04;letter-spacing:-.055em}
+.os-feature-caption{font-size:clamp(.95rem,1.2vw,1.12rem);color:#d2dfd3;margin:0;max-width:40ch}
+.os-feature-options{margin:24px 0 20px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.os-feature-options[hidden]{display:none}
+.os-feature-options button{background:transparent;color:#d2dfd3;border:0;border-bottom:1px solid #ffffff25;text-align:left;min-height:44px;padding:10px 0;cursor:pointer;font-size:clamp(.95rem,1.4vw,1.12rem);width:100%;font-weight:500}
+.os-feature-options button[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.os-feature-options button:hover{color:var(--ink)}
+.os-feature-visual{position:relative;min-width:0;isolation:isolate}
+.os-feature-visual svg{display:block;width:100%;height:auto;overflow:visible}
+.os-feature-visual .os-route{display:none}
+.os-feature[data-mode="long"] .os-route-long,.os-feature[data-mode="up"] .os-route-up,.os-feature[data-mode="logs"] .os-route-logs{display:block}
+.os-feature-note{font-size:.73rem;color:#bacac2;margin:8px 0 0;text-align:right}
+.os-feature [data-mode-caption][hidden]{display:none}
+.os-app .os-app-visual{grid-template-rows:minmax(0,1fr) auto;align-content:center;gap:0;min-height:clamp(280px,35vw,520px)}
+.os-app-visual .os-app-number{position:absolute;inset:auto 0 0;z-index:-1;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-variant-numeric:lining-nums;font-size:clamp(8rem,22vw,27rem);letter-spacing:-.12em;line-height:.75;color:#30563c19;text-align:center;pointer-events:none;white-space:nowrap}
+.os-app-visual img{width:clamp(140px,22vw,300px);grid-row:1}
+.os-app-visual .os-app-number-label{grid-row:2;margin:10px 0 0;font-size:.81rem;font-weight:500;color:#365343;text-align:center;z-index:1}
+.os-app .os-app-copy{max-width:45ch}
+.os-lab-projects{gap:clamp(24px,8vw,120px)}
+@media(max-width:850px){
+ .os-feature{grid-template-columns:minmax(0,1fr);gap:22px}
+ .os-feature-options{margin-block:18px}
+ .os-feature-visual{max-width:680px;width:100%;justify-self:center}
+}
+@media(max-width:720px){
+ .os-hero .os-name{letter-spacing:-.065em}
+ .os-app .os-app-visual{min-height:230px}
+ .os-app-visual img{width:clamp(128px,38vw,180px)}
+ .os-app-visual .os-app-number{font-size:clamp(8rem,35vw,14rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .os-feature-options button{transition:color .18s,border-color .18s}
+ .os-feature.is-changing .os-route{animation:os-diagram-in .4s var(--ease) both}
+ .os-feature.is-changing .os-route .os-carrier{animation:os-travel .85s var(--ease) both;transform-box:fill-box;transform-origin:center}
+ @keyframes os-diagram-in{from{opacity:.35}to{opacity:1}}
+ @keyframes os-travel{from{translate:var(--travel-x,0px) var(--travel-y,0px)}to{translate:0 0}}
+}
+@media(forced-colors:active){
+ .os-app-visual .os-app-number{display:none}
+ .os-feature-options button[aria-pressed="true"]{color:Highlight;border-color:Highlight}
+ .os-feature-visual svg{forced-color-adjust:none}
+}

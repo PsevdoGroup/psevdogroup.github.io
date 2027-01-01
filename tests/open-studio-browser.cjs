@@ -43,8 +43,18 @@ const server=http.createServer(async(req,res)=>{try{
   const menu=page.locator('.nav-toggle');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');checks++;
   await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');checks++;
   await page.locator('.os-index a[href="#projects"]').click();assert.ok(page.url().endsWith('#projects'));checks++;
+  const demo=page.locator('[data-feature-explainer]');
+  for(const mode of ['up','logs','long']){
+   await demo.locator('button[data-feature="'+mode+'"]').click();
+   assert.equal(await demo.getAttribute('data-mode'),mode);checks++;
+   assert.equal(await demo.locator('button[aria-pressed="true"]').count(),1);checks++;
+   assert.ok(await demo.locator('[data-mode-caption="'+mode+'"]').isVisible());checks++;
+   assert.equal(await demo.locator('[data-mode-caption]:visible').count(),1);checks++;
+   assert.ok(!(await demo.evaluate(e=>e.classList.contains('is-changing'))),'reduced motion');checks++;
+  }
+
   await page.close();
-  const nojs=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});await nojs.goto(base+route);assert.equal(await nojs.locator('.site-nav a:visible').count(),5);checks++;await nojs.close();
+  const nojs=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});await nojs.goto(base+route);assert.equal(await nojs.locator('.site-nav a:visible').count(),5);checks++;assert.ok(await nojs.locator('[data-mode-caption="long"]').isVisible());checks++;assert.ok(!(await nojs.locator('.os-feature-options').isVisible()));checks++;await nojs.close();
   for(const kind of ['mods','apps','news','about','neposeda']){
    const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
    for(const width of [320,375,721,1440]){
