@@ -21,6 +21,16 @@ const server=http.createServer(async(req,res)=>{try{
    assert.deepEqual(layout.colors,['rgb(128, 255, 0)','rgb(200, 102, 255)']);checks++;
    assert.ok(layout.images&&layout.sections===4&&!layout.mark);checks++;
    assert.deepEqual(errors,[]);checks++;
+   const spread=await page.evaluate(()=>{
+    const first=document.querySelector('#project-freeride .os-art').getBoundingClientRect();
+    const second=document.querySelector('#project-neposeda .os-art').getBoundingClientRect();
+    const hero=document.querySelector('.os-hero').getBoundingClientRect();
+    const index=[...document.querySelectorAll('.os-index a')];
+    return {landscape:first.width/first.height,appRatio:second.width/second.height,index:index.length===3&&index.every(a=>{const r=a.getBoundingClientRect();return r.left>=hero.left&&r.right<=hero.right&&r.height>=44}),info:document.querySelectorAll('.os-project-info').length};
+   });
+   assert.ok(spread.index&&spread.info===2,lang+' '+width+' editorial navigation and project structure');checks++;
+   if(width>720){assert.ok(spread.landscape>1.8&&spread.appRatio<spread.landscape,lang+' '+width+' distinct project composition');checks++;}
+
    if([320,721,1440].includes(width))await page.screenshot({path:'browser-check-output/open-studio-'+lang+'-'+width+'.png',fullPage:true});
    await page.close();
   }

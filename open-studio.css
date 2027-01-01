@@ -101,3 +101,64 @@ button{font:inherit}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.os-work{background:Canvas;color:CanvasText}.os-art{border:1px solid CanvasText}.os-name span,.brand b:first-child,.brand b:last-child{color:CanvasText}}
+
+/* Concept 02: a landscape feature and an editorial app spread, not twin tiles. */
+.os-name{font-weight:560;font-size:clamp(2rem,11.9vw,13rem);letter-spacing:-.08em}
+.os-hero{padding-block:clamp(40px,6.2vw,100px) clamp(36px,5vw,80px)}
+.os-hero-bottom{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.os-intro{max-width:43ch}
+.os-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(32px,5vw,76px)}
+.os-index a{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 18px 14px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:.87rem;min-height:56px}
+.os-index a+a{padding-left:18px;border-left:1px solid var(--line)}
+.os-index a small{font-size:.67rem;color:var(--muted)}
+.os-index a span:last-child{color:var(--accent)}
+.os-index a:hover{color:var(--accent)}
+.os-projects{display:flex;flex-direction:column;gap:clamp(45px,7vw,100px)}
+.os-project{width:100%}
+.os-project:nth-child(2){margin-top:0}
+.os-forest{aspect-ratio:2.55;min-height:240px;background-position:center 47%}
+.os-forest::before{background:linear-gradient(90deg,#06150f80,transparent 58%),linear-gradient(0deg,#06150f70,transparent 55%)}
+.os-forest-title{font-size:clamp(3rem,8vw,9rem);margin:0 0 4% 5%;font-weight:600}
+.os-forest .os-art-label{left:5%;top:6%}
+.os-project-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(20px,5vw,80px);align-items:end}
+.os-project-info .os-actions{align-self:end}
+.os-project-info p:not(.os-meta){max-width:56ch}
+.os-project:nth-child(2){display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(24px,6vw,92px);align-items:center;border-top:1px solid #17121d30;padding-top:clamp(30px,5vw,72px)}
+.os-project:nth-child(2) .os-app{grid-column:2;grid-row:1;aspect-ratio:1.55;background:#dfead7}
+.os-project:nth-child(2) .os-project-info{display:block;grid-column:1;grid-row:1}
+.os-project:nth-child(2) h3{font-size:clamp(2rem,5vw,5.3rem);margin-bottom:16px}
+.os-app img{width:36%;max-width:220px}
+.os-app::before{width:120%;height:66%;border-radius:50%;transform:rotate(-25deg)}
+.os-app::after{width:105%;height:80%;border-radius:50%;transform:rotate(25deg)}
+.os-app-note{position:absolute;bottom:15px;right:18px;font-size:.67rem;letter-spacing:.07em;color:#244b35;text-align:right}
+.os-lab-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,84px)}
+.os-lab h2{font-size:clamp(2rem,4.7vw,5.4rem);text-wrap:balance}
+.os-lab-row strong{font-weight:530}
+@media(min-width:721px) and (max-width:950px){
+ .os-name{font-size:clamp(3.2rem,11vw,7.3rem)}
+ .os-lab h2{font-size:clamp(2rem,4.3vw,3.8rem)}
+}
+@media(max-width:720px){
+ .open-studio .header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "nav nav"}
+ .open-studio .header.nav-enhanced{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "toggle toggle" "nav nav"}
+ .open-studio .header-tools .github{display:none}
+ .open-studio .header .brand img{width:32px;height:32px}
+ .open-studio .header .brand{font-size:.95rem;gap:7px}
+ .os-name{font-size:clamp(2.35rem,11.25vw,5rem);letter-spacing:-.07em}
+ .os-hero-bottom,.os-project-info,.os-project:nth-child(2),.os-lab-layout{grid-template-columns:minmax(0,1fr)}
+ .os-index a{grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:10px 6px 10px 0;font-size:.75rem;align-content:center}
+ .os-index a+a{padding-left:6px}.os-index a small{grid-column:1/-1}
+ .os-forest{aspect-ratio:1.45;min-height:0}
+ .os-forest-title{font-size:clamp(2.35rem,8.5vw,4.8rem);margin:0 0 6% 5%}
+ .os-project-info{gap:0}
+ .os-project:nth-child(2) .os-app{grid-column:1;grid-row:1;aspect-ratio:1.4}
+ .os-project:nth-child(2) .os-project-info{grid-column:1;grid-row:2}
+ .os-project:nth-child(2) h3{font-size:clamp(1.9rem,8vw,3.6rem)}
+ .os-app img{width:36%}
+ .os-lab h2{font-size:clamp(1.9rem,8vw,3.6rem)}
+}
+@media(max-width:360px){.os-name{font-size:clamp(2.15rem,10.6vw,2.7rem)}.os-index a{font-size:.7rem}.os-app-note{font-size:.59rem;right:10px;bottom:10px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .os-index a span:last-child{transition:transform .28s var(--ease)}
+ .os-index a:hover span:last-child{transform:translateY(3px)}
+}
