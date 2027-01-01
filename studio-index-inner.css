@@ -465,3 +465,45 @@
 .ix-inner.ix-mod-catalog .ix-study-figure img{display:block;width:100%;height:auto;aspect-ratio:640/420;object-fit:contain}
 .ix-inner.ix-mod-catalog .ix-study-figure figcaption{font-size:.76rem;line-height:1.45;color:var(--muted)}
 .ix-inner.ix-mod-catalog .development-entry:target .ix-study-figure{filter:none}
+
+/* Index 25 — the brand portrait meets the navigation; the support section
+   is a two-channel editorial directory, not a row of identical cards. */
+.ix-inner.ix-about-page .identity-stage{margin-top:calc(-1 * clamp(24px,4.2vw,64px))}
+.ix-inner.ix-about-page .support-section{margin-top:clamp(30px,5vw,68px)}
+.ix-inner.ix-about-page .support-hub{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+ border:0;margin-inline:calc(-1 * var(--gutter));align-items:stretch
+}
+.ix-inner.ix-about-page .support-entry{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+ min-width:0;padding:clamp(24px,4vw,56px) var(--gutter);gap:clamp(20px,3vw,40px);
+ background:#eee5f5;border:0;border-bottom:1px solid #6f299e3b
+}
+.ix-inner.ix-about-page .support-entry.app-support{background:#e8f4dc;border-bottom-color:#36534344}
+.ix-inner.ix-about-page .support-entry>div{min-width:0;max-width:100%}
+.ix-inner.ix-about-page .support-entry .ix-contact-channel{
+ color:#5d247f;font-size:.78rem;line-height:1.5;margin:0 0 20px;
+ letter-spacing:.025em;font-weight:600
+}
+.ix-inner.ix-about-page .support-entry.app-support .ix-contact-channel{color:#365343}
+.ix-inner.ix-about-page .support-entry h3{margin:0 0 14px;overflow-wrap:anywhere}
+.ix-inner.ix-about-page .support-entry p{max-width:40ch}
+.ix-inner.ix-about-page .support-entry .actions{width:100%;gap:8px 18px}
+.ix-inner.ix-about-page .support-entry .button.primary{background:var(--ink);color:var(--paper);border-radius:0;padding:10px 16px}
+.ix-inner.ix-about-page .support-entry .button.primary:hover{background:#393041}
+.ix-inner.ix-about-page .support-notes{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);
+ margin-top:clamp(24px,4vw,56px);align-items:start
+}
+.ix-inner.ix-about-page .support-notes details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ix-inner.ix-about-page .support-notes>div p:first-child{margin-top:0}
+@media(max-width:1100px){
+ .ix-inner.ix-about-page .support-hub,.ix-inner.ix-about-page .support-notes{grid-template-columns:minmax(0,1fr)}
+ .ix-inner.ix-about-page .support-entry .ix-contact-channel{margin-bottom:14px}
+}
+@media(max-width:760px){.ix-inner.ix-about-page .identity-stage{margin-top:-28px}.ix-inner.ix-about-page .support-entry{padding-block:26px}.ix-inner.ix-about-page .support-notes{gap:20px}}
+@media(forced-colors:active){
+ .ix-inner.ix-about-page .support-entry,.ix-inner.ix-about-page .support-entry.app-support{background:Canvas;border:1px solid CanvasText;color:CanvasText}
+ .ix-inner.ix-about-page .support-entry .ix-contact-channel,.ix-inner.ix-about-page .support-entry.app-support .ix-contact-channel{color:CanvasText}
+ .ix-inner.ix-about-page .support-entry .button.primary{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+}

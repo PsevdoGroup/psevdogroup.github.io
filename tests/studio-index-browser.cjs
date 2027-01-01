@@ -72,6 +72,11 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(actionOrder,label+' primary actions before optional ride demo');checks++;
    const selector=await page.locator('.ix-project-index').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('.ix-exhibition').getBoundingClientRect();return {width:a.width,exhibition:b.width}});
    assert.ok(selector.width>=selector.exhibition*.7,label+' full-width project selector '+JSON.stringify(selector));checks++;
+   const imprint=await page.locator('.ix-colophon').evaluate(e=>{
+    const b=e.getBoundingClientRect(),brand=e.querySelector('.ix-colophon-brand a'),links=[...e.querySelectorAll('.ix-colophon-links a')];
+    return {fit:[brand,...links].every(n=>{const r=n.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1}),links:links.length,colors:[...brand.children].map(n=>getComputedStyle(n).color),touch:links.every(n=>n.getBoundingClientRect().height>=44)};
+   });
+   assert.ok(imprint.fit&&imprint.links===4&&imprint.touch&&imprint.colors.join('|')==='rgb(128, 255, 0)|rgb(200, 102, 255)',label+' closing imprint '+JSON.stringify(imprint));checks++;
    const chapter=await page.locator('.ix-chapter-index').evaluate(e=>{
     const b=e.getBoundingClientRect();return [...e.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect();return {hash:a.hash,exists:!!document.getElementById(a.hash.slice(1)),fit:r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1,touch:r.height>=44}});
    });
@@ -254,7 +259,7 @@ const server=http.createServer(async(req,res)=>{try{
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
     assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=15');checks++;
-    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=11');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=12');checks++;
     assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
 
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
@@ -342,6 +347,13 @@ const server=http.createServer(async(req,res)=>{try{
      });
      assert.ok(portrait,dest+' '+width+' editorial portrait');checks++;
 
+     const support=await p.locator('.support-hub').evaluate(e=>{
+      const a=e.querySelector('#support-freeride').getBoundingClientRect(),b=e.querySelector('#support-neposeda').getBoundingClientRect(),r=e.getBoundingClientRect();
+      return {fit:[a,b].every(x=>x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1),split:a.right<=b.left+1,stacked:a.bottom<=b.top+1,channels:e.querySelectorAll('.ix-contact-channel').length,actions:[...e.querySelectorAll('.actions a')].every(x=>x.getBoundingClientRect().height>=44)};
+     });
+     assert.ok(support.fit&&support.channels===2&&support.actions&&(width>1100?support.split:support.stacked),dest+' support directory '+JSON.stringify(support));checks++;
+     const flush=await p.locator('.identity-stage').evaluate(e=>Math.abs(e.getBoundingClientRect().top-document.querySelector('main').getBoundingClientRect().top)<2);
+     assert.ok(flush,dest+' flush identity cover');checks++;
      const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
     if([320,1440].includes(width)){
      await p.goto(base+dest);await p.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0)});
