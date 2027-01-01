@@ -17,7 +17,7 @@ function update(){
  const offset=Math.min(h*.45,Math.max(h*.24,sticky?bounds.bottom+28:0));
  const positions=chapters.map(c=>({c,r:c.section.getBoundingClientRect()}));
  const visible=positions.filter(p=>p.r.top<=offset&&p.r.bottom>offset);
- let active=visible.length?visible.reduce((a,b)=>a.r.top>b.r.top?a:b).c:null;
+ let active=visible.length?visible.reduce((a,b)=>a.r.top>=b.r.top?a:b).c:null;
  if(!active){
   const before=positions.filter(p=>p.r.top<=offset);
   active=before.length?before.reduce((a,b)=>a.r.top>=b.r.top?a:b).c:chapters[0];
