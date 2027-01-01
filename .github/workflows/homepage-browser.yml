@@ -2,6 +2,8 @@ name: Site browser checks
 on:
   pull_request:
     paths:
+      - 'open-studio.css'
+      - 'tests/open-studio-browser.cjs'
       - 'index.html'
       - 'en/index.html'
       - 'about/index.html'
@@ -19,7 +21,7 @@ on:
       - '.github/workflows/homepage-browser.yml'
       - 'tests/homepage-browser.cjs'
   push:
-    branches: [main, 'digital-future-*']
+    branches: [main, 'digital-future-*', 'editorial-studio-*']
 permissions:
   contents: read
 jobs:
@@ -39,7 +41,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node tests/homepage-browser.cjs
+      - run: node tests/open-studio-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
