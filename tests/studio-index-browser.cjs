@@ -1,0 +1,63 @@
+const {chromium,firefox,webkit}=require('playwright');
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
+const root=process.cwd(),engine=process.env.BROWSER||'chromium';
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png'};
+const server=http.createServer(async(req,res)=>{try{
+ let p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+ if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403);return res.end()}
+ if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');
+ res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});res.end(await fs.readFile(p));
+}catch{res.writeHead(404);res.end('Not found')}});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;let browser,checks=0;
+ try{browser=await ({chromium,firefox,webkit}[engine]).launch();await fs.mkdir('browser-check-output',{recursive:true});
+ for(const lang of ['ru','en']){
+  const route=lang==='ru'?'/':'/en/';
+  for(const width of [320,375,720,761,850,1024,1440,1920,2560]){
+   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
+   await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
+   const label=lang+' '+width;
+   assert.equal(await page.locator('.ix-panel:visible').count(),1);checks++;
+   assert.ok(await page.locator('#project-freeride').isVisible());checks++;
+   assert.equal(await page.locator('[data-project][aria-current=true]').count(),1);checks++;
+   const layout=await page.evaluate(()=>{const root=document.documentElement,r=document.querySelector('.ix-rail').getBoundingClientRect(),m=document.querySelector('main').getBoundingClientRect();return {w:root.clientWidth,s:root.scrollWidth,original:document.querySelector('.ix-brand img').getAttribute('src'),old:document.querySelectorAll('.os-hero,.os-chapters,.os-feature').length,rail:getComputedStyle(document.querySelector('.ix-rail')).position,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1}});
+   assert.ok(layout.s<=layout.w+1&&layout.fit,label+' '+JSON.stringify(layout));checks++;
+   assert.equal(layout.rail,width>760?'fixed':'static');checks++;
+   assert.equal(layout.original,'/brand.webp');checks++;
+   assert.equal(layout.old,0);checks++;
+   assert.equal(await page.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
+   if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-freeride.png',fullPage:true});
+   await page.locator('[data-project="project-neposeda"]').click();
+   assert.ok(await page.locator('#project-neposeda').isVisible());checks++;
+   assert.ok(await page.locator('#project-freeride').isHidden());checks++;
+   assert.ok(page.url().endsWith('#project-neposeda'));checks++;
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),label+' app overflow');checks++;
+   if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-neposeda.png',fullPage:true});
+   await page.goBack();await page.waitForFunction(()=>!document.getElementById('project-freeride').hidden);
+   assert.ok(await page.locator('#project-freeride').isVisible());checks++;
+   assert.deepEqual(errors,[]);checks++;
+   await page.close();
+  }
+  const fallback=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+  await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;
+  await fallback.locator('[data-project="project-neposeda"]').click();assert.ok(fallback.url().endsWith('#project-neposeda'));checks++;await fallback.close();
+  const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;await deep.close();
+  for(const kind of ['mods','apps','news','about','neposeda']){
+   const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
+   for(const width of [320,1440]){
+    const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
+    assert.ok((await p.goto(base+dest)).ok());checks++;
+    assert.ok(await p.locator('main h1').isVisible());checks++;
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
+    if(kind==='mods'){
+     const demo=p.locator('[data-feature-explainer]');await demo.locator('button[data-feature="up"]').click();assert.equal(await demo.getAttribute('data-mode'),'up');checks++;
+     await p.locator('#tab-development').click();assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
+    }
+    assert.deepEqual(errors,[]);checks++;await p.close();
+   }
+  }
+ }
+ console.log('Studio Index: '+checks+' assertions passed in '+engine);
+ }finally{if(browser)await browser.close();server.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

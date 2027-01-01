@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'open-studio.css'
+      - 'studio-index.css'
+      - 'studio-index.js'
+      - 'tests/studio-index-browser.cjs'
       - 'open-studio-feature.js'
       - 'open-studio-chapters.js'
       - 'data/project-info.json'
@@ -54,7 +57,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: node tools/sync-project-info.cjs --check
-      - run: node tests/open-studio-browser.cjs
+      - run: node tests/studio-index-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
