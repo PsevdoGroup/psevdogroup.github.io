@@ -1,0 +1,104 @@
+# Open Studio / concept 01
+
+New direction after owner feedback on Beyond Digital RC1. The studio can encompass any digital project, not just mods and apps.
+
+- Original brand asset and original lime Psevdo / violet Group color order restored.
+- No replacement mark, no angular custom display face, no decorative aperture. Neutral typography for this first composition, not a final type choice.
+- Large editorial masthead, light asymmetric published-project exhibition, dark development section and news timeline. Existing destinations and project facts retained; no invented future releases.
+- This commit changes the two homepages only. Inner pages remain the current main version; their redesign is a separate task.
+- Existing native menu, reduced motion, semantic headings, browser navigation. New geometry checks replace legacy home-specific selectors in this experimental branch. Legacy test file preserved.
+- Original main and Beyond Digital RC1 left intact. No deployment. Visual approval and new browser checks required.
+
+## Concept 02
+- Concept 01 passed 414 assertions across Chromium, Firefox and WebKit. Actual Chromium captures reviewed at 1440 and 320 px.
+- Addressed excess mobile header space and the narrow development heading.
+- Replaced twin project tiles with a wide landscape feature for FreeRide and an alternating editorial app spread for Neposeda. Uses existing illustration and real app icon; no fabricated screenshots.
+- Added a native three-part contents index, softer masthead weight and stronger editorial hierarchy.
+- No new brand mark. Original logo and color order preserved.
+- New layout checks and visual review required. Inner pages still unchanged; this iteration focuses on home art direction before expanding.
+
+## Concept 03 — restart from the actual brand and content
+
+Owner feedback: no speculative statements about future directions; no recurring arrow decorations; no square project cards. Preserve original logo and lime/violet palette. Do not redesign the logo without approval.
+
+- Replaced the homepage stylesheet rather than layering another restyle. Compact masthead with only the existing positioning, an edge-to-edge forest scene, a distinct pale-green app section, two unboxed development presentations, and plain news typography.
+- All existing homepage anchor destinations retained. No invented future releases. Original logo asset, title metadata, and current project facts unchanged.
+- Removed arrow decorations from homepage controls. Inner page redesign remains a separate task.
+- Concept 02 CI failed due to a duplicate locator in the test after adding section navigation; corrected the locator and added checks for full-bleed sections, original logo, arrow-free links, and responsive bounds.
+- New CI and visual review required. No deployment.
+
+## Concept 04 — inner pages
+
+- Rebuilt all ten inner RU/EN pages with one new independent stylesheet. Removed old presentation CSS and unused About visual script. Kept functional menu, catalog tabs and gallery.
+- Mods: large artwork and editorial details, development projects unboxed. Apps and Neposeda: matching pale-green product presentation, feature lists without card frames.
+- News: editorial date and article columns. About: existing logo without the decorative orbit; support actions and original information preserved.
+- Removed arrow decorations from links. All original anchor destinations are identical in order. Original logo files, project facts, redirects and privacy pages unchanged.
+- Added browser coverage for all ten pages at 320, 375, 721 and 1440 widths, checking clipped text, resource errors, branding, tab navigation and deep links.
+- Concept 03 CI still pending at start of this iteration; new checks and visual inspection required. No deployment.
+
+## Concept 05 — editorial refinement and motion
+
+- Concept 03 CI passed. Concept 04 stopped at a news geometry assertion on the intentionally clipped screen-reader-only heading; revised the visible-text audit to exclude hidden utility headings and report exact failing text bounds. New CI must confirm that this was the only failure.
+- Reviewed the available Concept 04 Chromium captures of the home, mods, development and app pages (the failed run did not reach later routes). Fixed footer grid-area placement and tightened typography and product scale.
+- Removed remaining ornamental orbit from the home app art. Project names in development act as links, with understated color on hover. No arrow decorations or new symbols.
+- Progressive scroll-linked motion of existing forest artwork and app icon on supporting desktop engines; static on unsupported browsers, small screens and reduced-motion devices. No third-party runtime.
+- Original identity, facts, destinations and public release status preserved. No deployment.
+
+## Concept 06 — reference-led product explanation
+- Concept 05 passed all three browser engines.
+- Revisited https://i-shpak.ru/practica_event (expressive split headings), https://premixology.ru/ (interactive choices that serve actual product content), https://www.seesaw.website/websites/deeo (contrasting editorial and neutral typography), plus Rebrand Gallery typography and the Shopify design article. These are design principles, not copied layouts or code. Textual source access does not establish exact animation timings or original CSS.
+- Added a lightweight interactive FreeRide explainer using its three already documented capabilities. Original schematic SVG clearly labeled as conceptual; no gameplay footage or fake interface. Buttons show actual explanations, finite motion, keyboard and reduced-motion behavior, static no-JS fallback.
+- Used the real count of 110 ideas as an editorial numeral in the Neposeda composition, paired with the existing app icon. No invented metric, new brand mark, arrow or card frame.
+- Preserved original logo and brand colors; no speculative offerings.
+- Added interaction checks; new screenshot and CI review required. No deployment.
+
+## Concept 07 — content-independent visual design
+- Concept 06 passed 1,416 browser assertions across three engines.
+- Owner feedback: activity count will change as the app grows. Removed the decorative 110 and fixed quantity from six Neposeda-related RU/EN pages, including SEO descriptions. Replaced with truthful count-independent wording and a soft organic field around the original app icon.
+- Removed manually entered catalogue tab totals. Existing project status and links retained.
+- Centralized current website-listed version, platform and game compatibility strings in data/project-info.json; static HTML retains useful values without JavaScript. Run node tools/sync-project-info.cjs after changing these values; CI rejects stale values. No automated connection to the app database or release store exists, so source metadata must still be maintained manually.
+- News dates and statuses are not yet generated by this helper; no invented new release data.
+- Added regression checks for the absence of the retired count-dependent graphic and stale copy. No deployment.
+
+## Concept 08 — product art direction
+- Concept 07 passed 1,734 assertions and static synchronization of 18 project fact bindings. Reviewed seven desktop and seven mobile RU captures. The home/app catalogue/app detail presentations were too visually similar and overly dependent on an isolated square icon.
+- Created a lightweight original decorative landscape SVG for Neposeda, with organic topography and an abstract path; not a geographic map, product screenshot or new brand mark. The original icon file is unchanged, with a rounded presentation mask and consistent optical depth.
+- Product-only serif typography creates contrast with the studio's neutral sans-serif identity. Each of the three product placements crops the artwork according to its layout. Existing app functionality is summarized on the home page without a numerical count.
+- Development titles remain the links; duplicate "About the project" controls removed from the visual and accessibility tree. No arrows or new offerings. Original brand assets and all link destinations retained.
+- New resource and layout checks require confirmation. No deployment.
+
+## Concept 09 — original identity and editorial index
+
+- Concept 08 passed 1,914 assertions (638 per browser) and verified the static project facts. Reviewed actual Russian desktop and mobile captures of the main page and six inner compositions.
+- Rebuilt the home masthead as an asymmetric composition around the unmodified original PG image and the existing lime/violet wordmark. No substitute symbol, speculative slogan or catalogue metric.
+- Development projects now use open editorial title/description rows; layout remains independent of how many projects are added. No decorative arrows.
+- Replaced the mobile menu chevron with a conventional two-line menu/close symbol and removed its card-like background.
+- Refined existing native content transitions for supporting browsers; ordinary navigation and reduced motion remain intact. Added navigation and masthead regression checks. New CI and visual assessment still required. No deployment.
+
+## Concept 10 — content-first app detail and local review
+- Concept 09 passed 2,016 assertions (672 per browser), with all 18 static project facts synchronized. Actual Russian desktop and mobile captures assembled for visual review.
+- App detail: distinct editorial feature spread with a larger catalogue introduction and a separate privacy/support composition. No new app capability or numerical metric.
+- Empty screenshot section hidden until an actual valid gallery asset loads. Existing RuStore destination remains visible in the product information area. Gallery captions are keyed to the original filename, not array order, duplicates/invalid names are ignored, broken images do not expose an empty section. Browser checks cover empty and synthetic success/failure states.
+- Corrected a Russian copy error from the count-removal iteration.
+- Added a loopback-only local preview package, built from the exact branch revision with all 12 routes and supporting assets. Python 3.8+ required. No deployment.
+- Original logo/palette and all existing link destinations preserved. New CI and visual assessment still required.
+
+## Concept 11 — navigation and flexible editorial feature layout
+- Concept 10 passed 2,106 assertions (702 per browser), with local preview artifact available. Reviewed actual RU desktop captures, including the awkward split of the Features heading.
+- Reworked the Neposeda feature spread into an unrestricted heading, one lead feature and an independently flowing list. Removed fixed positional rules and added a regression check using a synthetic extra feature.
+- Moved existing home section links into a native sticky chapter navigation strip. Active location reflects scroll position, with a restrained underline; ordinary anchors and no-JS navigation remain functional. No scroll interception, no decorative arrows or continuous animation.
+- Original project facts and identity retained. CI and updated local preview still require verification. No deployment.
+
+## Concept 12 — a continuous FreeRide landscape
+- Concept 11 passed 2,160 assertions (720 per browser), with local preview available.
+- Replaced the grid schematic with an original layered SVG landscape, retaining the existing forest hero and explicit conceptual illustration label. All three feature choices show the same documented capabilities, with no numerical claims, invented gameplay footage or arrows.
+- Integrated the two dark sections visually; improved feature selection emphasis and matched the uphill color with the cable.
+- Carrier now follows the exact SVG cable path in finite motion, reverse mode travels uphill, reduced motion and tab visibility stop animation. Added tests for exact end position, direction and reduced-motion interruption. No new runtime dependency.
+- Original identity, destinations and project facts unchanged. New CI and visual assessment still required. No deployment.
+
+## Concept 13 — consistent editorial information pages
+- Concept 12 passed 2,190 assertions (730 per browser). Reviewed actual Chromium desktop captures of seven Russian page compositions and inspected the About and News pages at larger scale.
+- Unified the development catalogue with the home editorial rows; existing descriptions and release status remain factual, and direct project anchors receive a subtle target accent.
+- Improved the news typography and support layout. Neposeda support uses its existing product palette; native details now has a plus/minus indicator instead of a disclosure triangle.
+- The original raster brand file is unmodified. Feathered only its presentation edges in the large hero and About placements to soften the square background.
+- Removed unused hidden decorative support markup. All links preserved. Added browser checks for editorial bounds and keyboard disclosure. New CI and visual assessment still required. No deployment.

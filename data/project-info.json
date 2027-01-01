@@ -1,0 +1,11 @@
+{
+  "neposeda": {
+    "version": "1.0.0",
+    "platform": "Android 8.0+"
+  },
+  "freeride": {
+    "version": "1.0.1.1 Preview 2",
+    "platform": "Windows x64",
+    "game": "The Forest 1.11b"
+  }
+}
