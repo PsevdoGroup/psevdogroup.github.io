@@ -113,3 +113,15 @@
 .ix-home .ix-study-caption{margin:0!important;font-size:.73rem!important;color:var(--muted);letter-spacing:.025em}
 .ix-home .ix-development .ix-dev-entry h3{margin:0}
 @media(max-width:760px){.ix-home .ix-development .ix-dev-inventory{padding-top:0}.ix-home .ix-development .ix-dev-entry .ix-dev-art{aspect-ratio:640/420}}
+
+/* Index 24 — the selector occupies the exhibition, not just its left edge. */
+.ix-home .ix-directory{align-self:stretch;width:100%;min-width:0}
+.ix-home .ix-project-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0 clamp(16px,3vw,48px)}
+.ix-home .ix-project-index a{grid-template-columns:minmax(0,1fr) auto;align-content:center;min-height:72px}
+.ix-home .ix-project-index strong{font-size:clamp(1.2rem,2.1vw,2rem)}
+.ix-home .ix-index-detail{justify-self:end}
+@media(max-width:760px){
+ .ix-home .ix-project-index{grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}
+ .ix-home .ix-project-index a{grid-template-columns:minmax(0,1fr);min-height:60px}
+ .ix-home .ix-project-index strong{font-size:clamp(1.05rem,4.8vw,1.5rem)}
+}

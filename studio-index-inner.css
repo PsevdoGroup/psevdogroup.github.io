@@ -454,3 +454,14 @@
 .ix-inner .specs,.ix-inner .news-meta time,.ix-inner .freeride-release-meta{font-variant-numeric:tabular-nums}
 .ix-inner .project-copy h2,.ix-inner .project-copy h3{letter-spacing:-.045em}
 .ix-inner .button{font-weight:550}
+
+/* Index 24 — uncropped technical drawings and explicit editorial captions. */
+.ix-inner.ix-mod-catalog .development-entry .ix-study-figure,
+.ix-inner.ix-mod-catalog .development-entry:nth-child(even) .ix-study-figure{
+ background:none;mask-image:none;-webkit-mask-image:none;filter:none;
+ aspect-ratio:auto;min-height:0;margin:0;display:grid;gap:8px;
+ align-self:center;overflow:visible
+}
+.ix-inner.ix-mod-catalog .ix-study-figure img{display:block;width:100%;height:auto;aspect-ratio:640/420;object-fit:contain}
+.ix-inner.ix-mod-catalog .ix-study-figure figcaption{font-size:.76rem;line-height:1.45;color:var(--muted)}
+.ix-inner.ix-mod-catalog .development-entry:target .ix-study-figure{filter:none}

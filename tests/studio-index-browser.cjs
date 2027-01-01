@@ -70,6 +70,8 @@ const server=http.createServer(async(req,res)=>{try{
     return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
    });
    assert.ok(actionOrder,label+' primary actions before optional ride demo');checks++;
+   const selector=await page.locator('.ix-project-index').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('.ix-exhibition').getBoundingClientRect();return {width:a.width,exhibition:b.width}});
+   assert.ok(selector.width>=selector.exhibition*.7,label+' full-width project selector '+JSON.stringify(selector));checks++;
    const chapter=await page.locator('.ix-chapter-index').evaluate(e=>{
     const b=e.getBoundingClientRect();return [...e.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect();return {hash:a.hash,exists:!!document.getElementById(a.hash.slice(1)),fit:r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1,touch:r.height>=44}});
    });
@@ -252,7 +254,7 @@ const server=http.createServer(async(req,res)=>{try{
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
     assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=15');checks++;
-    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=10');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=11');checks++;
     assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
 
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
@@ -264,6 +266,8 @@ const server=http.createServer(async(req,res)=>{try{
      await p.waitForFunction(()=>[...document.querySelectorAll('.ix-language a[hreflang]')].every(e=>e.hash==='#forest-navigator'));checks++;
      assert.ok(await p.locator('#forest-navigator .ix-dev-art').isVisible());checks++;
      assert.ok(await p.locator('#forest-unlimited-inventory .ix-dev-art').isVisible());checks++;
+     const figures=await p.locator('.ix-study-figure').evaluateAll(async a=>{await Promise.all(a.map(async f=>{const img=f.querySelector('img');img.loading='eager';await img.decode()}));return a.map(f=>{const img=f.querySelector('img');const r=img.getBoundingClientRect();return {mask:getComputedStyle(f).maskImage,aspect:r.width/r.height,loaded:img.naturalWidth>0,caption:f.querySelector('figcaption').textContent.length>0}})});
+     assert.ok(figures.length===2&&figures.every(f=>f.mask==='none'&&Math.abs(f.aspect-640/420)<.03&&f.loaded&&f.caption),dest+' uncropped diagrams '+JSON.stringify(figures));checks++;
      const devBounds=await p.evaluate(()=>{
       const root=document.documentElement;
       const out=[...document.querySelectorAll('.development-entry,.development-entry .ix-dev-art,.development-entry h3')].map(e=>{
