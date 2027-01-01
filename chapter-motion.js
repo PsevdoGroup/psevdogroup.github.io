@@ -13,6 +13,7 @@ function update(){
  const h=window.innerHeight||1;
  if(header)nav.parentElement.style.setProperty('--site-header-height',header.getBoundingClientRect().height+'px');
  const bounds=nav.getBoundingClientRect(),sticky=getComputedStyle(nav).position==='sticky';
+ nav.parentElement.style.setProperty('--chapter-nav-height',bounds.height+'px');
  const offset=Math.min(h*.45,Math.max(h*.24,sticky?bounds.bottom+28:0));
  const positions=chapters.map(c=>({c,r:c.section.getBoundingClientRect()}));
  const visible=positions.filter(p=>p.r.top<=offset&&p.r.bottom>offset);
@@ -38,7 +39,7 @@ function update(){
  nav.style.setProperty('--cursor-width',r.width+'px');
  nav.style.setProperty('--cursor-height',r.height+'px');
  const first=positions[0].r.top,last=Math.max(...positions.map(p=>p.r.bottom));
- nav.style.setProperty('--chapter-progress',clamp((offset-first)/Math.max(1,last-first),0,1).toFixed(4));
+ nav.style.setProperty('--chapter-progress',clamp((offset-first)/Math.max(1,last-first-(h-offset)),0,1).toFixed(4));
  nav.setAttribute('data-ready','');
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(update)}
