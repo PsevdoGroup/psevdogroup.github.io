@@ -95,3 +95,10 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Integrated the two dark sections visually; improved feature selection emphasis and matched the uphill color with the cable.
 - Carrier now follows the exact SVG cable path in finite motion, reverse mode travels uphill, reduced motion and tab visibility stop animation. Added tests for exact end position, direction and reduced-motion interruption. No new runtime dependency.
 - Original identity, destinations and project facts unchanged. New CI and visual assessment still required. No deployment.
+
+## Concept 13 — consistent editorial information pages
+- Concept 12 passed 2,190 assertions (730 per browser). Reviewed actual Chromium desktop captures of seven Russian page compositions and inspected the About and News pages at larger scale.
+- Unified the development catalogue with the home editorial rows; existing descriptions and release status remain factual, and direct project anchors receive a subtle target accent.
+- Improved the news typography and support layout. Neposeda support uses its existing product palette; native details now has a plus/minus indicator instead of a disclosure triangle.
+- The original raster brand file is unmodified. Feathered only its presentation edges in the large hero and About placements to soften the square background.
+- Removed unused hidden decorative support markup. All links preserved. Added browser checks for editorial bounds and keyboard disclosure. New CI and visual assessment still required. No deployment.

@@ -182,11 +182,24 @@ const server=http.createServer(async(req,res)=>{try{
     }
 
 
+    if(kind==='about'){
+     const details=p.locator('.support-notes details'),summary=details.locator('summary');
+     await summary.focus();await p.keyboard.press('Enter');
+     assert.ok(await details.evaluate(e=>e.open),label+' accessible support disclosure');checks++;
+     await p.keyboard.press('Enter');assert.ok(!(await details.evaluate(e=>e.open)));checks++;
+     assert.equal(await p.locator('.brand-stage img').getAttribute('src'),'/brand.webp');checks++;
+    }
     if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
     if(kind==='mods'){
      await p.locator('#tab-development').click();
      assert.equal(await p.locator('#tab-development').getAttribute('aria-selected'),'true');checks++;
      assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
+     const editorial=await p.locator('.development-entry').evaluateAll(entries=>entries.every(e=>{
+      const a=e.querySelector('h3').getBoundingClientRect(),b=e.querySelector('.development-description').getBoundingClientRect();
+      return a.right<=b.left+1||a.bottom<=b.top+1;
+     }));
+     assert.ok(editorial,label+' development layout');checks++;
+
      if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/inner-'+lang+'-development-'+width+'.png',fullPage:true});
      await p.locator('#tab-development').focus();await p.keyboard.press('ArrowLeft');
      assert.equal(await p.locator('#tab-published').getAttribute('aria-selected'),'true');checks++;

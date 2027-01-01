@@ -209,3 +209,51 @@
 .os-inner.neposeda-page .os-feature-list .neposeda-feature{padding-block:clamp(18px,2.4vw,36px);flex:1}
 .os-inner.neposeda-page .os-feature-list .neposeda-feature:last-child{border-bottom:1px solid var(--line)}
 @media(max-width:720px){.os-inner.neposeda-page .neposeda-features{grid-template-columns:minmax(0,1fr);gap:24px}.os-inner.neposeda-page .os-feature-lead{padding:24px 0}.os-inner.neposeda-page .os-feature-lead h3{max-width:none}}
+
+/* Concept 13: editorial rhythm across catalogues and information pages. */
+.os-inner .development-group{padding-bottom:clamp(36px,6vw,84px)}
+.os-inner .development-group .group-heading{margin-bottom:14px}
+.os-inner .development-grid{display:flex;flex-direction:column;gap:0;margin-top:clamp(22px,3vw,48px)}
+.os-inner .development-entry,.os-inner .development-entry+.development-entry{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:baseline;
+ gap:clamp(24px,6vw,86px);padding:clamp(28px,4vw,60px) 0;
+ border:0;border-bottom:1px solid var(--line);
+}
+.os-inner .development-entry h3{margin:0;font-size:clamp(1.8rem,4vw,4.35rem);font-weight:510;letter-spacing:-.06em;line-height:1.04}
+.os-inner .development-description{min-width:0}
+.os-inner .development-description>p{margin:0 0 16px}
+.os-inner .development-description .development-note{margin:0;display:flex;align-items:baseline;gap:10px;font-size:.85rem;color:var(--muted)}
+.os-inner .development-note::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--purple);align-self:center}
+.os-inner .development-entry:target{scroll-margin-top:24px;border-bottom-color:var(--purple)}
+.os-inner .development-entry:target h3{color:#e1b4ff}
+.os-inner .project-art>span{left:clamp(18px,3vw,42px)}
+.os-inner .project-art .art-title{margin-left:clamp(18px,3vw,42px)}
+.os-inner .news-feed{margin-bottom:clamp(36px,6vw,84px)}
+.os-inner .news-item{grid-template-columns:minmax(0,.36fr) minmax(0,1.64fr);gap:clamp(24px,6vw,88px);padding:clamp(28px,4vw,64px) 0}
+.os-inner .news-meta time{font-size:clamp(.9rem,1.15vw,1.1rem);color:var(--ink);font-variant-numeric:tabular-nums}
+.os-inner .news-copy h3{font-size:clamp(1.8rem,4.2vw,4.6rem);max-width:23ch;line-height:1.08}
+.os-inner .news-copy p{max-width:64ch}
+.os-inner .identity-stage{padding-bottom:clamp(32px,5vw,68px)}
+.os-inner .support-section .group-heading{margin-bottom:18px}
+.os-inner .support-entry{align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(16px,4vw,56px);padding:clamp(26px,3.8vw,52px) 0}
+.os-inner .support-entry h3{font-size:clamp(1.65rem,3.2vw,3.4rem);font-weight:510}
+.os-inner .support-entry .actions{align-self:center}
+.os-inner .support-entry.app-support h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em}
+.os-inner .support-entry.app-support .button.primary{background:#e8f4dc;border-color:#e8f4dc;color:#17291f}
+.os-inner .support-entry.app-support .button.primary:hover{background:#c9e4b7}
+.os-inner .support-notes summary{display:flex;justify-content:space-between;align-items:center;gap:18px;list-style:none;min-height:48px}
+.os-inner .support-notes summary::-webkit-details-marker{display:none}
+.os-inner .support-notes summary::after{content:"+";font-size:1.35rem;font-weight:400;color:var(--purple);line-height:1}
+.os-inner .support-notes details[open] summary::after{content:"−"}
+.os-inner .support-notes details p{padding:0 0 14px}
+@media(max-width:850px){
+ .os-inner .support-entry{grid-template-columns:minmax(0,1fr)}
+ .os-inner .support-entry .actions{justify-content:flex-start}
+}
+@media(max-width:720px){
+ .os-inner .development-entry,.os-inner .development-entry+.development-entry,.os-inner .news-item{grid-template-columns:minmax(0,1fr);gap:14px}
+ .os-inner .development-entry h3{font-size:clamp(1.7rem,6.7vw,3rem);letter-spacing:-.04em}
+ .os-inner .news-copy h3{font-size:clamp(1.7rem,7vw,3rem)}
+ .os-inner .support-entry h3{font-size:clamp(1.6rem,6.2vw,2.7rem)}
+}
+@media(forced-colors:active){.os-inner .development-note::before{background:CanvasText}.os-inner .support-entry.app-support .button.primary{background:ButtonFace;color:ButtonText;border-color:ButtonText}}
