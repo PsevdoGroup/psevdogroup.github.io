@@ -80,12 +80,16 @@ const server=http.createServer(async(req,res)=>{
      const nav=[...document.querySelectorAll('.site-nav a')].map(e=>e.getBoundingClientRect());
      const title=document.querySelector('#about-title'),range=document.createRange();range.selectNodeContents(title);
      const t=title.getBoundingClientRect(),r=range.getBoundingClientRect();
-     return {viewport:root.clientWidth,scroll:root.scrollWidth,buttons,aligned:Math.abs(actions[0].left-actions[1].left)<2&&Math.abs(actions[0].width-actions[1].width)<2,menuOneRow:nav.every(r=>Math.abs(r.top-nav[0].top)<2),titleFits:r.left>=t.left-2&&r.right<=t.right+2,anchors:['support','support-freeride','support-neposeda','support-development'].every(id=>document.getElementById(id)),email:document.querySelectorAll('a[href="mailto:psevdogroup.supp0rt@yandex.ru"]').length};
+     const textNode=title.firstChild;const words=[...textNode.textContent.matchAll(/\S+/g)];const wholeWords=words.every(m=>{const wordRange=document.createRange();wordRange.setStart(textNode,m.index);wordRange.setEnd(textNode,m.index+m[0].length);return wordRange.getClientRects().length===1});
+     const fullDescription=entries.every(e=>{const p=e.querySelector('p').getBoundingClientRect(),a=e.querySelector('.actions').getBoundingClientRect();return Math.abs(p.left-a.left)<2&&Math.abs(p.width-a.width)<2});
+     return {wholeWords,fullDescription,viewport:root.clientWidth,scroll:root.scrollWidth,buttons,aligned:Math.abs(actions[0].left-actions[1].left)<2&&Math.abs(actions[0].width-actions[1].width)<2,menuOneRow:nav.every(r=>Math.abs(r.top-nav[0].top)<2),titleFits:r.left>=t.left-2&&r.right<=t.right+2,anchors:['support','support-freeride','support-neposeda','support-development'].every(id=>document.getElementById(id)),email:document.querySelectorAll('a[href="mailto:psevdogroup.supp0rt@yandex.ru"]').length};
     });
     const label='about '+lang+' '+width;
     if([320,721,1440].includes(width))await page.screenshot({path:'browser-check-output/about-'+lang+'-'+width+'.png',fullPage:true});
     assert.ok(layout.scroll<=layout.viewport+1,label+' horizontal overflow');checks++;
     assert.ok(layout.titleFits,label+' heading overflow');checks++;
+    assert.ok(layout.wholeWords,label+' fragmented heading');checks++;
+    if(width<=720){assert.ok(layout.fullDescription,label+' narrow description');checks++;}
     assert.ok(layout.buttons.flat().every(Boolean),label+' action overflow');checks++;
     assert.ok(layout.aligned,label+' uneven action columns');checks++;
     assert.ok(layout.anchors&&layout.email===2,label+' missing support anchor or email');checks++;
