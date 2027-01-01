@@ -56,7 +56,10 @@ const server=http.createServer(async(req,res)=>{try{
   const fallback=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
   await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;
   await fallback.locator('[data-project="project-neposeda"]').click();assert.ok(fallback.url().endsWith('#project-neposeda'));checks++;await fallback.close();
-  const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;await deep.close();
+  const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;await deep.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]').click();
+  await deep.waitForFunction(()=>location.hash==='#project-neposeda'&&document.querySelector('.ix-exhibition').dataset.active==='project-neposeda');
+  assert.equal(await deep.locator('#project-neposeda').isVisible(),true);checks++;
+  await deep.close();
   for(const kind of ['mods','apps','news','about','neposeda']){
    const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
    for(const width of [320,375,761,1024,1440,1920]){
@@ -74,7 +77,15 @@ const server=http.createServer(async(req,res)=>{try{
      await p.locator('#tab-development').click();assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
      assert.ok(await p.locator('#forest-navigator .ix-dev-art').isVisible());checks++;
      assert.ok(await p.locator('#forest-unlimited-inventory .ix-dev-art').isVisible());checks++;
-     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' development overflow');checks++;
+     const devBounds=await p.evaluate(()=>{
+      const root=document.documentElement;
+      const out=[...document.querySelectorAll('.development-entry,.development-entry .ix-dev-art,.development-entry h3')].map(e=>{
+       const b=e.getBoundingClientRect();return {className:e.className,id:e.id,width:b.width,right:b.right,left:b.left};
+      });
+      return {viewport:root.clientWidth,scroll:root.scrollWidth,out};
+     });
+     assert.ok(devBounds.scroll<=devBounds.viewport+1&&devBounds.out.every(e=>e.left>=-1&&e.right<=devBounds.viewport+1),dest+' '+width+' development bounds '+JSON.stringify(devBounds));checks++;
+
 
     }
     if(kind==='neposeda'){assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;}

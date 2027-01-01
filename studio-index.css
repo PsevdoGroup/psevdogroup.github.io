@@ -245,7 +245,7 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
 /* Index 05 — editorial project studies: illustrative, never interface mockups. */
 .ix-dev-nav{--study:url("/assets/index-navigator-study.svg");--study-tint:#eee3f7}
 .ix-dev-inventory{--study:url("/assets/index-inventory-study.svg");--study-tint:#e5efda}
-.ix-dev-art{min-width:0;background:var(--study-tint) var(--study) center/cover no-repeat;isolation:isolate}
+.ix-dev-art{min-width:0;width:100%;max-width:100%;background:var(--study-tint) var(--study) center/cover no-repeat;isolation:isolate}
 .ix-home .ix-lower{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,82px)}
 .ix-home .ix-development .ix-dev-entry{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(14px,2.4vw,36px);align-items:center;padding:22px 0}
 .ix-dev-copy{min-width:0}
@@ -275,3 +275,43 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
 }
 @media(prefers-reduced-motion:no-preference){.ix-dev-art{transition:background-position .45s var(--ease)}.ix-dev-entry:focus-within .ix-dev-art{background-position:60% center}}
 @media(forced-colors:active){.ix-dev-art{border:1px solid CanvasText;mask-image:none;-webkit-mask-image:none}}
+
+/* Index 06: a single visual language for moving between project and catalogue.
+   Progressive native transitions; the browser owns navigation and history. */
+.ix-home .ix-intro h1,.ix-inner .section-intro h1,.ix-inner .identity-stage h1{font-weight:550;letter-spacing:-.065em}
+.ix-home .ix-directory h2{color:var(--ex-muted)}
+.ix-home .ix-project-index a{min-width:0}
+.ix-home .ix-project-index a::before{transform-origin:left center;opacity:1;transform:scaleX(0)}
+.ix-home .ix-project-index a[aria-current="true"]::before{transform:scaleX(1)}
+.ix-home .ix-project-index a:focus-visible{outline-offset:3px}
+.ix-home .ix-dev-art{border-radius:0}
+.ix-home .ix-dev-copy h3 a{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration-thickness:1px;text-underline-offset:5px}
+.ix-home .ix-dev-copy h3 a:hover{color:#562a77}
+.ix-home .ix-news h3{line-height:1.12}
+.ix-home .ix-visual-composition .ix-story h3{font-size:clamp(2.8rem,7.2vw,8.5rem)}
+.ix-home .ix-app .ix-visual-composition h3{font-size:clamp(2.8rem,6.6vw,7.8rem)}
+.ix-main-nav a[aria-current]{background:linear-gradient(90deg,#80ff000c,transparent 95%)}
+.ix-language a:focus-visible{outline-offset:2px}
+@media(min-width:761px){.ix-rail{view-transition-name:ix-navigation}}
+.ix-page main{view-transition-name:ix-content}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ ::view-transition-old(ix-navigation),::view-transition-new(ix-navigation){animation:none}
+ ::view-transition-old(ix-content){animation:ix-page-leave 130ms ease-out both}
+ ::view-transition-new(ix-content){animation:ix-page-arrive 320ms var(--ease) both}
+ @keyframes ix-page-leave{to{opacity:0}}
+ @keyframes ix-page-arrive{from{opacity:.3;transform:translateY(8px);clip-path:inset(0 0 2% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+ .ix-home .ix-project-index a::before{transition:transform .28s var(--ease)}
+ .ix-home .ix-panel.ix-enter .ix-story .ix-panel-copy{animation:ix-story-in .48s .05s var(--ease) both}
+ @keyframes ix-story-in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media(max-width:1100px) and (min-width:761px){
+ .ix-home .ix-visual-composition .ix-story h3{font-size:clamp(2.55rem,6.2vw,6.4rem)}
+ .ix-home .ix-app .ix-visual-composition h3{font-size:clamp(2.5rem,5.8vw,5.9rem)}
+}
+@media(max-width:760px){
+ .ix-home .ix-visual-composition .ix-story h3,.ix-home .ix-app .ix-visual-composition h3{font-size:clamp(2.6rem,11.8vw,5.4rem)}
+}
+@media(prefers-reduced-motion:reduce){.ix-page main,.ix-rail{view-transition-name:none}}
+@media(forced-colors:active){.ix-main-nav a[aria-current]{background:none}.ix-home .ix-dev-copy h3 a:hover{color:LinkText}}

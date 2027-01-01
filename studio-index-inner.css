@@ -134,7 +134,7 @@
 .ix-inner .development-entry{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(26px,4vw,60px) 0}
 .ix-inner .development-entry h3{font-size:clamp(2rem,4vw,4.8rem);margin-bottom:20px}
 .ix-inner .development-description p{max-width:45ch}
-.ix-inner .development-entry .ix-dev-art{min-height:180px;aspect-ratio:2.1;mask-image:linear-gradient(90deg,transparent,#000 20%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.ix-inner .development-entry .ix-dev-art{width:100%;max-width:100%;min-height:0;aspect-ratio:2.1;mask-image:linear-gradient(90deg,transparent,#000 20%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%)}
 .ix-inner .development-entry:target .ix-dev-art{filter:saturate(1.2)}
 .ix-inner .news-copy h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em}
 .ix-inner .news-meta time{font-weight:550;font-size:1rem}
@@ -151,3 +151,23 @@
  .ix-inner .development-entry h3{font-size:clamp(1.8rem,8vw,3.2rem)}
 }
 @media(forced-colors:active){.ix-inner #freeride{background:Canvas;color:CanvasText}.ix-inner #freeride .project-copy h3 span{color:CanvasText}.ix-inner #freeride .project-art,.ix-inner .development-entry .ix-dev-art{mask-image:none;-webkit-mask-image:none}.ix-inner #freeride .project-identity,.ix-inner #freeride .specs,.ix-inner #freeride .freeride-release-info p{color:CanvasText}}
+
+/* Index 06 — explicit inline sizing prevents aspect-ratio / min-height
+   from transferring an oversized minimum width into a narrow grid track. */
+.ix-inner .development-grid,.ix-inner .development-entry,.ix-inner .development-description{min-width:0;max-width:100%}
+.ix-inner .development-entry .ix-dev-art{width:100%;min-width:0;max-width:100%;min-height:0;align-self:center;justify-self:stretch}
+.ix-inner .development-entry h3{overflow-wrap:anywhere}
+.ix-inner .development-entry:target{border-bottom-color:#6f299e}
+.ix-inner .development-entry .ix-dev-copy{min-width:0}
+.ix-inner .development-entry .development-note{display:inline-block;font-size:.84rem;line-height:1.4;padding-bottom:4px;border-bottom:1px solid #6f299e66}
+.ix-inner .catalog-tabs a{position:relative;font-weight:500}
+.ix-inner .catalog-tabs a[aria-selected="true"]{font-weight:600}
+.ix-inner #freeride .project-copy h3 span{color:inherit}
+@media(max-width:1000px) and (min-width:761px){
+ .ix-inner .development-entry{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px}
+ .ix-inner .development-entry h3{font-size:clamp(1.7rem,3.8vw,3.5rem)}
+}
+@media(max-width:760px){
+ .ix-inner .development-entry .ix-dev-art{aspect-ratio:2.25}
+ .ix-inner .development-entry{gap:16px}
+}

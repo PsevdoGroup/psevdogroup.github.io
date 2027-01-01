@@ -28,5 +28,7 @@
  }
  addEventListener('popstate',()=>select(fromHash()||entries[0],false));
  addEventListener('hashchange',()=>{const item=fromHash();if(item)select(item,false)});
+ const languageLinks=[...document.querySelectorAll('.ix-language a[hreflang]')];
+ for(const link of languageLinks)link.addEventListener('click',()=>{if(active)link.hash=active.link.hash});
  select(fromHash()||entries[0],false);
 })();

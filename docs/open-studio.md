@@ -131,3 +131,10 @@ Owner feedback after Concept 13: previous redesign still feels like the old site
 - Integrated the FreeRide catalogue presentation with the new home landscape, removed the duplicated decorative title and joined its explainer to the same visual surface.
 - Refined news typography using contrasting serif article titles and increased desktop navigation legibility. Original logo file and palette preserved.
 - New browser assertions for both studies and development geometry. No deployment; Index 05 still needs CI and visual assessment.
+
+## Index 06 — responsive integrity and native continuity
+- Index 05 local package built successfully, but the browser suite detected horizontal overflow after switching to the development catalogue in Chromium and Firefox. Do not treat Index 05 as fully verified.
+- Constrained the decorative studies to their grid track and removed the 180px minimum height that can transfer an oversized minimum width via aspect ratio. Added detailed per-width diagnostics for actual development bounds. This is a proposed fix until CI confirms it.
+- Replaced the remaining arch-style study cropping with open fades; refined the exhibition typography and selected state. Native cross-document content transitions are progressive enhancement only, with static reduced-motion fallback and ordinary browser history.
+- Preserved the selected home project across RU/EN language changes. Added language-switch regression checks.
+- No new offerings, fixed counts, replacement brand mark or external runtime. No deployment.
