@@ -63,6 +63,44 @@ const server=http.createServer(async(req,res)=>{
    assert.deepEqual(errors,[]);checks++;
    await page.close();
   }
+  for(const lang of ['ru','en']){
+   const base='http://127.0.0.1:'+server.address().port+(lang==='ru'?'/about/':'/en/about/');
+   for(const width of [320,360,375,480,720,721,999,1000,1001,1149,1150,1440,1920,2560]){
+    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('response',r=>{if(r.status()>=400&&r.url().startsWith('http://127.0.0.1')&&!r.url().includes('favicon.ico'))errors.push(r.status()+' '+r.url())});
+    await page.goto(base);
+    await page.evaluate(()=>document.fonts.ready);
+    const layout=await page.evaluate(()=>{
+     const root=document.documentElement;
+     const entries=[...document.querySelectorAll('.support-entry')];
+     const buttons=entries.map(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.button')].map(b=>{const a=b.getBoundingClientRect();return a.left>=r.left&&a.right<=r.right+1&&a.top>=r.top&&a.bottom<=r.bottom+1&&a.height>=43})});
+     const actions=entries.map(e=>e.querySelector('.actions').getBoundingClientRect());
+     const nav=[...document.querySelectorAll('.site-nav a')].map(e=>e.getBoundingClientRect());
+     const title=document.querySelector('#about-title'),range=document.createRange();range.selectNodeContents(title);
+     const t=title.getBoundingClientRect(),r=range.getBoundingClientRect();
+     return {viewport:root.clientWidth,scroll:root.scrollWidth,buttons,aligned:Math.abs(actions[0].left-actions[1].left)<2&&Math.abs(actions[0].width-actions[1].width)<2,menuOneRow:nav.every(r=>Math.abs(r.top-nav[0].top)<2),titleFits:r.left>=t.left-2&&r.right<=t.right+2,anchors:['support','support-freeride','support-neposeda','support-development'].every(id=>document.getElementById(id)),email:document.querySelectorAll('a[href="mailto:psevdogroup.supp0rt@yandex.ru"]').length};
+    });
+    const label='about '+lang+' '+width;
+    if([320,721,1440].includes(width))await page.screenshot({path:'browser-check-output/about-'+lang+'-'+width+'.png',fullPage:true});
+    assert.ok(layout.scroll<=layout.viewport+1,label+' horizontal overflow');checks++;
+    assert.ok(layout.titleFits,label+' heading overflow');checks++;
+    assert.ok(layout.buttons.flat().every(Boolean),label+' action overflow');checks++;
+    assert.ok(layout.aligned,label+' uneven action columns');checks++;
+    assert.ok(layout.anchors&&layout.email===2,label+' missing support anchor or email');checks++;
+    assert.deepEqual(errors,[],label+' runtime/resource errors');checks++;
+    if(width>=721&&width<=1149){assert.ok(layout.menuOneRow,label+' wrapped navigation');checks++;}
+    const details=page.locator('.support-notes details'),summary=details.locator('summary');
+    await summary.click();assert.equal(await details.getAttribute('open'),'');checks++;
+    await summary.focus();await page.keyboard.press('Enter');assert.equal(await details.getAttribute('open'),null);checks++;
+    await page.close();
+   }
+   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+   await page.goto(base+'#support-neposeda');
+   assert.equal(await page.locator(':target').getAttribute('id'),'support-neposeda');checks++;
+   await page.close();
+  }
   console.log('Passed '+checks+' browser assertions');
  }finally{if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
