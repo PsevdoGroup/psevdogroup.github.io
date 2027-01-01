@@ -39,8 +39,33 @@ const server=http.createServer(async(req,res)=>{try{
   await page.close();
   const nojs=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});await nojs.goto(base+route);assert.equal(await nojs.locator('.site-nav a:visible').count(),5);checks++;await nojs.close();
   for(const kind of ['mods','apps','news','about','neposeda']){
-   const p=await browser.newPage({viewport:{width:375,height:900},reducedMotion:'reduce'});const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
-   const response=await p.goto(base+dest);assert.ok(response.ok());checks++;assert.ok(await p.locator('main h1').isVisible());checks++;await p.close();
+   const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
+   for(const width of [320,375,721,1440]){
+    const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
+    p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
+    const response=await p.goto(base+dest);assert.ok(response.ok());checks++;
+    const label=lang+' '+kind+' '+width;
+    const geo=await p.evaluate(()=>{
+     const root=document.documentElement,h=document.querySelector('main h1'),r=h.getBoundingClientRect();
+     const ranges=[...document.querySelectorAll('main h1,main h2,main h3,main p,main .actions a')].filter(e=>e.getClientRects().length).map(e=>{const box=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);const b=range.getBoundingClientRect();return b.left>=box.left-2&&b.right<=box.right+2&&box.left>=-1&&box.right<=root.clientWidth+1});
+     return {shell:document.body.classList.contains('os-inner'),title:r.width>0,overflow:root.scrollWidth>root.clientWidth+1,fit:ranges.every(Boolean),arrows:[...document.querySelectorAll('a')].filter(a=>/[↗→↓↑←]/u.test(a.textContent)).length,brand:document.querySelector('.header .brand img').src.endsWith('/brand.webp')};
+    });
+    assert.ok(geo.shell&&geo.title&&geo.brand,label+' shell');checks++;
+    assert.ok(!geo.overflow&&geo.fit,label+' clipped content '+JSON.stringify(geo));checks++;
+    assert.equal(geo.arrows,0,label+' arrow links');checks++;
+    assert.deepEqual(errors,[],label+' resource errors');checks++;
+    if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
+    if(kind==='mods'){
+     await p.locator('#tab-development').click();
+     assert.equal(await p.locator('#tab-development').getAttribute('aria-selected'),'true');checks++;
+     assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
+     if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/inner-'+lang+'-development-'+width+'.png',fullPage:true});
+     await p.locator('#tab-development').focus();await p.keyboard.press('ArrowLeft');
+     assert.equal(await p.locator('#tab-published').getAttribute('aria-selected'),'true');checks++;
+     await p.goto(base+dest+'#forest-unlimited-inventory');assert.ok(await p.locator('#forest-unlimited-inventory').isVisible());checks++;
+    }
+    await p.close();
+   }
   }
  }
  console.log('Open Studio: '+checks+' assertions passed in '+engine);

@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'open-studio.css'
+      - 'open-studio-inner.css'
       - 'tests/open-studio-browser.cjs'
       - 'index.html'
       - 'en/index.html'

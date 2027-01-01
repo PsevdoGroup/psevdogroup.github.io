@@ -26,3 +26,12 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Removed arrow decorations from homepage controls. Inner page redesign remains a separate task.
 - Concept 02 CI failed due to a duplicate locator in the test after adding section navigation; corrected the locator and added checks for full-bleed sections, original logo, arrow-free links, and responsive bounds.
 - New CI and visual review required. No deployment.
+
+## Concept 04 — inner pages
+
+- Rebuilt all ten inner RU/EN pages with one new independent stylesheet. Removed old presentation CSS and unused About visual script. Kept functional menu, catalog tabs and gallery.
+- Mods: large artwork and editorial details, development projects unboxed. Apps and Neposeda: matching pale-green product presentation, feature lists without card frames.
+- News: editorial date and article columns. About: existing logo without the decorative orbit; support actions and original information preserved.
+- Removed arrow decorations from links. All original anchor destinations are identical in order. Original logo files, project facts, redirects and privacy pages unchanged.
+- Added browser coverage for all ten pages at 320, 375, 721 and 1440 widths, checking clipped text, resource errors, branding, tab navigation and deep links.
+- Concept 03 CI still pending at start of this iteration; new checks and visual inspection required. No deployment.
