@@ -46,7 +46,7 @@ pause
 """
 (out / "Start-preview.cmd").write_bytes(cmd.replace("\n","\r\n").encode("ascii"))
 (out / "README-RU.txt").write_text(
-    "PsevdoGroup — Open Studio\n\n"
+    "PsevdoGroup — Studio Index\n\n"
     "1. Распакуйте весь архив в отдельную папку.\n"
     "2. Для запуска требуется Python 3.8 или новее.\n"
     "3. Windows: дважды нажмите Start-preview.cmd.\n"

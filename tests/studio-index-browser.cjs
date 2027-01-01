@@ -125,6 +125,17 @@ const server=http.createServer(async(req,res)=>{try{
    assert.deepEqual(errors,[]);checks++;
    await page.close();
   }
+  const languagePage=await browser.newPage({viewport:{width:1024,height:500},reducedMotion:'reduce'});
+  const localized=[['mods/','#forest-navigator'],['apps/','#neposeda'],['news/','#site-structure-2026-12-31'],['about/','#support-neposeda'],['/neposeda/'+(lang==='en'?'en/':''),'#features']];
+  for(const [path,hash] of localized){
+   await languagePage.goto(base+(path.startsWith('/')?path:route+path)+hash);
+   const other=languagePage.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]');
+   await languagePage.waitForFunction(h=>[...document.querySelectorAll('.ix-language a[hreflang]')].every(e=>e.hash===h),hash);checks++;
+   await other.click();
+   assert.ok(languagePage.url().endsWith(hash));checks++;
+   assert.ok(await languagePage.locator(hash).isVisible());checks++;
+  }
+  await languagePage.close();
   const journal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await journal.goto(base+route);
   await journal.locator('.ix-news-story h3 a').click();
@@ -158,12 +169,17 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(await p.locator('main h1').isVisible());checks++;
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
+    assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=13');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=9');checks++;
     assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
 
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
     if(kind==='mods'){
      const demo=p.locator('[data-feature-explainer]');await demo.locator('button[data-feature="up"]').click();assert.equal(await demo.getAttribute('data-mode'),'up');checks++;
      await p.locator('#tab-development').click();assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
+     assert.ok(await p.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#development')),dest+' language URLs updated before click');checks++;
+     await p.evaluate(()=>{location.hash='#forest-navigator'});
+     await p.waitForFunction(()=>[...document.querySelectorAll('.ix-language a[hreflang]')].every(e=>e.hash==='#forest-navigator'));checks++;
      assert.ok(await p.locator('#forest-navigator .ix-dev-art').isVisible());checks++;
      assert.ok(await p.locator('#forest-unlimited-inventory .ix-dev-art').isVisible());checks++;
      const devBounds=await p.evaluate(()=>{
