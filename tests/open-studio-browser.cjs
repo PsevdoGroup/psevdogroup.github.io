@@ -64,6 +64,9 @@ const server=http.createServer(async(req,res)=>{try{
   await page.locator('.os-index a[href="#projects"]').click();assert.ok(page.url().endsWith('#projects'));checks++;
   await page.waitForFunction(()=>document.querySelector('[data-chapters] a[aria-current="location"]')?.hash==='#projects');
   assert.equal(await page.locator('[data-chapters] a[aria-current="location"]').count(),1);checks++;
+  // Anchors intentionally leave space above the destination; scroll into the chapter before testing sticking.
+  await page.evaluate(()=>window.scrollBy(0,160));
+  await page.waitForFunction(()=>Math.abs(document.querySelector('[data-chapters]').getBoundingClientRect().top)<2);
   const sticky=await page.locator('[data-chapters]').evaluate(e=>({position:getComputedStyle(e).position,top:e.getBoundingClientRect().top}));
   assert.ok(sticky.position==='sticky'&&Math.abs(sticky.top)<2,'chapter navigation sticks');checks++;
 
