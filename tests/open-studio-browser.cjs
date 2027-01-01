@@ -29,6 +29,10 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(layout2.fullBleed&&layout2.index===3,lang+' '+width+' full-bleed project layout');checks++;
    assert.equal(layout2.arrowLinks,0,lang+' '+width+' decorative arrows');checks++;
    assert.ok(layout2.brandSrc==='/brand.webp'&&layout2.originalMark);checks++;
+   assert.equal(await page.locator('.os-app-field img').count(),1);checks++;
+   assert.equal(await page.locator('.os-app-number,.os-app-number-label').count(),0);checks++;
+   assert.ok(!(await page.locator('#project-neposeda').innerText()).match(/\b110\b/));checks++;
+
    const polish=await page.evaluate(()=>{
     const logo=document.querySelector('.os-footer .brand').getBoundingClientRect(),footer=document.querySelector('.os-footer').getBoundingClientRect();
     const art=getComputedStyle(document.querySelector('.os-forest'),'::before');
@@ -71,6 +75,12 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(!geo.overflow&&geo.fit,label+' clipped content '+JSON.stringify(geo));checks++;
     assert.equal(geo.arrows,0,label+' arrow links');checks++;
     assert.deepEqual(errors,[],label+' resource errors');checks++;
+    if(kind==='apps'||kind==='neposeda'){
+     assert.equal(await p.locator('[data-project-value="neposeda.version"]').count(),1);checks++;
+     assert.ok(!/\b110\b/.test(await p.locator('main').innerText()),label+' no stale count');checks++;
+    }
+    if(kind==='mods'){assert.equal(await p.locator('.catalog-tabs .count').count(),0);checks++;}
+
     if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
     if(kind==='mods'){
      await p.locator('#tab-development').click();

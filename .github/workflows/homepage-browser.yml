@@ -4,6 +4,15 @@ on:
     paths:
       - 'open-studio.css'
       - 'open-studio-feature.js'
+      - 'data/project-info.json'
+      - 'tools/sync-project-info.cjs'
+      - 'apps/**'
+      - 'en/apps/**'
+      - 'mods/**'
+      - 'en/mods/**'
+      - 'neposeda/**'
+      - 'news/**'
+      - 'en/news/**'
       - 'open-studio-inner.css'
       - 'tests/open-studio-browser.cjs'
       - 'index.html'
@@ -43,6 +52,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tools/sync-project-info.cjs --check
       - run: node tests/open-studio-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
