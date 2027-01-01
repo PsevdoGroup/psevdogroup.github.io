@@ -28,12 +28,16 @@ function size(){
  canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
  ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);dirty=false;return true;
 }
-function project(t,track){
- const a=t+scroll*.44,rad=Math.min(width*.43,height*.56)*track.r;
- const rx=Math.cos(a)*rad,ry=Math.sin(a)*rad*Math.cos(track.tilt),z=Math.sin(a)*rad*Math.sin(track.tilt);
+// One projection setup per track per frame, rather than one per point.
+function projector(track){
+ const rad=Math.min(width*.43,height*.56)*track.r;
+ const ryScale=rad*Math.cos(track.tilt),zScale=rad*Math.sin(track.tilt);
  const angle=track.rot+x*.13,cos=Math.cos(angle),sin=Math.sin(angle);
- const k=1+z/(Math.max(width,height)*2.5);
- return {x:width*.5+(rx*cos-ry*sin)*k+x*8,y:height*.5+(rx*sin+ry*cos)*k+y*7,z,k};
+ const shift=scroll*.44,depth=Math.max(width,height)*2.5,cx=width*.5+x*8,cy=height*.5+y*7;
+ return t=>{
+  const a=t+shift,s=Math.sin(a),rx=Math.cos(a)*rad,ry=s*ryScale,z=s*zScale,k=1+z/depth;
+  return {x:cx+(rx*cos-ry*sin)*k,y:cy+(rx*sin+ry*cos)*k,z,k};
+ };
 }
 function draw(time){
  ctx.clearRect(0,0,width,height);
@@ -45,17 +49,18 @@ function draw(time){
   ctx.beginPath();ctx.arc(px,py,i%7===0?1.6:.85,0,tau);ctx.fill();
  }
  for(const track of tracks){
+  const project=projector(track);
   ctx.beginPath();
-  for(let i=0;i<=100;i++){const p=project(i/100*tau,track);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}
+  for(let i=0;i<=100;i++){const p=project(i/100*tau);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}
   ctx.strokeStyle='rgba('+track.color+',.28)';ctx.lineWidth=1;ctx.stroke();
   const head=time*track.speed+track.phase+scroll*.85;
   for(let i=0;i<22;i++){
-   const p=project(head-i*.035*Math.sign(track.speed),track);
+   const p=project(head-i*.035*Math.sign(track.speed));
    const alpha=(1-i/22)*.86;
    ctx.fillStyle='rgba('+track.color+','+alpha+')';
    ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.5,(2.3-i*.075)*p.k),0,tau);ctx.fill();
   }
-  const p=project(head,track);
+  const p=project(head);
   const glow=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,13);
   glow.addColorStop(0,'rgba('+track.color+',.55)');glow.addColorStop(1,'rgba('+track.color+',0)');
   ctx.fillStyle=glow;ctx.fillRect(p.x-13,p.y-13,26,26);
