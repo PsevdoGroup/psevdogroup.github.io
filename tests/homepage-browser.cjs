@@ -1,4 +1,7 @@
-const {chromium}=require('playwright');
+const {chromium,firefox,webkit}=require('playwright');
+const engine=process.env.BROWSER||'chromium';
+const browserType={chromium,firefox,webkit}[engine];
+if(!browserType)throw Error('Unknown browser: '+engine);
 const fs=require('node:fs/promises');
 const http=require('node:http');
 const path=require('node:path');
@@ -18,7 +21,8 @@ const server=http.createServer(async(req,res)=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  let browser,checks=0;
  try{
-  browser=await chromium.launch({headless:true});
+  browser=await browserType.launch({headless:true});
+  console.log('Engine: '+engine);
   await fs.mkdir('browser-check-output',{recursive:true});
   for(const lang of ['ru','en']){
    for(const width of [320,360,375,720,721,999,1000,1149,1150,1440,1920,2560]){
@@ -151,6 +155,6 @@ const server=http.createServer(async(req,res)=>{
     await fallback.close();
    }
   }
-  console.log('Passed '+checks+' browser assertions');
+  console.log('Passed '+checks+' browser assertions in '+engine);
  }finally{if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
