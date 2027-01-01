@@ -1,0 +1,104 @@
+/* Digital Future: scoped to home and about. Existing catalogs retain Signature. */
+.digital-future{--future-ease:cubic-bezier(.22,1,.36,1);--future-gap:clamp(20px,3vw,40px)}
+.digital-future main{padding-block:24px 56px}
+.digital-future .future-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;min-height:clamp(320px,34vw,480px);padding:clamp(20px,4vw,48px) 0;isolation:isolate}
+.digital-future .future-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 74% 48%,#261438 0%,transparent 42%),radial-gradient(ellipse at 86% 60%,#183014 0%,transparent 38%)}
+.digital-future .hero-copy{min-width:0;position:relative;z-index:2}
+.digital-future .wordmark{font-size:clamp(2.4rem,6.1vw,6.2rem);line-height:1.04;letter-spacing:-.07em;margin:0 0 16px}
+.digital-future .hero-copy>p{font-size:clamp(1.05rem,2vw,1.55rem);color:var(--ink);font-weight:550;margin:0 0 24px;max-width:32ch}
+.digital-future .explore-link{display:inline-flex;align-items:center;gap:14px;min-height:48px;color:var(--ink);text-decoration:none;font-weight:650}
+.digital-future .explore-link .round-arrow{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#142009;font-size:1.5rem;line-height:1;transition:transform .25s var(--future-ease)}
+.digital-future .explore-link:hover .round-arrow{transform:translateY(4px)}
+.digital-future .brand-stage{position:relative;display:grid;place-items:center;aspect-ratio:1.25;min-width:0;isolation:auto}
+.digital-future .brand-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.digital-future .brand-stage img{width:min(66%,320px);height:auto;position:relative;z-index:1;mix-blend-mode:screen;filter:contrast(1.15);transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .3s var(--future-ease)}
+.digital-future .stage-orbit{fill:none;stroke-width:1.2;opacity:.48}
+.digital-future .stage-signal{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:20 980;stroke-dashoffset:0}
+.digital-future .section-heading{margin:0 0 18px;align-items:center}
+.digital-future .section-heading h2{font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.045em}
+.digital-future .product-stage{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.digital-future .product-panel{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:clamp(340px,31vw,430px);overflow:hidden;border:1px solid #45384f;border-radius:20px;background:#171421;transition:border-color .25s,transform .3s var(--future-ease)}
+.digital-future .product-panel::before{content:"";position:absolute;inset:0;z-index:-2;transition:transform .65s var(--future-ease)}
+.digital-future .product-panel.forest-panel::before{background:url("/forest-hero.svg") center 42%/cover no-repeat}
+.digital-future .product-panel.forest-panel::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#090910 0%,#090910ed 25%,#09091094 51%,transparent 90%)}
+.digital-future .product-panel.app-panel{background:radial-gradient(ellipse at 66% 20%,#2c6948,#0b3529 50%,#101b19);border-color:#41604b}
+.digital-future .product-panel.app-panel::before{background:repeating-radial-gradient(ellipse at 75% 22%,transparent 0 29px,#c9f49c13 30px 31px,transparent 32px 57px)}
+.digital-future .product-panel.app-panel::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#0b1512 0%,#0b1512df 28%,transparent 80%)}
+.digital-future .panel-visual{display:flex;align-items:center;justify-content:center;min-height:110px;flex:1;padding:20px}
+.digital-future .panel-visual img{width:clamp(88px,11vw,156px);border-radius:22%;filter:drop-shadow(0 10px 24px #0007);transition:transform .4s var(--future-ease)}
+.digital-future .panel-content{position:relative;z-index:2;padding:clamp(20px,2.7vw,34px);min-width:0}
+.digital-future .panel-content h3{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 10px;color:#fff}
+.digital-future .panel-content h3 span{color:var(--accent)}
+.digital-future .app-panel .panel-content h3{color:#d9ffbd}
+.digital-future .panel-content .panel-meta{font-size:.84rem;font-weight:650;color:#d9d3e2;margin:0 0 10px}
+.digital-future .panel-content>p:not(.panel-meta){color:#e6e1eb;margin:0 0 18px;max-width:48ch}
+.digital-future .panel-content .actions{margin:0;gap:8px}
+.digital-future .panel-content .secondary{background:#121017bb;border-color:#85778e;color:#fff}
+.digital-future .app-panel .primary{background:#c9f49c;border-color:#c9f49c;color:#10251c}
+.digital-future .art-caption{z-index:2}
+.digital-future .light-surface{position:relative}
+.digital-future .pointer-light{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(250px circle at var(--px,50%) var(--py,50%),#c866ff15,transparent 75%);transition:opacity .25s}
+.digital-future .forest-panel .pointer-light{background:radial-gradient(250px circle at var(--px,50%) var(--py,50%),#80ff0014,transparent 75%)}
+.digital-future .secondary-zone{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--future-gap);margin-top:clamp(32px,5vw,60px)}
+.digital-future .secondary-zone section{min-width:0}
+.digital-future .secondary-zone h2{font-size:1.4rem;margin:0 0 16px}
+.digital-future .development-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.digital-future .signal-link{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;min-height:156px;padding:20px;border:1px solid #4d365d;border-radius:14px;background:linear-gradient(145deg,#241633,#15131e 80%);text-decoration:none;color:var(--ink);overflow:hidden;isolation:isolate}
+.digital-future .signal-link.news-signal{background:linear-gradient(145deg,#1d2b18,#15131e 80%);border-color:#415139;min-height:156px}
+.digital-future .signal-link strong{font-size:1.13rem;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
+.digital-future .signal-link small,.digital-future .signal-link time{font-size:.87rem;color:var(--muted)}
+.digital-future .signal-link .signal-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #74568a;border-radius:50%;color:#e2b4ff;flex:none;transition:transform .25s var(--future-ease)}
+.digital-future .news-signal .signal-icon{color:#bfff87;border-color:#608448}
+.digital-future .signal-link:hover{border-color:var(--purple);color:var(--ink)}
+.digital-future .news-signal:hover{border-color:var(--accent)}
+.digital-future .signal-link>div{min-width:0}
+.digital-future .signal-link>div>*{display:block}
+.digital-future .signal-link strong+small{margin-top:6px}
+/* About: concise introduction and a support hub, not a second homepage. */
+.digital-future .identity-stage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;padding:24px 0 36px;border-bottom:1px solid var(--line)}
+.digital-future .identity-stage h1{font-size:clamp(2rem,4.7vw,4.2rem);letter-spacing:-.055em;margin:0 0 16px}
+.digital-future .identity-stage p{font-size:clamp(1rem,1.6vw,1.22rem);max-width:52ch;margin:0}
+.digital-future .identity-stage .brand-stage{width:clamp(180px,25vw,340px)}
+.digital-future .identity-stage .brand-stage img{width:58%}
+.digital-future .support-section{border:0;padding:0;margin:32px 0 0}
+.digital-future .support-section h2{font-size:clamp(1.65rem,3vw,2.25rem);margin:0 0 18px}
+.digital-future .support-hub{display:grid;gap:12px}
+.digital-future .support-entry{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(160px,auto);gap:20px;align-items:center;min-width:0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.digital-future .support-entry.app-support{border-color:#375346;background:linear-gradient(120deg,#17291e,#15131e 60%)}
+.digital-future .support-entry .product-icon{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.digital-future .support-entry .forest-icon{background:url("/forest-hero.svg") center/cover no-repeat}
+.digital-future .support-entry h3{font-size:1.35rem;margin:0 0 8px}
+.digital-future .support-entry p{margin:0;font-size:.95rem;overflow-wrap:anywhere}
+.digital-future .support-entry .actions{justify-content:flex-end;margin:0;max-width:340px}
+.digital-future .app-support .primary{background:#c9f49c;border-color:#c9f49c;color:#10251c}
+.digital-future .support-notes{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);border-top:1px solid var(--line);padding-top:16px}
+.digital-future .support-notes summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650;color:var(--ink)}
+.digital-future .support-notes summary:focus-visible{outline:2px solid #e7bfff;outline-offset:3px}
+.digital-future .support-notes p{font-size:.9rem;margin:0 0 12px}
+.digital-future .support-notes .legal-note{font-size:.84rem}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .digital-future .light-surface:hover>.pointer-light{opacity:1}
+ .digital-future .product-panel:hover{border-color:var(--accent)}
+ .digital-future .product-panel.app-panel:hover{border-color:#c9f49c}
+ .digital-future .product-panel:hover::before{transform:scale(1.045)}
+ .digital-future .product-panel:hover .panel-visual img{transform:translateY(-5px)}
+ .digital-future .signal-link:hover .signal-icon{transform:translate(3px,-3px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future .hero-copy{animation:future-rise .7s var(--future-ease) backwards}
+ .digital-future .brand-stage svg{animation:future-appear 1s var(--future-ease)}
+ .digital-future .stage-signal{animation:future-trace 3s ease-out 1}
+ .digital-future .brand-stage img{animation:future-appear .9s ease-out}
+ .digital-future .revealed{animation:future-rise .65s var(--future-ease) backwards}
+ @keyframes future-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ @keyframes future-appear{from{opacity:0}to{opacity:1}}
+ @keyframes future-trace{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+ ::view-transition-old(studio-content){animation:future-out .18s ease-out both}
+ ::view-transition-new(studio-content){animation:future-in .42s var(--future-ease) both}
+ @keyframes future-out{to{opacity:0;transform:translateY(-6px)}}
+ @keyframes future-in{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+@media(max-width:1000px){.digital-future .secondary-zone{grid-template-columns:1fr}.digital-future .support-entry{grid-template-columns:56px minmax(0,1fr)}.digital-future .support-entry .actions{grid-column:2;justify-content:flex-start;max-width:none}.digital-future .support-entry .product-icon{width:56px;height:56px}}
+@media(max-width:720px){.digital-future main{padding-block:18px 36px}.digital-future .future-hero{grid-template-columns:1fr;min-height:0;gap:12px;padding:8px 0 32px}.digital-future .brand-stage{grid-row:1;width:min(100%,320px);justify-self:center;aspect-ratio:1.7}.digital-future .brand-stage img{width:min(56%,172px)}.digital-future .wordmark{font-size:clamp(2.35rem,9vw,4rem)}.digital-future .future-hero::before{background:radial-gradient(ellipse at 50% 25%,#251635,transparent 58%)}.digital-future .product-stage{grid-template-columns:1fr}.digital-future .product-panel{min-height:340px}.digital-future .panel-content{padding:20px}.digital-future .development-strip{grid-template-columns:1fr}.digital-future .signal-link{min-height:120px}.digital-future .identity-stage{grid-template-columns:1fr;padding:8px 0 24px;gap:16px}.digital-future .identity-stage .brand-stage{display:none}.digital-future .support-entry{padding:18px;gap:14px}.digital-future .support-notes{grid-template-columns:1fr;gap:12px}}
+@media(max-width:460px){.digital-future .support-entry{grid-template-columns:48px minmax(0,1fr)}.digital-future .support-entry .product-icon{width:48px;height:48px}.digital-future .support-entry .actions{grid-column:1/-1}.digital-future .panel-content .actions .button,.digital-future .support-entry .actions .button{flex:1 1 auto}.digital-future .support-entry .actions .primary{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.digital-future .brand-stage img,.digital-future .product-panel::before,.digital-future .panel-visual img{transform:none!important}.digital-future .pointer-light{display:none}}
