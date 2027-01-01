@@ -73,6 +73,14 @@ const server=http.createServer(async(req,res)=>{try{
    assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-neposeda');checks++;
    assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(232, 244, 220)');checks++;
    assert.ok(await page.locator('#project-neposeda .ix-story .ix-panel-copy').isVisible());checks++;
+   const appCover=await page.locator('#project-neposeda .ix-visual-composition').evaluate(e=>{
+    const a=e.querySelector('.ix-app-art'),s=e.querySelector('.ix-story'),img=a.querySelector('img');
+    const ar=a.getBoundingClientRect(),sr=s.getBoundingClientRect(),er=e.getBoundingClientRect();
+    return {artLeft:ar.right<=sr.left+1,storyFirst:sr.bottom<=ar.top+1,fit:[ar,sr].every(r=>r.left>=er.left-1&&r.right<=er.right+1&&r.bottom<=er.bottom+1),icon:img.getAttribute('src')==='/neposeda/assets/icon.svg'&&img.complete&&img.naturalWidth>0};
+   });
+   assert.ok(appCover.fit&&appCover.icon&&(width>760?appCover.artLeft:appCover.storyFirst),label+' distinct app cover '+JSON.stringify(appCover));checks++;
+   assert.ok(await page.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#project-neposeda')),label+' language URLs preserve selected app before click');checks++;
+
    assert.ok(await page.locator('#ix-app-title').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1}));checks++;
    assert.ok(await page.locator('#project-freeride').isHidden());checks++;
    assert.ok(page.url().endsWith('#project-neposeda'));checks++;
@@ -80,6 +88,7 @@ const server=http.createServer(async(req,res)=>{try{
    if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-neposeda.png',fullPage:true});
    await page.goBack();await page.waitForFunction(()=>!document.getElementById('project-freeride').hidden);
    assert.ok(await page.locator('#project-freeride').isVisible());checks++;
+   assert.ok(await page.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#project-freeride')),label+' language URLs restored after back');checks++;
    assert.deepEqual(errors,[]);checks++;
    await page.close();
   }

@@ -476,3 +476,66 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
  .ix-home .ix-dev-entry:hover .ix-dev-art{transform:translateY(-4px)}
 }
 @media(forced-colors:active){.ix-home .ix-development .ix-dev-entry .ix-dev-art{mask-image:none;-webkit-mask-image:none}}
+
+
+/* Index 10 — two different editorial compositions, not a reskinned template.
+   FreeRide remains panoramic; Neposeda is an illustrated product cover. */
+.ix-home .ix-app .ix-visual-composition{
+ display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+ gap:clamp(18px,3vw,54px);align-items:center;
+ padding:clamp(24px,4.2vw,72px) var(--gutter);
+ min-height:clamp(390px,39vw,620px);
+}
+.ix-home .ix-app .ix-visual-composition .ix-app-art{
+ position:relative;inset:auto!important;grid-column:1;grid-row:1;
+ width:100%;height:auto;min-height:0;aspect-ratio:1.04;
+ margin:0;padding:0;z-index:0;display:grid;place-items:center;
+ overflow:visible;mask-image:none;-webkit-mask-image:none;
+}
+.ix-home .ix-app .ix-app-art::before{
+ inset:-4%;background-position:center;background-size:cover;
+ mask-image:radial-gradient(ellipse at 48% 49%,#000 29%,#000c 50%,transparent 73%);
+ -webkit-mask-image:radial-gradient(ellipse at 48% 49%,#000 29%,#000c 50%,transparent 73%);
+}
+.ix-home .ix-app .ix-app-art img{
+ width:clamp(110px,22vw,340px);max-width:70%;height:auto;max-height:76%;
+ margin:0;justify-self:center;align-self:center;
+ filter:drop-shadow(0 22px 26px #193e3430);
+}
+.ix-home .ix-app .ix-story{
+ grid-column:2;grid-row:1;align-self:center;margin:0;
+}
+.ix-home .ix-app .ix-visual-composition .ix-story h3{
+ font-size:clamp(2.05rem,5.5vw,7rem);font-weight:400;
+ line-height:1.03;letter-spacing:-.065em;white-space:normal;overflow-wrap:anywhere;
+ margin:0 0 clamp(16px,2.4vw,36px);
+}
+.ix-home .ix-app .ix-panel-copy{max-width:42ch}
+.ix-home .ix-app .ix-panel-copy p:not(.ix-panel-meta){
+ font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.55;
+}
+.ix-home .ix-app .ix-panel-copy .ix-panel-meta{letter-spacing:.015em}
+@media(min-width:761px) and (max-width:1100px){
+ .ix-home .ix-app .ix-visual-composition{gap:20px;min-height:390px}
+ .ix-home .ix-app .ix-visual-composition .ix-story h3{font-size:clamp(2rem,4.8vw,4rem)}
+}
+@media(max-width:760px){
+ .ix-home .ix-app .ix-visual-composition{
+  grid-template-columns:minmax(0,1fr);gap:18px;min-height:0;
+  padding:28px var(--gutter) 24px;
+ }
+ .ix-home .ix-app .ix-story{grid-column:1;grid-row:1}
+ .ix-home .ix-app .ix-visual-composition .ix-app-art{
+  grid-column:1;grid-row:2;aspect-ratio:1.55;max-height:350px;
+ }
+ .ix-home .ix-app .ix-visual-composition .ix-story h3{font-size:clamp(2.4rem,11vw,5.5rem)}
+ .ix-home .ix-app .ix-app-art img{width:clamp(110px,34vw,230px)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .ix-home .ix-app .ix-app-art img{transition:transform .65s var(--ease)}
+ .ix-home .ix-app .ix-app-art:hover img{transform:translateY(-7px) rotate(-3deg)}
+}
+@media(forced-colors:active){
+ .ix-home .ix-app .ix-app-art::before{display:none}
+ .ix-home .ix-app .ix-visual-composition .ix-story h3{background:Canvas;color:CanvasText}
+}

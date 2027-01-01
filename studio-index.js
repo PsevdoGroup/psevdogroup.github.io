@@ -5,6 +5,7 @@
  const entries=links.map(link=>({link,panel:document.getElementById(link.dataset.project)})).filter(e=>e.panel);
  if(!entries.length)return;
  const exhibition=document.querySelector('.ix-exhibition');
+ const languageLinks=[...document.querySelectorAll('.ix-language a[hreflang]')];
  let active;
  function select(entry,animate){
   if(!entry||entry===active)return;
@@ -14,6 +15,8 @@
    if(item===entry)item.link.setAttribute('aria-current','true');else item.link.removeAttribute('aria-current');
   }
   active=entry;
+  // Keep the destination valid for copy link, context menu and new-tab navigation too.
+  for(const link of languageLinks)link.hash=entry.link.hash;
   if(exhibition)exhibition.dataset.active=entry.panel.id;
   if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)entry.panel.classList.add('ix-enter');
  }
@@ -39,7 +42,5 @@
  });
  addEventListener('popstate',()=>select(fromHash()||entries[0],false));
  addEventListener('hashchange',()=>{const item=fromHash();if(item)select(item,false)});
- const languageLinks=[...document.querySelectorAll('.ix-language a[hreflang]')];
- for(const link of languageLinks)link.addEventListener('click',()=>{if(active)link.hash=active.link.hash});
  select(fromHash()||entries[0],false);
 })();
