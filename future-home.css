@@ -162,9 +162,9 @@
 .digital-future.home-page .forest-panel .zip-trace{fill:none;stroke:#80ff00;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 988;opacity:.8}
 .digital-future.home-page .app-panel.world-panel{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);background:#101b18;border-color:#42654e}
 .digital-future.home-page .app-panel.world-panel::before,.digital-future.home-page .app-panel.world-panel::after{content:none}
-.digital-future.home-page .app-panel.world-panel .panel-visual{min-height:340px;background:radial-gradient(ellipse at 48% 48%,#275d42 0%,#11372b 47%,#10201b 85%)}
+.digital-future.home-page .app-panel.world-panel .panel-visual{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:340px;background:radial-gradient(ellipse at 48% 48%,#275d42 0%,#11372b 47%,#10201b 85%)}
 .digital-future.home-page .app-panel.world-panel .world-art{opacity:.94}
-.digital-future.home-page .app-panel.world-panel .panel-visual img{position:relative;z-index:1;width:clamp(100px,14vw,184px);max-width:37%;transform:translateY(var(--art-shift,0px));filter:drop-shadow(0 16px 30px #0009);border-radius:23%}
+.digital-future.home-page .app-panel.world-panel .panel-visual img{position:relative;z-index:1;width:clamp(112px,16vw,216px);max-width:44%;transform:translateY(var(--art-shift,0px));filter:drop-shadow(0 16px 30px #0009);border-radius:23%}
 .digital-future.home-page .app-panel .discovery-trace{fill:none;stroke:#c9f49c;stroke-width:2.5;stroke-dasharray:14 986;stroke-linecap:round}
 .digital-future.home-page .world-panel .panel-content .panel-meta{font-size:.84rem;letter-spacing:0}
 .digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2.4rem,4.7vw,4.8rem)}
@@ -188,7 +188,7 @@
  .digital-future.home-page .world-panel .panel-content{grid-column:1;grid-row:2;padding:22px}
  .digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2.2rem,8vw,3.4rem)}
  .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#121019 0%,transparent 28%)}
- .digital-future.home-page .app-panel.world-panel .panel-visual img{width:clamp(80px,24vw,136px)}
+ .digital-future.home-page .app-panel.world-panel .panel-visual img{width:clamp(90px,28vw,168px)}
 }
 @media(prefers-reduced-motion:reduce){
  .digital-future.home-page .world-landscape{transform:none!important}
@@ -322,4 +322,26 @@
 @media(max-width:360px){.digital-future .header.nav-enhanced{grid-template-areas:"brand" "tools" "toggle" "nav"}}
 @media(prefers-reduced-motion:no-preference){
  .digital-future.home-page .world-panel.revealed:focus-within .world-landscape{animation:none}
+}
+
+/* Visual review of real Chromium screenshots. Keep arrows attached to the
+   corresponding content and let the Neposeda artwork establish a focal point. */
+.digital-future.home-page .signal-link{
+ display:grid;grid-template-columns:minmax(0,1fr) 36px;
+ align-items:center;justify-content:initial;gap:12px;
+ min-height:128px;padding:clamp(16px,1.8vw,22px)
+}
+.digital-future.home-page .signal-link.news-signal{min-height:128px}
+.digital-future.home-page .signal-link .signal-icon{grid-column:2;grid-row:1;align-self:center;justify-self:end}
+.digital-future.home-page .signal-link>div{grid-column:1;grid-row:1;min-width:0}
+.digital-future.home-page .signal-link strong{line-height:1.35}
+.digital-future.home-page .secondary-zone section{min-width:0}
+@media(min-width:721px) and (max-width:1149px){
+ .digital-future.home-page .header .site-nav{flex-wrap:nowrap;justify-content:space-between;gap:4px}
+ .digital-future.home-page .header .site-nav a{min-width:0;flex:0 1 auto;padding-inline:7px;font-size:clamp(.76rem,1.45vw,.88rem);text-align:center;overflow-wrap:normal}
+ .digital-future.home-page .header .site-nav a span{text-wrap:balance}
+}
+@media(max-width:720px){
+ .digital-future.home-page .signal-link,.digital-future.home-page .signal-link.news-signal{min-height:104px}
+ .digital-future.home-page .app-panel.world-panel .panel-visual{grid-template-rows:minmax(0,1fr)}
 }

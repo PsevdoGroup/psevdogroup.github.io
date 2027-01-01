@@ -16,7 +16,7 @@ on:
       - '.github/workflows/homepage-browser.yml'
       - 'tests/homepage-browser.cjs'
   push:
-    branches: [digital-future-release-polish]
+    branches: [digital-future-release-polish, digital-future-visual-review]
 permissions:
   contents: read
 jobs:
