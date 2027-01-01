@@ -166,8 +166,27 @@ const server=http.createServer(async(req,res)=>{try{
       return {viewport:root.clientWidth,scroll:root.scrollWidth,out};
      });
      assert.ok(devBounds.scroll<=devBounds.viewport+1&&devBounds.out.every(e=>e.left>=-1&&e.right<=devBounds.viewport+1),dest+' '+width+' development bounds '+JSON.stringify(devBounds));checks++;
+     const alternating=await p.locator('.development-entry').evaluateAll(nodes=>nodes.map(e=>{
+      const a=e.querySelector('.ix-dev-art').getBoundingClientRect(),c=e.querySelector('.ix-dev-copy').getBoundingClientRect();
+      return {left:a.right<=c.left+1,right:c.right<=a.left+1,below:c.bottom<=a.top+1};
+     }));
+     assert.ok(width>760?alternating[0].right&&alternating[1].left:alternating.every(x=>x.below),dest+' '+width+' alternating studies '+JSON.stringify(alternating));checks++;
 
 
+
+    }
+    if(kind==='apps'){
+     const art=await p.locator('.neposeda-card').evaluate(e=>{
+      const a=e.querySelector('.neposeda-art').getBoundingClientRect(),c=e.querySelector('.project-copy').getBoundingClientRect(),b=e.getBoundingClientRect(),i=e.querySelector('img');
+      return {left:a.right<=c.left+1,below:c.bottom<=a.top+1,fit:[a,c].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),icon:i.getAttribute('src')==='/neposeda/assets/icon.svg'&&i.complete&&i.naturalWidth>0,route:e.querySelectorAll('.ix-catalog-route').length};
+     });
+     assert.ok(art.fit&&art.icon&&art.route===1&&(width>760?art.left:art.below),dest+' '+width+' app catalog spread '+JSON.stringify(art));checks++;
+    }
+    if(kind==='mods'||kind==='apps'){
+     const intro=await p.locator('.section-intro').evaluate(e=>{
+      const a=e.querySelector('h1').getBoundingClientRect(),b=e.querySelector('p').getBoundingClientRect(),r=e.getBoundingClientRect();return [a,b].every(x=>x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1);
+     });
+     assert.ok(intro,dest+' '+width+' catalog heading fits');checks++;
     }
     if(kind==='neposeda'){assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;}
     if(kind==='about'){
