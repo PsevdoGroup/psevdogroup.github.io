@@ -15,18 +15,32 @@
    if(item===entry)item.link.setAttribute('aria-current','true');else item.link.removeAttribute('aria-current');
   }
   active=entry;
-  // Keep the destination valid for copy link, context menu and new-tab navigation too.
-  for(const link of languageLinks)link.hash=entry.link.hash;
+  syncLanguage();
   if(exhibition)exhibition.dataset.active=entry.panel.id;
   if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)entry.panel.classList.add('ix-enter');
  }
- function fromHash(){return entries.find(e=>('#'+e.panel.id)===location.hash)}
+ function fromHash(){
+  let id=location.hash.slice(1);
+  try{id=decodeURIComponent(id)}catch{}
+  const target=id&&document.getElementById(id);
+  return target&&entries.find(e=>e.panel===target||e.panel.contains(target));
+ }
+ function syncLanguage(){
+  if(!active)return;
+  let id=location.hash.slice(1);
+  try{id=decodeURIComponent(id)}catch{}
+  const target=id&&document.getElementById(id);
+  const panel=fromHash();
+  const hash=target&&target.closest('main')&&(!panel||panel===active)?location.hash:active.link.hash;
+  for(const link of languageLinks)link.hash=hash;
+ }
  for(const item of entries){
   item.link.addEventListener('click',event=>{
    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    event.preventDefault();
    select(item,true);
    if(location.hash!==item.link.hash)history.pushState(null,'',item.link.hash);
+   syncLanguage();
   });
  }
  // Optional keyboard shortcuts for the existing project links.
@@ -40,9 +54,16 @@
   entries[next].link.focus();
   entries[next].link.click();
  });
- addEventListener('popstate',()=>select(fromHash()||entries[0],false));
- addEventListener('hashchange',()=>{const item=fromHash();if(item)select(item,false)});
+ function syncHash(){
+  const item=fromHash();
+  if(item)select(item,false);
+  else if(!location.hash)select(entries[0],false);
+  syncLanguage();
+ }
+ addEventListener('popstate',syncHash);
+ addEventListener('hashchange',syncHash);
  select(fromHash()||entries[0],false);
+ syncLanguage();
 
  // The existing illustrated cable is a quadratic Bezier. Change the
  // rider's position directly (no autoplay or animation loop).

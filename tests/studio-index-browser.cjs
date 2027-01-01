@@ -60,7 +60,7 @@ const server=http.createServer(async(req,res)=>{try{
    const spread=await page.locator('.ix-dev-spread').evaluate(e=>{
     const a=e.querySelector('.ix-dev-nav').getBoundingClientRect(),b=e.querySelector('.ix-dev-inventory').getBoundingClientRect();
     const font=getComputedStyle(document.getElementById('home-development')).fontFamily;
-    return {sideBySide:a.right<=b.left+1,stagger:b.top>=a.top,stacked:a.bottom<=b.top+1,editorial:font.includes('Georgia')};
+    return {sideBySide:a.right<=b.left+1,stagger:b.top>=a.top,stacked:a.bottom<=b.top+1,editorial:font.includes('Lora')};
    });
    assert.ok(spread.editorial&&(width>760?spread.sideBySide&&spread.stagger:spread.stacked),label+' asymmetric spread '+JSON.stringify(spread));checks++;
    if(width===1440){
@@ -147,11 +147,12 @@ const server=http.createServer(async(req,res)=>{try{
   await languagePage.close();
   const journal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await journal.goto(base+route);
-  await journal.locator('.ix-news-story h3 a').click();
-  assert.ok(journal.url().endsWith('/news/#site-structure-2026-12-31'));checks++;
+  await Promise.all([journal.waitForURL(base+route+'news/#site-structure-2026-12-31',{waitUntil:'domcontentloaded'}),journal.locator('.ix-news-story h3 a').click()]);
+  assert.equal(journal.url(),base+route+'news/#site-structure-2026-12-31');checks++;
+  await journal.locator('#site-structure-2026-12-31').waitFor({state:'visible'});
   assert.ok(await journal.locator('#site-structure-2026-12-31').isVisible());checks++;
-  await journal.locator('.ix-news-related a').first().click();
-  assert.ok(journal.url().endsWith('/mods/'));checks++;
+  await Promise.all([journal.waitForURL(base+route+'mods/',{waitUntil:'domcontentloaded'}),journal.locator('.ix-news-related a').first().click()]);
+  assert.equal(journal.url(),base+route+'mods/');checks++;
   await journal.close();
   const keys=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await keys.goto(base+route);
@@ -165,10 +166,35 @@ const server=http.createServer(async(req,res)=>{try{
   const fallback=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
   await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;assert.ok(await fallback.locator('[data-ix-ride-control]').isHidden());checks++;assert.ok(await fallback.locator('[data-ix-ride-scene]').isHidden());checks++;assert.ok(await fallback.locator('[data-ix-route-control]').isHidden());checks++;assert.ok(await fallback.locator('.ix-app-route').isVisible());checks++;
   await fallback.locator('[data-project="project-neposeda"]').click();assert.ok(fallback.url().endsWith('#project-neposeda'));checks++;await fallback.close();
-  const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;await deep.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]').click();
+  const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;
+  const opposite=lang==='ru'?'/en/':'/';
+  await Promise.all([deep.waitForURL(base+opposite+'#project-neposeda',{waitUntil:'domcontentloaded'}),deep.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]').click()]);
   await deep.waitForFunction(()=>location.hash==='#project-neposeda'&&document.querySelector('.ix-exhibition').dataset.active==='project-neposeda');
   assert.equal(await deep.locator('#project-neposeda').isVisible(),true);checks++;
+  await deep.goto(base+route+'#home-news');
+  assert.ok(await deep.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#home-news')));checks++;
+  await Promise.all([deep.waitForURL(base+opposite+'#home-news',{waitUntil:'domcontentloaded'}),deep.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]').click()]);
+  await deep.locator('#home-news').waitFor({state:'visible'});checks++;
+  await deep.goto(base+route+'#ix-app-title');
+  await deep.locator('#project-neposeda').waitFor({state:'visible'});checks++;
+  assert.ok(await deep.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#ix-app-title')));checks++;
   await deep.close();
+  const touch=await browser.newPage({viewport:{width:375,height:812},hasTouch:true,reducedMotion:'no-preference'});
+  await touch.goto(base+route);
+  await touch.locator('[data-project="project-neposeda"]').tap();
+  await touch.locator('[data-route-choice="plan"]').tap();
+  assert.equal(await touch.locator('#project-neposeda').getAttribute('data-route-active'),'plan');checks++;
+  assert.equal(await touch.locator('[data-route-choice="plan"]').getAttribute('aria-pressed'),'true');checks++;
+  await touch.locator('#project-neposeda').evaluate(async e=>{await Promise.all(e.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{})))});
+  assert.ok(await touch.locator('[data-route-detail="plan"]').isVisible());checks++;
+  await touch.screenshot({path:'browser-check-output/index-'+lang+'-touch-motion.png',fullPage:true});
+  await touch.close();
+  const missing=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+  await missing.route('**/assets/index-freeride-interactive.svg',r=>r.abort());
+  await missing.goto(base+route);
+  assert.ok(await missing.locator('[data-ix-ride-control]').isHidden());checks++;
+  assert.ok(await missing.locator('.ix-forest-art').isVisible());checks++;
+  await missing.close();
   for(const kind of ['mods','apps','news','about','neposeda']){
    const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
    for(const width of [320,375,761,1024,1440,1920]){
