@@ -1,6 +1,6 @@
 /* The home and developer pages are the only consumers of this motion layer. */
-.home-page .signature-hero{padding-block:clamp(24px,4vw,48px);min-height:320px}
-.home-page .signature-hero::before{inset:0;mask-image:none;opacity:1;background:radial-gradient(ellipse at 82% 45%,#22122e 0%,transparent 55%),radial-gradient(ellipse at 92% 70%,#15260e 0%,transparent 42%);border-radius:0}
+.home-page .signature-hero{padding-block:clamp(24px,4vw,48px);min-height:320px;background:var(--bg)}
+.home-page .signature-hero::before{inset:0;mask-image:none;opacity:1;background:radial-gradient(ellipse 23% 48% at 75% 48%,#22122e 0%,transparent 100%),radial-gradient(ellipse 16% 42% at 83% 56%,#15260e 0%,transparent 100%);border-radius:0}
 .home-page .hero-lead .hero-subtitle{font-weight:550;max-width:38ch;line-height:1.35;margin-bottom:0}
 .home-page .hero-lead .actions{margin-top:24px}
 .home-page .orbit-visual,.about-page .orbit-visual{position:relative;isolation:auto;overflow:visible;aspect-ratio:1.85;display:grid;place-items:center;min-width:0}
@@ -26,7 +26,7 @@
 .future-tile:hover{border-color:var(--purple);color:var(--ink)}
 .future-tile.news-tile:hover{border-color:var(--accent)}
 /* About: one clear identity, followed by actionable support. */
-.about-page .about-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:var(--gap);padding:16px 0 32px;border-bottom:1px solid var(--line);isolation:isolate}
+.about-page .about-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:var(--gap);padding:16px 0 32px;border-bottom:1px solid var(--line);isolation:auto}
 .about-page .about-intro h1{font-size:clamp(2rem,4.6vw,3.65rem);letter-spacing:-.05em;margin:0 0 20px}
 .about-page .about-intro .about-name{font-weight:750;font-size:1.25rem;margin:0 0 8px;line-height:1.3}
 .about-page .about-intro .about-summary{font-size:1.08rem;max-width:58ch;margin:0}
@@ -59,9 +59,11 @@
  .future-tile:hover .tile-arrow{transform:translateX(4px)}
 }
 @media(prefers-reduced-motion:no-preference){
- .home-page .hero-lead,.about-page .about-intro>div:first-child{animation:signature-rise 520ms cubic-bezier(.2,.8,.2,1) both}
- .home-page .orbit-visual,.about-page .orbit-visual{animation:signature-orbit-in 720ms cubic-bezier(.2,.8,.2,1) both}
- .home-page .feature{animation:signature-rise 520ms 100ms cubic-bezier(.2,.8,.2,1) both}
+ .home-page .hero-lead,.about-page .about-intro>div:first-child{animation:signature-rise 520ms cubic-bezier(.2,.8,.2,1) backwards}
+ .home-page .orbit-visual svg,.about-page .orbit-visual svg{animation:signature-orbit-in 720ms cubic-bezier(.2,.8,.2,1)}
+ .home-page .orbit-visual img,.about-page .orbit-visual img{animation:signature-logo-in 600ms ease-out}
+ @keyframes signature-logo-in{from{opacity:0}to{opacity:1}}
+ .home-page .feature{animation:signature-rise 520ms 100ms cubic-bezier(.2,.8,.2,1) backwards}
  .home-page .feature:nth-child(2){animation-delay:160ms}
  @keyframes signature-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
  @keyframes signature-orbit-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
