@@ -259,7 +259,14 @@ const server=http.createServer(async(req,res)=>{try{
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
     assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=15');checks++;
-    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=12');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=13');checks++;
+    const closing=await p.locator('.ix-colophon').evaluate(e=>{
+     const b=e.getBoundingClientRect(),brand=e.querySelector('.ix-colophon-brand a'),links=[...e.querySelectorAll('.ix-colophon-links a')];
+     return {fit:[brand,...links].every(n=>{const r=n.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1}),home:brand.getAttribute('href'),links:links.length,touch:links.every(n=>n.getBoundingClientRect().height>=44),colors:[...brand.children].map(n=>getComputedStyle(n).color),privacy:links[0].getAttribute('href'),top:links.some(n=>n.hash==='#main-content')};
+    });
+    assert.ok(closing.fit&&closing.touch&&closing.home===route&&closing.links===4&&closing.top&&closing.colors.join('|')==='rgb(128, 255, 0)|rgb(200, 102, 255)',dest+' closing imprint '+JSON.stringify(closing));checks++;
+    assert.ok(kind==='neposeda'?closing.privacy===(lang==='en'?'../privacy.html':'./privacy.html'):closing.privacy.includes('/PRIVACY.md'),dest+' original privacy destination');checks++;
+
     assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
 
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;

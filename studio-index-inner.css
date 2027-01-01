@@ -507,3 +507,33 @@
  .ix-inner.ix-about-page .support-entry .ix-contact-channel,.ix-inner.ix-about-page .support-entry.app-support .ix-contact-channel{color:CanvasText}
  .ix-inner.ix-about-page .support-entry .button.primary{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
 }
+
+/* Index 26 — the studio imprint closes each interior page.
+   Smaller than the homepage version; product-specific privacy links remain intact. */
+.ix-inner .ix-colophon{
+ margin:clamp(36px,5vw,76px) 0 0;padding:clamp(22px,3.2vw,48px) var(--gutter);
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+ gap:clamp(18px,3vw,48px);align-items:end;background:var(--ink);color:var(--paper);
+ border:0;position:relative
+}
+.ix-inner .ix-colophon::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,var(--lime),var(--violet))}
+.ix-inner .ix-colophon-brand{min-width:0}
+.ix-inner .ix-colophon-brand>a{
+ display:inline-flex;flex-wrap:wrap;font-family:var(--ix-brand-type);
+ font-weight:650;font-size:clamp(1.65rem,3vw,3.6rem);line-height:1.04;letter-spacing:-.072em;
+ max-width:100%;min-height:44px
+}
+.ix-inner .ix-colophon-brand>a span:first-child{color:var(--lime)}
+.ix-inner .ix-colophon-brand>a span:last-child{color:var(--violet)}
+.ix-inner .ix-colophon-brand p{color:#d8d1df;font-size:.84rem;margin:6px 0 0}
+.ix-inner .ix-colophon-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;min-width:0}
+.ix-inner .ix-colophon-links a{border-bottom:1px solid #fcfaff32;min-width:0;overflow-wrap:anywhere;color:var(--paper);line-height:1.4;padding-block:6px}
+.ix-inner .ix-colophon-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.ix-inner .ix-colophon a:focus-visible{outline-color:var(--lime)}
+@media(max-width:1000px){.ix-inner .ix-colophon{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.ix-inner .ix-colophon{gap:16px;padding-block:24px}.ix-inner .ix-colophon-brand>a{font-size:clamp(1.65rem,7.8vw,3rem)}}
+@media(forced-colors:active){
+ .ix-inner .ix-colophon{background:Canvas;color:CanvasText;border-top:1px solid CanvasText}
+ .ix-inner .ix-colophon-brand>a span,.ix-inner .ix-colophon-brand p,.ix-inner .ix-colophon-links a{color:CanvasText}
+ .ix-inner .ix-colophon-links a{border-color:CanvasText}
+}
