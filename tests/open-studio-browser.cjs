@@ -86,6 +86,17 @@ const server=http.createServer(async(req,res)=>{try{
    await nav.close();
   }
   const nojs=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});await nojs.goto(base+route);assert.equal(await nojs.locator('.site-nav a:visible').count(),5);checks++;assert.ok(await nojs.locator('[data-mode-caption="long"]').isVisible());checks++;assert.ok(!(await nojs.locator('.os-feature-options').isVisible()));checks++;await nojs.close();
+  // Synthetic response tests exercise the gallery loader, not published screenshots.
+  const galleryPage=await browser.newPage({viewport:{width:375,height:900}});
+  await galleryPage.route('**/neposeda/assets/gallery.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify(['gallery-02.webp','../bad.webp','gallery-02.webp','gallery-03.webp'])}));
+  await galleryPage.route('**/gallery-02.webp',r=>r.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf2kAAAAASUVORK5CYII=','base64')}));
+  await galleryPage.route('**/gallery-03.webp',r=>r.fulfill({status:404}));
+  await galleryPage.goto(base+'/neposeda/'+(lang==='en'?'en/':''));
+  await galleryPage.waitForFunction(()=>document.querySelector('.os-gallery-section').hidden===false);
+  assert.equal(await galleryPage.locator('.neposeda-gallery figure:visible').count(),1);checks++;
+  assert.equal(await galleryPage.locator('.neposeda-gallery img:visible').getAttribute('alt'),lang==='en'?'Save your favorites':'Сохраняй любимые идеи');checks++;
+  assert.ok(await galleryPage.locator('.os-store-link').isVisible());checks++;
+  await galleryPage.close();
   for(const kind of ['mods','apps','news','about','neposeda']){
    const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
    for(const width of [320,375,721,1440]){
@@ -110,6 +121,13 @@ const server=http.createServer(async(req,res)=>{try{
      assert.ok(!/\b110\b/.test(await p.locator('main').innerText()),label+' no stale count');checks++;
     }
     if(kind==='mods'){assert.equal(await p.locator('.catalog-tabs .count').count(),0);checks++;}
+    if(kind==='neposeda'){
+     await p.waitForLoadState('networkidle');
+     assert.ok(await p.locator('.os-gallery-section').isHidden(),label+' empty gallery must be absent');checks++;
+     assert.ok(await p.locator('.os-store-link').isVisible(),label+' store link retained');checks++;
+     assert.ok(await p.locator('.os-app-privacy').isVisible(),label+' privacy content retained');checks++;
+    }
+
 
     if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
     if(kind==='mods'){

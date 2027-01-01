@@ -74,3 +74,11 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Development projects now use open editorial title/description rows; layout remains independent of how many projects are added. No decorative arrows.
 - Replaced the mobile menu chevron with a conventional two-line menu/close symbol and removed its card-like background.
 - Refined existing native content transitions for supporting browsers; ordinary navigation and reduced motion remain intact. Added navigation and masthead regression checks. New CI and visual assessment still required. No deployment.
+
+## Concept 10 — content-first app detail and local review
+- Concept 09 passed 2,016 assertions (672 per browser), with all 18 static project facts synchronized. Actual Russian desktop and mobile captures assembled for visual review.
+- App detail: distinct editorial feature spread with a larger catalogue introduction and a separate privacy/support composition. No new app capability or numerical metric.
+- Empty screenshot section hidden until an actual valid gallery asset loads. Existing RuStore destination remains visible in the product information area. Gallery captions are keyed to the original filename, not array order, duplicates/invalid names are ignored, broken images do not expose an empty section. Browser checks cover empty and synthetic success/failure states.
+- Corrected a Russian copy error from the count-removal iteration.
+- Added a loopback-only local preview package, built from the exact branch revision with all 12 routes and supporting assets. Python 3.8+ required. No deployment.
+- Original logo/palette and all existing link destinations preserved. New CI and visual assessment still required.

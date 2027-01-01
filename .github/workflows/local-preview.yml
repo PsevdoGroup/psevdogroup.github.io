@@ -1,0 +1,44 @@
+name: Open Studio local preview
+on:
+  push:
+    branches: [editorial-studio-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/package-local-preview.py
+      - name: Smoke test local preview
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys, urllib.request, json, hashlib
+          from pathlib import Path
+          root = Path("preview-output")
+          manifest = json.loads((root / "manifest.json").read_text())
+          for item in manifest["files"]:
+              data = (root / "site" / item["path"]).read_bytes()
+              assert len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"]
+          p = subprocess.Popen([sys.executable, str(root / "preview.py"), "--no-browser"], stdout=subprocess.PIPE, text=True)
+          try:
+              origin = p.stdout.readline().strip()
+              assert origin.startswith("http://127.0.0.1:"), origin
+              routes = ["", "en/", "mods/", "en/mods/", "apps/", "en/apps/", "news/", "en/news/", "about/", "en/about/", "neposeda/", "neposeda/en/", "neposeda/privacy.html", "open-studio.css", "open-studio-inner.css", "open-studio-feature.js", "brand.webp", "forest-hero.svg", "neposeda/assets/editorial-landscape.svg", "neposeda/assets/icon.svg", "neposeda/assets/gallery.json", "neposeda/gallery.js", "data/project-info.json"]
+              for route in routes:
+                  with urllib.request.urlopen(origin + route, timeout=5) as r:
+                      assert r.status == 200 and r.read(), route
+              print(f"Preview smoke test passed: {len(routes)} resources, {len(manifest['files'])} verified files")
+          finally:
+              p.terminate()
+              p.wait(timeout=5)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Open-Studio-local-preview
+          path: preview-output/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
