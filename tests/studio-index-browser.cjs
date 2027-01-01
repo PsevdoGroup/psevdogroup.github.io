@@ -49,6 +49,18 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(identitySpread.infoFit&&(width<=760||identitySpread.stacked),label+' identity spread '+JSON.stringify(identitySpread));checks++;
 
 
+   const chapter=await page.locator('.ix-chapter-index').evaluate(e=>{
+    const b=e.getBoundingClientRect();return [...e.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect();return {hash:a.hash,exists:!!document.getElementById(a.hash.slice(1)),fit:r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1,touch:r.height>=44}});
+   });
+   assert.deepEqual(chapter.map(a=>a.hash),['#projects','#home-development','#home-news']);checks++;
+   assert.ok(chapter.every(a=>a.exists&&a.fit&&a.touch),label+' functional cover index '+JSON.stringify(chapter));checks++;
+   if(width===1440){
+    await page.locator('.ix-chapter-index a[href="#home-development"]').click();
+    assert.ok(page.url().endsWith('#home-development'));checks++;
+    assert.ok(await page.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#home-development')));checks++;
+    await page.goBack();
+    await page.waitForFunction(()=>!location.hash);
+   }
    const studies=await page.locator('.ix-dev-art').evaluateAll(nodes=>nodes.map(e=>({art:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().width,hidden:e.getAttribute('aria-hidden')})));
    assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
 
