@@ -74,3 +74,12 @@ Verification: existing three-browser workflow; visual checks are still required.
 - Added a local resource/anchor audit for the 12 studio routes, duplicate ID assertions and a Chromium forced-colors test. External URLs are deliberately not fetched.
 - Added correct TTF MIME type to the local CI server.
 - New CI and visual captures remain required before release. Main unchanged.
+
+## Release Candidate 1
+
+- Concept 09 passed 2,997 assertions in the inspected three-engine matrix, including 31 distinct local resources per engine, internal anchors and mobile child bounds.
+- Reviewed 39 Chromium captures, including 320px and 1440px Russian page compositions and forced-colors. The previously visible catalogue clipping is no longer present in the reviewed screenshots.
+- Removed the duplicate home footer CSS; shared shell owns the footer. Reused the existing named content/header native view transitions instead of overlapping root transitions. Tightened narrow catalogue tabs.
+- Added per-route decoded resource size reports and explicit upper budgets for CSS, JS and fonts. These are size checks, not synthetic performance scores or real-device benchmarks.
+- RC1 remains a draft until its exact commit passes CI and final visual review. Firefox CI used the SVG fallback; external destinations and physical-device Safari have not been independently verified.
+- Release: merge only after approval and passing checks. Rollback: revert the merge commit or redeploy the previous main revision; do not force-push shared history.

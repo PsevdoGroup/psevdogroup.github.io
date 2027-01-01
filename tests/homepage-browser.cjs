@@ -253,6 +253,37 @@ const server=http.createServer(async(req,res)=>{
    await page.close();
   }
 
+
+  // Measure same-origin page resources with a fresh browser context.
+  // This is a raw decoded-byte budget, not a Lighthouse score or network benchmark.
+  {
+   const origin='http://127.0.0.1:'+server.address().port;
+   const reports=[];
+   for(const route of ['/','/en/','/mods/','/apps/','/about/','/neposeda/']){
+    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+    const pending=[],resources=new Map(),errors=[];
+    page.on('response',response=>{
+     const url=response.url();
+     if(!url.startsWith(origin+'/'))return;
+     if(!response.ok()){errors.push(response.status()+' '+url);return;}
+     pending.push(response.body().then(body=>{resources.set(url,{type:response.request().resourceType(),bytes:body.length})}));
+    });
+    await page.goto(origin+route,{waitUntil:'networkidle'});
+    await page.evaluate(()=>document.fonts.ready);
+    await Promise.all(pending);
+    const entries=[...resources.values()];
+    const sum=type=>entries.filter(e=>e.type===type).reduce((n,e)=>n+e.bytes,0);
+    const report={route,requests:entries.length,html:sum('document'),css:sum('stylesheet'),js:sum('script'),font:sum('font'),images:sum('image'),total:entries.reduce((n,e)=>n+e.bytes,0)};
+    reports.push(report);
+    assert.deepEqual(errors,[],route+' resource errors');checks++;
+    assert.ok(report.js<=180000,route+' JS budget '+report.js);checks++;
+    assert.ok(report.css<=220000,route+' CSS budget '+report.css);checks++;
+    assert.ok(report.font<=40000,route+' font budget '+report.font);checks++;
+    await page.close();
+   }
+   await fs.writeFile('browser-check-output/resource-budget.json',JSON.stringify(reports,null,2));
+   console.log('RC resource budget: '+JSON.stringify(reports));
+  }
   // Audit local links and resources without contacting external services.
   {
    const origin='http://127.0.0.1:'+server.address().port;

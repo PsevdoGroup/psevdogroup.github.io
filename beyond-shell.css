@@ -129,19 +129,11 @@
  .bd-shell .bd-footer-rule{grid-column:1}
 }
 
-/* Concept 06 — cross-document native transitions, only where supported.
-   No click interception, history rewriting, network prefetch or loading overlay. */
+/* Release candidate: reuse the existing named main/header transition
+   in interactions.css instead of layering a second root animation. */
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- ::view-transition-group(root){animation-duration:240ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
- ::view-transition-old(root){animation:bd-document-out 150ms ease-out both}
- ::view-transition-new(root){animation:bd-document-in 240ms cubic-bezier(.22,1,.36,1) both}
- @keyframes bd-document-out{to{opacity:0}}
- @keyframes bd-document-in{from{opacity:0}to{opacity:1}}
-}
-@media(prefers-reduced-motion:reduce){
- @view-transition{navigation:none}
- ::view-transition-old(root),::view-transition-new(root),::view-transition-group(root){animation:none!important}
+ :root:has(.bd-shell)::view-transition-old(studio-content){animation:studio-exit 120ms ease-out both}
+ :root:has(.bd-shell)::view-transition-new(studio-content){animation:studio-enter 240ms cubic-bezier(.22,1,.36,1) both}
 }
 /* A different visual signature for each section, drawn with inexpensive CSS. */
 .bd-inner .section-intro{padding-right:clamp(0px,14vw,220px)}
@@ -292,4 +284,17 @@
 @media(forced-colors:active){
  .bd-shell .bd-footer-mark,.bd-shell .bd-catalog-art{forced-color-adjust:none}
  .bd-shell .button,.bd-shell .catalog-tabs a{border:1px solid ButtonText}
+}
+
+/* RC1: coherent shared footer and legible small-screen status labels. */
+.bd-shell .bd-footer .bd-footer-rule{font-size:max(.69rem,11px)}
+.bd-shell .bd-footer .bd-backtop span{flex:none}
+.bd-inner .catalog-tabs a{min-height:44px}
+@media(max-width:360px){
+ .bd-inner .catalog-tabs a{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:4px;text-align:left;overflow-wrap:normal}
+ .bd-inner .catalog-tabs a .tab-dot{width:6px;height:6px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .bd-shell .bd-backtop span{transition:background .2s,color .2s,transform .3s var(--bd-ease)}
+ .bd-shell .bd-backtop:hover span{transform:translateY(-3px)}
 }
