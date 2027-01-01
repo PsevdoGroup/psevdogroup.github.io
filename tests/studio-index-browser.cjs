@@ -39,6 +39,11 @@ const server=http.createServer(async(req,res)=>{try{
    const studies=await page.locator('.ix-dev-art').evaluateAll(nodes=>nodes.map(e=>({art:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().width,hidden:e.getAttribute('aria-hidden')})));
    assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
 
+   const editorial=await page.locator('.ix-dev-entry').evaluateAll(entries=>entries.every(e=>{
+    const a=e.getBoundingClientRect(),b=e.querySelector('.ix-dev-art').getBoundingClientRect(),r=e.querySelector('h3').getBoundingClientRect();
+    return b.width>0&&b.left>=a.left-1&&b.right<=a.right+1&&r.left>=a.left-1&&r.right<=a.right+1&&r.bottom<=a.bottom+1;
+   }));
+   assert.ok(editorial,label+' open editorial study bounds');checks++;
    const stage=await page.locator('#project-freeride .ix-visual-composition').evaluate(e=>{
     const a=e.querySelector('.ix-art'),h=e.querySelector('h3'),copy=e.querySelector('.ix-panel-copy'),b=e.getBoundingClientRect(),hr=h.getBoundingClientRect();
     return {art:getComputedStyle(a).backgroundImage.includes('index-freeride-landscape.svg'),fits:hr.left>=b.left-1&&hr.right<=b.right+1&&hr.bottom<=b.bottom+1,copy:!!copy.closest('.ix-story'),horizontal:getComputedStyle(document.querySelector('.ix-project-index')).flexDirection==='row'};
@@ -62,6 +67,15 @@ const server=http.createServer(async(req,res)=>{try{
    assert.deepEqual(errors,[]);checks++;
    await page.close();
   }
+  const keys=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  await keys.goto(base+route);
+  await keys.locator('[data-project="project-freeride"]').focus();
+  await keys.keyboard.press('ArrowRight');
+  assert.ok(await keys.locator('#project-neposeda').isVisible());checks++;
+  assert.equal(await keys.evaluate(()=>document.activeElement.dataset.project),'project-neposeda');checks++;
+  await keys.keyboard.press('Home');
+  assert.ok(await keys.locator('#project-freeride').isVisible());checks++;
+  await keys.close();
   const fallback=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
   await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;
   await fallback.locator('[data-project="project-neposeda"]').click();assert.ok(fallback.url().endsWith('#project-neposeda'));checks++;await fallback.close();

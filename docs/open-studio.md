@@ -144,3 +144,9 @@ Owner feedback after Concept 13: previous redesign still feels like the old site
 - Replaced the generic Projects header with a compact brand masthead, using the existing lime/violet text colors, not an invented logo or full-height welcome screen. Project heading and real descriptor remain. The original logo remains in the rail; narrow layouts avoid a duplicate wordmark.
 - Rebuilt the About introduction as a dark brand portrait beside the factual description, with the original unmodified brand.webp. Added a consistent lime/violet divider. No future offerings, speculative slogans, numbers or decorative arrows.
 - Browser assertions cover wordmark color and bounds, narrow fallback, original asset and About portrait. New CI and visual assessment required. No deployment.
+
+## Index 08 — open editorial studies
+- Reviewed the actual Index 07 Chromium Russian desktop home capture; the masthead restores the brand, but the development area still appears as a thumbnail list. Chromium passed 896 assertions; remaining Index 07 engine results were pending at the initial review.
+- Replaced the lower two-column thumbnail list with full-width illustrated development spreads and a separate editorial news composition. Existing illustrations, titles, facts and destinations retained. No new artwork claim, arrows, fixed counts or substitute logo.
+- Added keyboard project selection using Left/Right/Home/End while keeping native links, browser history and no-JS fallback.
+- Added checks for editorial bounds and keyboard focus. New CI and visual assessment required. No deployment.
