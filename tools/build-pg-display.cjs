@@ -17,7 +17,7 @@ function buildFont(){
  const zero=n=>new Uint8Array(n),pad=a=>join(a,zero((4-a.length%4)%4));
  const sum=a=>{a=pad(a);let n=0;for(let i=0;i<a.length;i+=4)n=(n+((a[i]<<24)|(a[i+1]<<16)|(a[i+2]<<8)|a[i+3]))>>>0;return n};
  function glyph(form){
-  if(!form)return {data:zero(10),n:0,c:0,b:[0,0,0,0]};
+  if(!form)return {data:zero(0),n:0,c:0,b:[0,0,0,0]};
   const contours=[];
   // Chamfered, clockwise strokes. Overlapping contours share winding direction.
   for(const stroke of form.split(";")){
@@ -42,7 +42,7 @@ function buildFont(){
  const hmtx=join(...gs.map((g,i)=>join(u16(widths[i]),u16(g.b[0]))));
  const head=join(u32(0x00010000),u32(0x00010000),u32(0),u32(0x5f0f3cf5),u16(3),u16(1000),zero(16),u16(0),u16(-110),u16(680),u16(950),u16(0),u16(8),u16(2),u16(1),u16(0));
  const hhea=join(u32(0x10000),u16(1000),u16(-200),u16(0),u16(Math.max(...widths)),u16(0),u16(0),u16(680),u16(1),u16(0),u16(0),zero(8),u16(0),u16(n));
- const maxp=join(u32(0x10000),u16(n),u16(Math.max(...gs.map(g=>g.n))),u16(Math.max(...gs.map(g=>g.c))),u16(0),u16(0),u16(1),zero(14));
+ const maxp=join(u32(0x10000),u16(n),u16(Math.max(...gs.map(g=>g.n))),u16(Math.max(...gs.map(g=>g.c))),u16(0),u16(0),u16(1),zero(16));
  const segments=chars.map((c,i)=>[c.charCodeAt(0),i+1]);segments.push([65535,0]);
  const seg=segments.length,pow=2**Math.floor(Math.log2(seg));
  const sub=join(u16(4),u16(16+seg*8),u16(0),u16(seg*2),u16(pow*2),u16(Math.log2(pow)),u16(seg*2-pow*2),...segments.map(a=>u16(a[0])),u16(0),...segments.map(a=>u16(a[0])),...segments.map(a=>u16(a[1]-a[0])),zero(seg*2));
