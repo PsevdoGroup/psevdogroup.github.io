@@ -1,6 +1,6 @@
 /* Local open-source variable typefaces. See assets/type for OFL notices. */
-@font-face{font-family:"Golos Text";src:url("/assets/type/golos-text.ttf") format("truetype");font-style:normal;font-weight:400 900;font-display:swap}
-@font-face{font-family:"Lora";src:url("/assets/type/lora.ttf") format("truetype");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"Golos Text";src:url("/assets/type/golos-text.woff2") format("woff2"),url("/assets/type/golos-text.ttf") format("truetype");font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Lora";src:url("/assets/type/lora.woff2") format("woff2"),url("/assets/type/lora.ttf") format("truetype");font-style:normal;font-weight:400 700;font-display:swap}
 /* Index: independent home art direction. No Open Studio homepage CSS. */
 :root{color-scheme:light;--paper:#fcfaff;--ink:#090910;--muted:#595360;--lime:#80ff00;--violet:#c866ff;--line:#09091023;--rail:clamp(190px,17vw,248px);--gutter:clamp(24px,4vw,70px);--ease:cubic-bezier(.22,1,.36,1)}
 *,*::before,*::after{box-sizing:border-box}

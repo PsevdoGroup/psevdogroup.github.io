@@ -1,7 +1,7 @@
 const {chromium,firefox,webkit}=require('playwright');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 const root=process.cwd(),engine=process.env.BROWSER||'chromium';
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.ttf':'font/ttf'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.ttf':'font/ttf','.woff2':'font/woff2'};
 async function capture(page,file,fullPage=true){
  await page.evaluate(async()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0);await document.fonts.ready});
  await page.screenshot({path:file,fullPage,animations:'disabled'});
@@ -19,6 +19,8 @@ const server=http.createServer(async(req,res)=>{try{
   for(const width of [320,375,720,761,850,1024,1440,1920,2560]){
    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
+   const fontResponses=[];
+   page.on('response',r=>{if(/\/assets\/type\/[^?]+\.(?:woff2|ttf)(?:\?|$)/.test(r.url()))fontResponses.push({url:new URL(r.url()).pathname,status:r.status()})});
    await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const label=lang+' '+width;
    const navAudit=await page.evaluate(()=>{
@@ -39,6 +41,12 @@ const server=http.createServer(async(req,res)=>{try{
      return {loaded:[a,b].every(v=>v.length>0&&v.every(f=>f.status==='loaded')),body:getComputedStyle(document.body).fontFamily,title:getComputedStyle(document.querySelector('.ix-masthead-info h1')).fontFamily,brand:getComputedStyle(document.querySelector('.ix-masthead-word')).fontFamily};
     });
     assert.ok(type.loaded&&type.body.includes('Golos Text')&&type.title.includes('Lora')&&!type.brand.includes('Golos Text'),label+' type system '+JSON.stringify(type));checks++;
+    assert.ok(['/assets/type/golos-text.woff2','/assets/type/lora.woff2'].every(url=>fontResponses.some(f=>f.url===url&&f.status===200))&&!fontResponses.some(f=>f.url.endsWith('.ttf')),label+' optimized font requests '+JSON.stringify(fontResponses));checks++;
+    const resources=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>({path:new URL(e.name).pathname,bytes:e.encodedBodySize,durationMs:Math.round(e.duration)})));
+    const fontBytes=resources.filter(e=>e.path.endsWith('.woff2')).reduce((n,e)=>n+e.bytes,0);
+    assert.ok(fontBytes>0&&fontBytes<=161844,label+' webfont payload '+fontBytes);checks++;
+    await fs.writeFile('browser-check-output/index-'+lang+'-resources.json',JSON.stringify({engine,lang,width,fontBytes,resources},null,2));
+
    }
    assert.equal(await page.locator('.ix-panel:visible').count(),1);checks++;
    assert.ok(await page.locator('#project-freeride').isVisible());checks++;
@@ -242,6 +250,15 @@ const server=http.createServer(async(req,res)=>{try{
   assert.ok(await touch.locator('[data-route-detail="plan"]').isVisible());checks++;
   await capture(touch,'browser-check-output/index-'+lang+'-touch-motion.png');
   await touch.close();
+  const fontFallback=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+  await fontFallback.route('**/assets/type/*.woff2',r=>r.abort());
+  await fontFallback.goto(base+route);
+  const fallbackFonts=await fontFallback.evaluate(async()=>{
+   const [a,b]=await Promise.all([document.fonts.load('400 16px "Golos Text"','Привет Hello'),document.fonts.load('400 28px "Lora"','Проекты Projects')]);
+   return [a,b].every(v=>v.length>0&&v.every(f=>f.status==='loaded'));
+  });
+  assert.ok(fallbackFonts,lang+' TTF font fallback');checks++;
+  await fontFallback.close();
   const missing=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
   await missing.route('**/assets/index-freeride-interactive.svg',r=>r.abort());
   await missing.goto(base+route);
@@ -258,7 +275,7 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(await p.locator('main h1').isVisible());checks++;
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
-    assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=15');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=16');checks++;
     assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=13');checks++;
     const closing=await p.locator('.ix-colophon').evaluate(e=>{
      const b=e.getBoundingClientRect(),brand=e.querySelector('.ix-colophon-brand a'),links=[...e.querySelectorAll('.ix-colophon-links a')];
