@@ -241,7 +241,7 @@
 .digital-future{--editorial-space:clamp(28px,4.2vw,60px)}
 .digital-future.home-page .future-hero{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);min-height:clamp(380px,39vw,540px)}
 .digital-future.home-page .hero-copy{container-type:inline-size}
-.digital-future.home-page .wordmark{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(4rem,9.3vw,9rem);font-size:clamp(3.8rem,22cqi,9rem);line-height:.86;letter-spacing:-.075em;font-weight:850;margin:0 0 26px;overflow-wrap:normal}
+.digital-future.home-page .wordmark{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(3.3rem,8vw,8.5rem);font-size:clamp(3.3rem,21cqi,8.5rem);line-height:.86;letter-spacing:-.075em;font-weight:850;margin:0 0 26px;overflow-wrap:normal}
 .digital-future.home-page .wordmark span{display:block;max-width:100%;overflow-wrap:normal}
 .digital-future.home-page .wordmark span:last-child{padding-left:.24em}
 .digital-future.home-page .hero-copy>p{font-size:clamp(1.05rem,1.65vw,1.42rem);font-weight:500;line-height:1.45;max-width:34ch;margin-bottom:22px}
@@ -294,4 +294,32 @@
  .digital-future.home-page .hero-copy .wordmark span:last-child{animation-delay:90ms}
  @keyframes editorial-title-in{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:none}}
  .digital-future.home-page .hero-copy:focus-within .wordmark span{animation:none}
+}
+
+/* Release polish: keep focus, anchor travel and small screens consistent. */
+.digital-future.home-page .world-panel .panel-content h3{overflow-wrap:anywhere}
+.digital-future.home-page .world-panel .panel-content .actions{max-width:100%}
+.digital-future.home-page .chapter-nav a{min-width:0}
+.digital-future.home-page .chapter-nav a:focus-visible{outline-offset:1px}
+.digital-future.home-page .world-panel .panel-content .button:focus-visible{outline-offset:3px}
+.digital-future.home-page .wordmark{line-height:.91}
+@media(min-width:1000px) and (min-height:650px){
+ .digital-future.home-page .chapter-nav{top:0}
+ .digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news,#projects){scroll-margin-top:calc(var(--chapter-nav-height,56px) + 24px)}
+}
+@media(min-width:1150px) and (min-height:650px){
+ .digital-future.home-page .chapter-nav{top:calc(var(--site-header-height,77px) + 10px)}
+}
+@media(max-width:999px){
+ .digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news,#projects){scroll-margin-top:16px}
+}
+@media(max-width:720px){
+ .digital-future.home-page .wordmark{font-size:clamp(1.8rem,9.2vw,4rem);font-size:clamp(1.8rem,11.3cqi,4rem);line-height:1.04}
+ .digital-future.home-page .future-hero .brand-stage{max-height:200px}
+ .digital-future.home-page .world-panel .panel-content .actions .button{flex:1 1 auto}
+ .digital-future.home-page .world-panel .panel-content .actions .primary{flex-basis:100%}
+}
+@media(max-width:360px){.digital-future .header.nav-enhanced{grid-template-areas:"brand" "tools" "toggle" "nav"}}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .world-panel.revealed:focus-within .world-landscape{animation:none}
 }
