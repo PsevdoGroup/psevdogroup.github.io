@@ -1,0 +1,46 @@
+/* Chapter navigation and coordinated motion: homepage only. */
+.digital-future.home-page .chapter-nav{position:relative;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin:0 0 24px;border:1px solid #443950;border-radius:14px;background:#14111de8;isolation:isolate}
+.digital-future.home-page .chapter-nav a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;color:var(--muted);font-size:.92rem;font-weight:650;line-height:1.35;text-decoration:none;border-radius:9px;overflow-wrap:anywhere}
+.digital-future.home-page .chapter-nav a:hover{color:var(--ink);background:#ffffff08}
+.digital-future.home-page .chapter-nav a[aria-current="location"]{color:#c3ff8d;background:#80ff000c}
+.digital-future.home-page .chapter-nav .chapter-cursor{display:none;position:absolute;z-index:0;pointer-events:none;top:0;left:0;width:var(--cursor-width,0px);height:var(--cursor-height,0px);transform:translate(var(--cursor-x,0px),var(--cursor-y,0px));border-radius:9px;background:linear-gradient(120deg,#80ff001d,#c866ff12);border:1px solid #80ff0040}
+.digital-future.home-page .chapter-nav[data-ready] .chapter-cursor{display:block}
+.digital-future.home-page .chapter-nav[data-ready] a[aria-current="location"]{background:transparent}
+.digital-future.home-page .chapter-progress{position:absolute;bottom:-1px;left:12px;right:12px;height:2px;overflow:hidden;border-radius:3px;pointer-events:none}
+.digital-future.home-page .chapter-progress::after{content:"";display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--chapter-progress,0));background:linear-gradient(90deg,#80ff00,#c866ff)}
+.digital-future.home-page #projects{scroll-margin-top:12px}
+.digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news){scroll-margin-top:24px}
+.digital-future.home-page #projects>.section-heading{margin-bottom:20px}
+.digital-future.home-page .product-panel .panel-content{position:relative}
+.digital-future.home-page .product-panel .primary{position:relative;isolation:isolate;overflow:hidden}
+.digital-future.home-page .product-panel .primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 28%,#fff5 50%,transparent 72%);transform:translateX(-140%);pointer-events:none}
+.digital-future.home-page .panel-content .button:focus-visible{outline-offset:3px}
+.digital-future.home-page .panel-content .button span{display:inline-block}
+.digital-future.home-page .project-panel:target{outline:2px solid #c866ff66;outline-offset:4px}
+@media(min-width:1000px) and (min-height:650px){
+ .digital-future.home-page .chapter-nav{position:sticky;top:0;background:#14111df5}
+ .digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news){scroll-margin-top:84px}
+}
+@media(min-width:1150px) and (min-height:650px){
+ .digital-future.home-page .chapter-nav{top:calc(var(--site-header-height,77px) + 10px)}
+}
+@media(max-width:720px){
+ .digital-future.home-page .chapter-nav{gap:4px;margin-bottom:16px;padding:4px}
+ .digital-future.home-page .chapter-nav a{font-size:.8rem;padding:8px 5px}
+}
+@media(max-width:480px){.digital-future.home-page .chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .chapter-nav[data-ready] .chapter-cursor{transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1)}
+ .digital-future.home-page .panel-content .button span{transition:transform .22s cubic-bezier(.22,1,.36,1)}
+ .digital-future.home-page .product-panel.revealed .panel-content>*{animation:chapter-text-in .58s cubic-bezier(.22,1,.36,1) backwards}
+ .digital-future.home-page .product-panel.revealed .panel-content h3{animation-delay:70ms}
+ .digital-future.home-page .product-panel.revealed .panel-content>p:not(.panel-meta){animation-delay:120ms}
+ .digital-future.home-page .product-panel.revealed .panel-content .actions{animation-delay:160ms}
+ @keyframes chapter-text-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @media(hover:hover) and (pointer:fine){
+  .digital-future.home-page .product-panel .primary:hover::after{animation:chapter-sheen .7s cubic-bezier(.22,1,.36,1)}
+  .digital-future.home-page .panel-content .button:hover span{transform:translateX(3px)}
+ }
+ @keyframes chapter-sheen{from{transform:translateX(-140%)}to{transform:translateX(140%)}}
+}
+@media(prefers-reduced-motion:reduce){.digital-future.home-page .chapter-cursor{transition:none!important}.digital-future.home-page .chapter-progress{display:none}}
