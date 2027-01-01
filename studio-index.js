@@ -43,4 +43,28 @@
  addEventListener('popstate',()=>select(fromHash()||entries[0],false));
  addEventListener('hashchange',()=>{const item=fromHash();if(item)select(item,false)});
  select(fromHash()||entries[0],false);
+
+ // The existing illustrated cable is a quadratic Bezier. Change the
+ // rider's position directly (no autoplay or animation loop).
+ const scene=document.querySelector('[data-ix-ride-scene]');
+ const control=document.querySelector('[data-ix-ride-control]');
+ const slider=control&&control.querySelector('input[type="range"]');
+ const rider=scene&&scene.querySelector('[data-ix-rider]');
+ if(scene&&slider&&rider){
+  function position(){
+   // Show the central segment of the illustration across viewport crops.
+   const t=.46+.30*(Number(slider.value)/100),u=1-t;
+   const x=u*u*(-30)+2*u*t*480+t*t*952;
+   const y=u*u*440+2*u*t*271+t*t*99;
+   rider.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');
+  }
+  slider.addEventListener('input',position);
+  const asset=new Image();
+  asset.onload=()=>{
+   position();
+   scene.removeAttribute('hidden');
+   control.hidden=false;
+  };
+  asset.src='/assets/index-freeride-interactive.svg';
+ }
 })();

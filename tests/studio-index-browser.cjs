@@ -71,6 +71,20 @@ const server=http.createServer(async(req,res)=>{try{
     return {art:getComputedStyle(a).backgroundImage.includes('index-freeride-landscape.svg'),fits:hr.left>=b.left-1&&hr.right<=b.right+1&&hr.bottom<=b.bottom+1,copy:!!copy.closest('.ix-story'),horizontal:getComputedStyle(document.querySelector('.ix-project-index')).flexDirection==='row'};
    });
    assert.ok(stage.art&&stage.fits&&stage.copy&&stage.horizontal,label+' stage '+JSON.stringify(stage));checks++;
+   const ride=page.locator('#ix-ride-position');
+   await ride.waitFor({state:'visible'});
+   assert.ok(await page.locator('[data-ix-ride-scene]').isVisible(),label+' interactive illustration');checks++;
+   const rider=page.locator('[data-ix-rider]');
+   const start=await rider.getAttribute('transform');
+   await ride.focus();await page.keyboard.press('End');
+   const end=await rider.getAttribute('transform');
+   assert.ok(start!==end&&await ride.inputValue()==='100',label+' rider follows keyboard slider');checks++;
+   await page.keyboard.press('Home');
+   const first=await rider.getAttribute('transform');
+   assert.ok(first!==end&&await ride.inputValue()==='0',label+' reverse movement');checks++;
+   await ride.evaluate(e=>{e.value='65';e.dispatchEvent(new Event('input',{bubbles:true}));e.blur()});
+   assert.equal(await rider.getAttribute('transform'),start);checks++;
+
 
    assert.equal(await page.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
    if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-freeride.png',fullPage:true});
@@ -108,7 +122,7 @@ const server=http.createServer(async(req,res)=>{try{
   assert.ok(await keys.locator('#project-freeride').isVisible());checks++;
   await keys.close();
   const fallback=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
-  await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;
+  await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;assert.ok(await fallback.locator('[data-ix-ride-control]').isHidden());checks++;assert.ok(await fallback.locator('[data-ix-ride-scene]').isHidden());checks++;
   await fallback.locator('[data-project="project-neposeda"]').click();assert.ok(fallback.url().endsWith('#project-neposeda'));checks++;await fallback.close();
   const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;await deep.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]').click();
   await deep.waitForFunction(()=>location.hash==='#project-neposeda'&&document.querySelector('.ix-exhibition').dataset.active==='project-neposeda');

@@ -575,3 +575,31 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
  .ix-home .ix-masthead-info{border-color:CanvasText}
  .ix-home .ix-masthead-word span{color:CanvasText}
 }
+
+/* Index 12 — a product illustration visitors can control, with a static
+   fallback when JavaScript or the additional local asset is unavailable. */
+.ix-home .ix-ride-scene{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.ix-home .ix-forest-art::before{z-index:1}
+.ix-home .ix-ride-control{
+ display:grid;gap:3px;margin:18px 0 12px;max-width:29ch;min-width:0;
+ color:var(--ex-text);font-size:.84rem
+}
+.ix-home .ix-ride-control label{font-weight:550;line-height:1.35}
+.ix-home .ix-ride-control input{
+ display:block;width:100%;min-width:0;min-height:44px;margin:0;
+ accent-color:var(--lime);cursor:pointer
+}
+.ix-home .ix-ride-control small{font-size:.72rem;color:var(--ex-muted);line-height:1.4}
+.ix-home .ix-ride-control+.ix-actions{margin-top:16px}
+@media(min-width:761px) and (max-width:1100px){
+ .ix-home .ix-forest .ix-visual-composition{min-height:460px}
+}
+@media(max-width:760px){
+ .ix-home .ix-ride-control{margin-block:12px;max-width:none}
+ .ix-home .ix-ride-control input{min-height:44px}
+}
+@media(forced-colors:active){
+ .ix-home .ix-ride-control{color:CanvasText}
+ .ix-home .ix-ride-control small{color:CanvasText}
+ .ix-home .ix-ride-control input{accent-color:Highlight}
+}
