@@ -35,6 +35,12 @@ const server=http.createServer(async(req,res)=>{try{
    });
    assert.ok(masthead.visible===(width>760)&&masthead.fit&&masthead.title.length>0,label+' masthead '+JSON.stringify(masthead));checks++;
    assert.deepEqual(masthead.colors,['rgb(128, 255, 0)','rgb(200, 102, 255)']);checks++;
+   const identitySpread=await page.locator('.ix-masthead').evaluate(e=>{
+    const word=e.querySelector('.ix-masthead-word'),info=e.querySelector('.ix-masthead-info');
+    return {stacked:word.getBoundingClientRect().bottom<=info.getBoundingClientRect().top+1,infoFit:info.scrollWidth<=info.clientWidth+1};
+   });
+   assert.ok(identitySpread.infoFit&&(width<=760||identitySpread.stacked),label+' identity spread '+JSON.stringify(identitySpread));checks++;
+
 
    const studies=await page.locator('.ix-dev-art').evaluateAll(nodes=>nodes.map(e=>({art:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().width,hidden:e.getAttribute('aria-hidden')})));
    assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
@@ -140,6 +146,12 @@ const server=http.createServer(async(req,res)=>{try{
     if(kind==='about'){
      const art=await p.locator('.ix-identity-art').evaluate(e=>{const r=e.getBoundingClientRect(),img=e.querySelector('img'),range=document.createRange();range.selectNodeContents(e.querySelector('.ix-identity-name'));return {original:img.getAttribute('src')==='/brand.webp'&&img.complete&&img.naturalWidth>0,fit:[...range.getClientRects()].every(b=>b.left>=r.left-1&&b.right<=r.right+1&&b.bottom<=r.bottom+1)}});
      assert.ok(art.original&&art.fit,dest+' '+width+' identity '+JSON.stringify(art));checks++;
+     const portrait=await p.locator('.identity-stage').evaluate(e=>{
+      const a=e.querySelector('.ix-identity-art').getBoundingClientRect(),c=e.querySelector('.hero-copy').getBoundingClientRect();
+      return a.bottom<=c.top+1&&c.left>=a.left&&c.right<=a.right+1;
+     });
+     assert.ok(portrait,dest+' '+width+' editorial portrait');checks++;
+
      const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
     if([320,1440].includes(width)){
      await p.goto(base+dest);await p.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0)});
