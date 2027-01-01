@@ -99,3 +99,17 @@
  .ix-home .ix-panel-copy .ix-actions+.ix-ride-control,
  .ix-home .ix-panel-copy .ix-actions+.ix-route-control{margin-top:16px}
 }
+
+/* Index 23 — technical studies: full ink drawings, not faded thumbnails. */
+.ix-home .ix-development .ix-dev-entry .ix-dev-art{
+ background-size:contain;background-repeat:no-repeat;aspect-ratio:640/420;
+ mask-image:none;-webkit-mask-image:none
+}
+.ix-home .ix-development .ix-dev-nav .ix-dev-art{background-image:url("/assets/index-navigator-study.svg?v=2");order:0}
+.ix-home .ix-development .ix-dev-inventory .ix-dev-art{background-image:url("/assets/index-inventory-study.svg?v=2")}
+.ix-home .ix-development .ix-dev-entry{gap:12px}
+.ix-home .ix-dev-spread{column-gap:clamp(24px,4vw,70px)}
+.ix-home .ix-development .ix-dev-inventory{padding-top:clamp(24px,4vw,72px)}
+.ix-home .ix-study-caption{margin:0!important;font-size:.73rem!important;color:var(--muted);letter-spacing:.025em}
+.ix-home .ix-development .ix-dev-entry h3{margin:0}
+@media(max-width:760px){.ix-home .ix-development .ix-dev-inventory{padding-top:0}.ix-home .ix-development .ix-dev-entry .ix-dev-art{aspect-ratio:640/420}}

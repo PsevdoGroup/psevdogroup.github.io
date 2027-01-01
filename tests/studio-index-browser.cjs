@@ -84,6 +84,8 @@ const server=http.createServer(async(req,res)=>{try{
    }
    const studies=await page.locator('.ix-dev-art').evaluateAll(nodes=>nodes.map(e=>({art:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().width,hidden:e.getAttribute('aria-hidden')})));
    assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
+   assert.equal(await page.locator('.ix-study-caption').count(),2);checks++;
+   assert.ok(await page.locator('.ix-dev-art').evaluateAll(a=>a.every(e=>getComputedStyle(e).maskImage==='none')),label+' complete technical diagrams');checks++;
 
    const editorial=await page.locator('.ix-dev-entry').evaluateAll(entries=>entries.every(e=>{
     const a=e.getBoundingClientRect(),b=e.querySelector('.ix-dev-art').getBoundingClientRect(),r=e.querySelector('h3').getBoundingClientRect();
