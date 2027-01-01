@@ -8,7 +8,7 @@
 .digital-future.home-page .chapter-nav[data-ready] a[aria-current="location"]{background:transparent}
 .digital-future.home-page .chapter-progress{position:absolute;bottom:-1px;left:12px;right:12px;height:2px;overflow:hidden;border-radius:3px;pointer-events:none}
 .digital-future.home-page .chapter-progress::after{content:"";display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--chapter-progress,0));background:linear-gradient(90deg,#80ff00,#c866ff)}
-.digital-future.home-page #projects{scroll-margin-top:12px}
+.digital-future.home-page #projects{scroll-margin-top:calc(var(--chapter-nav-height,56px) + 24px)}
 .digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news){scroll-margin-top:24px}
 .digital-future.home-page #projects>.section-heading{margin-bottom:20px}
 .digital-future.home-page .product-panel .panel-content{position:relative}
@@ -16,10 +16,10 @@
 .digital-future.home-page .product-panel .primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 28%,#fff5 50%,transparent 72%);transform:translateX(-140%);pointer-events:none}
 .digital-future.home-page .panel-content .button:focus-visible{outline-offset:3px}
 .digital-future.home-page .panel-content .button span{display:inline-block}
-.digital-future.home-page .project-panel:target{outline:2px solid #c866ff66;outline-offset:4px}
+.digital-future.home-page .product-panel:target{outline:2px solid #c866ff66;outline-offset:4px}
 @media(min-width:1000px) and (min-height:650px){
  .digital-future.home-page .chapter-nav{position:sticky;top:0;background:#14111df5}
- .digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news){scroll-margin-top:84px}
+ .digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news){scroll-margin-top:calc(var(--chapter-nav-height,56px) + 24px)}
 }
 @media(min-width:1150px) and (min-height:650px){
  .digital-future.home-page .chapter-nav{top:calc(var(--site-header-height,77px) + 10px)}
@@ -44,3 +44,5 @@
  @keyframes chapter-sheen{from{transform:translateX(-140%)}to{transform:translateX(140%)}}
 }
 @media(prefers-reduced-motion:reduce){.digital-future.home-page .chapter-cursor{transition:none!important}.digital-future.home-page .chapter-progress{display:none}}
+
+@media(max-width:480px){.digital-future.home-page #projects{scroll-margin-top:calc(var(--chapter-nav-height,104px) + 16px)}}
