@@ -111,3 +111,10 @@ Owner feedback after Concept 13: previous redesign still feels like the old site
 - Replaced all ten inner-page shells and presentation styles with the same original-logo rail and light paper canvas. No Open Studio CSS loaded on the 12 principal pages.
 - Individual layouts for the mod catalogue, development list, app catalogue, product detail, news and support. Existing feature explainer, catalog tabs, gallery loader and links preserved. Removed redundant large About logo; the original mark remains in the persistent rail.
 - Expanded inner browser coverage to six widths per language, shell and keyboard checks, and actual screenshot capture. Local preview includes the new stylesheet. New CI and visual assessment still required. No deployment.
+
+## Index 03 — immersive product exhibition
+- Index 02 passed 1,998 assertions. Actual Russian desktop screenshots showed a coherent but overly plain editorial catalogue.
+- The whole home exhibition now changes atmosphere with the selected project: deep forest green for FreeRide, pale meadow for Neposeda. The titles are integrated into their visual scenes, without the previous arch frame. The original brand colors form a restrained rail edge, not another symbol. No new claims or artificial catalogue counts.
+- Native no-JS anchors still show both projects, and history preserves selection. Reduced motion retains static scenes.
+- Added assertions for actual selected background, title bounds, and selection state. Screenshot captures now start at the clean route, rather than after a tab/keyboard test, and include development separately.
+- New CI and visual review pending. No deployment.

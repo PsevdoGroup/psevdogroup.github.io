@@ -19,6 +19,8 @@ const server=http.createServer(async(req,res)=>{try{
    const label=lang+' '+width;
    assert.equal(await page.locator('.ix-panel:visible').count(),1);checks++;
    assert.ok(await page.locator('#project-freeride').isVisible());checks++;
+   assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-freeride');checks++;
+   assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 24, 26)');checks++;
    assert.equal(await page.locator('[data-project][aria-current=true]').count(),1);checks++;
    const layout=await page.evaluate(()=>{const root=document.documentElement,r=document.querySelector('.ix-rail').getBoundingClientRect(),m=document.querySelector('main').getBoundingClientRect();return {w:root.clientWidth,s:root.scrollWidth,original:document.querySelector('.ix-brand img').getAttribute('src'),old:document.querySelectorAll('.os-hero,.os-chapters,.os-feature').length,rail:getComputedStyle(document.querySelector('.ix-rail')).position,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1}});
    assert.ok(layout.s<=layout.w+1&&layout.fit,label+' '+JSON.stringify(layout));checks++;
@@ -29,6 +31,9 @@ const server=http.createServer(async(req,res)=>{try{
    if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-freeride.png',fullPage:true});
    await page.locator('[data-project="project-neposeda"]').click();
    assert.ok(await page.locator('#project-neposeda').isVisible());checks++;
+   assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-neposeda');checks++;
+   assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(232, 244, 220)');checks++;
+   assert.ok(await page.locator('#ix-app-title').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1}));checks++;
    assert.ok(await page.locator('#project-freeride').isHidden());checks++;
    assert.ok(page.url().endsWith('#project-neposeda'));checks++;
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),label+' app overflow');checks++;
@@ -60,7 +65,11 @@ const server=http.createServer(async(req,res)=>{try{
     }
     if(kind==='neposeda'){assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;}
     if(kind==='about'){const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
-    if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
+    if([320,1440].includes(width)){
+     await p.goto(base+dest);await p.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0)});
+     await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
+     if(kind==='mods'){await p.locator('#tab-development').click();await p.evaluate(()=>{document.activeElement.blur();window.scrollTo(0,0)});await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-development-'+width+'.png',fullPage:true});}
+    }
     assert.deepEqual(errors,[]);checks++;await p.close();
    }
   }

@@ -104,3 +104,70 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
  @keyframes ix-panel-enter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
 @media(forced-colors:active){.ix-rail{background:Canvas;color:CanvasText}.ix-main-nav a,.ix-brand b,.ix-language a,.ix-rail-bottom{color:CanvasText!important}.ix-project-index a::before{background:Highlight}.ix-actions .ix-primary{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}.ix-art{border:1px solid CanvasText}}
+
+/* Index 03 — immersive exhibition, one changing atmosphere rather than framed thumbnails.
+   Project titles become part of the actual scene. Color remains tied to existing products. */
+.ix-rail{border-right:1px solid #c866ff36}
+.ix-rail::after{content:"";position:absolute;inset:0 0 0 auto;width:2px;background:linear-gradient(180deg,var(--lime),var(--violet) 45%,transparent 90%);pointer-events:none}
+.ix-main-nav a[aria-current]{color:#fcfaff;border-color:var(--lime)}
+.ix-home .ix-intro{padding-bottom:clamp(20px,2.4vw,36px);border-bottom:0}
+.ix-home .ix-intro h1{font-size:clamp(3rem,6.6vw,7.8rem);letter-spacing:-.075em;font-weight:510}
+.ix-home .ix-exhibition{margin-inline:calc(-1 * var(--gutter));padding:clamp(24px,4vw,62px) var(--gutter);gap:clamp(26px,4vw,64px);isolation:isolate;position:relative;background:#e8e4ed;color:var(--ink);--ex-text:#090910;--ex-muted:#514c59;--ex-line:#0909102e;--ex-accent:#6f299e}
+.ix-home .ix-exhibition[data-active="project-freeride"]{background:#10181a;--ex-text:#fcfaff;--ex-muted:#cbd6d0;--ex-line:#fcfaff36;--ex-accent:#80ff00;color:var(--ex-text)}
+.ix-home .ix-exhibition[data-active="project-neposeda"]{background:#e8f4dc;--ex-text:#152019;--ex-muted:#365343;--ex-line:#36534340;--ex-accent:#365343;color:var(--ex-text)}
+.ix-home .ix-directory{position:relative;z-index:1;align-self:start;padding-top:10px}
+.ix-home .ix-directory h2,.ix-home .ix-type,.ix-home .ix-index-detail,.ix-home .ix-directory-note{color:var(--ex-muted)}
+.ix-home .ix-project-index{border-top-color:var(--ex-line)}
+.ix-home .ix-project-index a{border-bottom-color:var(--ex-line)}
+.ix-home .ix-project-index a::before{background:var(--ex-accent)}
+.ix-home .ix-project-index strong{color:var(--ex-muted);font-weight:490}
+.ix-home .ix-project-index a[aria-current="true"] strong{color:var(--ex-text);font-weight:560}
+.ix-home .ix-project-index a[aria-current="true"] .ix-type{color:var(--ex-accent)}
+.ix-home .ix-project-index a:hover strong{text-decoration-color:var(--ex-accent)}
+.ix-home .ix-exhibition :focus-visible{outline-color:var(--ex-accent)}
+.ix-home .ix-stage{min-height:0}
+.ix-visual-composition{position:relative;isolation:isolate;min-width:0;display:grid;align-items:end;overflow:hidden}
+.ix-visual-composition .ix-art{grid-area:1/1;border-radius:0;aspect-ratio:1.55}
+.ix-visual-composition h3{grid-area:1/1;z-index:1;position:relative;align-self:end;margin:0;padding:0 5% 10%;font-size:clamp(2.4rem,5.7vw,7rem);font-weight:580;line-height:1;letter-spacing:-.08em;pointer-events:none}
+.ix-forest .ix-visual-composition h3{color:#fcfaff;text-shadow:0 2px 20px #0909108c}
+.ix-forest .ix-visual-composition h3 span{color:var(--lime)}
+.ix-home .ix-forest-art{mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)}
+.ix-home .ix-forest-art::before{background:linear-gradient(180deg,transparent 30%,#10181a85 100%)}
+.ix-home .ix-art-note{bottom:4%;right:5%;z-index:2}
+.ix-home .ix-app-art{background:none;align-items:start;padding-top:7%}
+.ix-home .ix-app-art::before{mask-image:radial-gradient(ellipse at 60% 48%,#000 35%,#000b 57%,transparent 78%)}
+.ix-home .ix-app-art img{width:clamp(100px,18vw,250px);max-height:68%;object-fit:contain;justify-self:end;margin-right:10%}
+.ix-app .ix-visual-composition h3{color:#152019;font-family:Georgia,"Times New Roman",serif;font-weight:400;padding-bottom:7%;font-size:clamp(2.4rem,5.4vw,6.6rem)}
+.ix-home .ix-panel-copy{padding:10px 0 0}
+.ix-home .ix-panel-meta{color:var(--ex-muted)}
+.ix-home .ix-actions a{border-bottom-color:var(--ex-line)}
+.ix-home .ix-actions a:hover{color:var(--ex-accent)}
+.ix-home .ix-actions .ix-primary{border:0}
+.ix-home .ix-forest .ix-primary{color:#090910}
+.ix-home .ix-app .ix-primary{color:#fcfaff}
+.ix-home .ix-exhibition:not([data-active]) .ix-forest{background:#10181a;color:#fcfaff;padding:18px}
+.ix-home .ix-exhibition:not([data-active]) .ix-forest .ix-panel-meta{color:#cbd6d0}
+.ix-home .ix-exhibition:not([data-active]) .ix-app{background:#e8f4dc;padding:18px}
+.ix-home .ix-lower{border-top:0}
+@media(max-width:1000px){.ix-home .ix-exhibition{gap:26px}.ix-visual-composition h3,.ix-app .ix-visual-composition h3{font-size:clamp(2rem,4.8vw,4.8rem)}}
+@media(max-width:760px){
+ .ix-rail::after{display:none}
+ .ix-home .ix-intro h1{font-size:clamp(3rem,12vw,6rem)}
+ .ix-home .ix-exhibition{gap:20px;padding-block:20px 30px}
+ .ix-home .ix-directory{padding-top:0}
+ .ix-visual-composition .ix-art{aspect-ratio:1.6}
+ .ix-visual-composition h3,.ix-app .ix-visual-composition h3{font-size:clamp(2.25rem,10vw,5rem)}
+ .ix-home .ix-app-art img{width:clamp(95px,30vw,200px)}
+ .ix-home .ix-project-index strong{font-size:clamp(1.65rem,6.6vw,2.7rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ix-home .ix-exhibition{transition:background-color .42s var(--ease),color .25s ease}
+ .ix-home .ix-panel.ix-enter .ix-visual-composition h3{animation:ix-title-rise .55s var(--ease) both}
+ @keyframes ix-title-rise{from{transform:translateY(12px);opacity:.2;clip-path:inset(0 0 40% 0)}to{transform:none;opacity:1;clip-path:inset(0)}}
+}
+@media(forced-colors:active){
+ .ix-rail::after{display:none}
+ .ix-home .ix-exhibition,.ix-home .ix-exhibition[data-active]{background:Canvas;color:CanvasText;--ex-text:CanvasText;--ex-muted:CanvasText;--ex-line:CanvasText;--ex-accent:Highlight}
+ .ix-visual-composition h3,.ix-app .ix-visual-composition h3{color:CanvasText;background:Canvas;text-shadow:none}
+ .ix-forest .ix-visual-composition h3 span{color:CanvasText}
+}
