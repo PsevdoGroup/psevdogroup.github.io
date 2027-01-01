@@ -124,3 +124,10 @@ Owner feedback after Concept 13: previous redesign still feels like the old site
 - Rebuilt both home compositions: compact horizontal project selector, one spacious integrated scene with title, explanation and actions, no separate framed image column. The original logo remains the only studio mark.
 - Created an original screenprint-inspired vector landscape for the FreeRide exhibition, with an explicit conceptual illustration label. Neposeda retains its real app icon and earlier decorative landscape. Neither illustration represents actual gameplay/app screenshots. No new claims or counts.
 - Added layout checks for the integrated stage and new asset. Existing inner-page layouts stay unchanged in this iteration. New browser and visual review required. No deployment.
+
+## Index 05 — editorial studies and product continuity
+- Index 04 passed all three browser engines. Downloaded and inspected actual Russian home screenshots. Local Chromium preview was blocked by the container browser policy; used the CI screenshots instead.
+- Added two original abstract editorial studies for the existing development projects: contour/path artwork for Navigator and layered geometry for Unlimited Inventory. They are decorative illustrations, not screenshots, map data, features or new project logos. Applied consistently on home and development catalogue; no fictitious claims or fixed counts.
+- Integrated the FreeRide catalogue presentation with the new home landscape, removed the duplicated decorative title and joined its explainer to the same visual surface.
+- Refined news typography using contrasting serif article titles and increased desktop navigation legibility. Original logo file and palette preserved.
+- New browser assertions for both studies and development geometry. No deployment; Index 05 still needs CI and visual assessment.

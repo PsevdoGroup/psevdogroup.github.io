@@ -27,6 +27,9 @@ const server=http.createServer(async(req,res)=>{try{
    assert.equal(layout.rail,width>760?'fixed':'static');checks++;
    assert.equal(layout.original,'/brand.webp');checks++;
    assert.equal(layout.old,0);checks++;
+   const studies=await page.locator('.ix-dev-art').evaluateAll(nodes=>nodes.map(e=>({art:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().width,hidden:e.getAttribute('aria-hidden')})));
+   assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
+
    const stage=await page.locator('#project-freeride .ix-visual-composition').evaluate(e=>{
     const a=e.querySelector('.ix-art'),h=e.querySelector('h3'),copy=e.querySelector('.ix-panel-copy'),b=e.getBoundingClientRect(),hr=h.getBoundingClientRect();
     return {art:getComputedStyle(a).backgroundImage.includes('index-freeride-landscape.svg'),fits:hr.left>=b.left-1&&hr.right<=b.right+1&&hr.bottom<=b.bottom+1,copy:!!copy.closest('.ix-story'),horizontal:getComputedStyle(document.querySelector('.ix-project-index')).flexDirection==='row'};
@@ -69,6 +72,10 @@ const server=http.createServer(async(req,res)=>{try{
     if(kind==='mods'){
      const demo=p.locator('[data-feature-explainer]');await demo.locator('button[data-feature="up"]').click();assert.equal(await demo.getAttribute('data-mode'),'up');checks++;
      await p.locator('#tab-development').click();assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
+     assert.ok(await p.locator('#forest-navigator .ix-dev-art').isVisible());checks++;
+     assert.ok(await p.locator('#forest-unlimited-inventory .ix-dev-art').isVisible());checks++;
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' development overflow');checks++;
+
     }
     if(kind==='neposeda'){assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;}
     if(kind==='about'){const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
