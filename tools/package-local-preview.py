@@ -17,7 +17,7 @@ paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode("utf
 manifest = []
 for name in sorted(p for p in paths if p):
     rel = Path(name)
-    if rel.parts[0] in {".github", "tools", "tests", "docs"} or name == "README.md" or rel.suffix.lower() in {".ttf", ".otf", ".woff", ".woff2"}:
+    if rel.parts[0] in {".github", "tools", "tests", "docs"} or name == "README.md" or (rel.suffix.lower() in {".ttf", ".otf", ".woff", ".woff2"} and name not in {"assets/type/golos-text.ttf", "assets/type/lora.ttf"}):
         continue
     source = root / rel
     if not source.is_file() or source.is_symlink():

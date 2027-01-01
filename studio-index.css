@@ -1,3 +1,6 @@
+/* Local open-source variable typefaces. See assets/type for OFL notices. */
+@font-face{font-family:"Golos Text";src:url("/assets/type/golos-text.ttf") format("truetype");font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Lora";src:url("/assets/type/lora.ttf") format("truetype");font-style:normal;font-weight:400 700;font-display:swap}
 /* Index: independent home art direction. No Open Studio homepage CSS. */
 :root{color-scheme:light;--paper:#fcfaff;--ink:#090910;--muted:#595360;--lime:#80ff00;--violet:#c866ff;--line:#09091023;--rail:clamp(190px,17vw,248px);--gutter:clamp(24px,4vw,70px);--ease:cubic-bezier(.22,1,.36,1)}
 *,*::before,*::after{box-sizing:border-box}
@@ -54,7 +57,7 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
 .ix-panel-meta{font-size:.78rem;color:var(--muted);margin:0 0 4px!important}
 .ix-panel-copy h3{margin:0 0 8px;font-size:clamp(2rem,4vw,4.6rem);font-weight:570;letter-spacing:-.07em;line-height:1.03}
 .ix-forest h3 span{color:#592184}
-.ix-app h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.05em}
+.ix-app h3{font-family:var(--ix-editorial);font-weight:400;letter-spacing:-.05em}
 .ix-panel-copy p{margin:0 0 15px;max-width:50ch;font-size:clamp(.95rem,1.1vw,1.12rem)}
 .ix-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .ix-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:.87rem;font-weight:550;border-bottom:1px solid var(--ink)}
@@ -137,7 +140,7 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
 .ix-home .ix-app-art{background:none;align-items:start;padding-top:7%}
 .ix-home .ix-app-art::before{mask-image:radial-gradient(ellipse at 60% 48%,#000 35%,#000b 57%,transparent 78%)}
 .ix-home .ix-app-art img{width:clamp(100px,18vw,250px);max-height:68%;object-fit:contain;justify-self:end;margin-right:10%}
-.ix-app .ix-visual-composition h3{color:#152019;font-family:Georgia,"Times New Roman",serif;font-weight:400;padding-bottom:7%;font-size:clamp(2.4rem,5.4vw,6.6rem)}
+.ix-app .ix-visual-composition h3{color:#152019;font-family:var(--ix-editorial);font-weight:400;padding-bottom:7%;font-size:clamp(2.4rem,5.4vw,6.6rem)}
 .ix-home .ix-panel-copy{padding:10px 0 0}
 .ix-home .ix-panel-meta{color:var(--ex-muted)}
 .ix-home .ix-actions a{border-bottom-color:var(--ex-line)}
@@ -253,7 +256,7 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
 .ix-home .ix-dev-entry h3{font-size:clamp(1.35rem,2.3vw,2.7rem);font-weight:540;line-height:1.08;letter-spacing:-.05em}
 .ix-home .ix-dev-entry p{font-size:.92rem;line-height:1.5}
 .ix-home .ix-news{padding-top:0}
-.ix-home .ix-news h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(1.7rem,3vw,3.8rem);letter-spacing:-.045em;line-height:1.08}
+.ix-home .ix-news h3{font-family:var(--ix-editorial);font-weight:400;font-size:clamp(1.7rem,3vw,3.8rem);letter-spacing:-.045em;line-height:1.08}
 .ix-home .ix-news time{margin-block:20px 14px}
 .ix-main-nav a{font-size:.94rem;line-height:1.35}
 .ix-main-nav a[aria-current]{font-weight:600}
@@ -421,7 +424,7 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
 
 /* Index 09 — typographic editorial spread. Project roles, not item counts,
    determine emphasis; additional articles flow into the same open grid. */
-:root{--ix-editorial:Georgia,"Times New Roman",serif}
+:root{--ix-editorial:"Lora",Georgia,"Times New Roman",serif}
 .ix-home .ix-masthead-info h1{font-family:var(--ix-editorial);font-weight:400;letter-spacing:-.04em}
 .ix-home .ix-development h2,.ix-home .ix-news h2{
  font-family:var(--ix-editorial);font-weight:400;letter-spacing:-.065em;
@@ -679,3 +682,16 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
  .ix-main-nav a[aria-current]::before,.ix-language a[aria-current]::after{background:Highlight}
  .ix-main-nav a[aria-current]{border-color:Highlight}
 }
+
+/* Index 18 — shared type roles: expressive editorial headings and
+   readable bilingual interface text. Preserve the existing brand lettering. */
+:root{--ix-interface:"Golos Text",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ix-brand-type:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body.index-studio{font-family:var(--ix-interface)}
+.ix-brand,.ix-masthead-word,.ix-identity-name{font-family:var(--ix-brand-type)}
+.ix-home .ix-masthead-info h1,.ix-home .ix-development h2,.ix-home .ix-news h2,.ix-home .ix-news h3,.ix-home .ix-app .ix-story h3{font-weight:400;letter-spacing:-.045em}
+.ix-home .ix-dev-entry h3{font-weight:500;letter-spacing:-.045em}
+.ix-home .ix-news h3,.ix-home .ix-app .ix-story h3{text-wrap:balance}
+.ix-home .ix-panel-copy p,.ix-home .ix-dev-copy p{text-wrap:pretty}
+.ix-main-nav a,.ix-language a{font-kerning:normal}
+.ix-home .ix-ride-control input{font-family:inherit}
+@media(max-width:760px){.ix-home .ix-masthead-info h1,.ix-home .ix-news h3{letter-spacing:-.035em}}

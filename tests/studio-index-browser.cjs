@@ -1,7 +1,7 @@
 const {chromium,firefox,webkit}=require('playwright');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 const root=process.cwd(),engine=process.env.BROWSER||'chromium';
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.ttf':'font/ttf'};
 const server=http.createServer(async(req,res)=>{try{
  let p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
  if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403);return res.end()}
@@ -17,6 +17,13 @@ const server=http.createServer(async(req,res)=>{try{
    page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
    await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const label=lang+' '+width;
+   if(width===1440){
+    const type=await page.evaluate(async()=>{
+     const [a,b]=await Promise.all([document.fonts.load('400 16px "Golos Text"','Привет Hello'),document.fonts.load('400 28px "Lora"','Проекты Projects')]);
+     return {loaded:[a,b].every(v=>v.length>0&&v.every(f=>f.status==='loaded')),body:getComputedStyle(document.body).fontFamily,title:getComputedStyle(document.querySelector('.ix-masthead-info h1')).fontFamily,brand:getComputedStyle(document.querySelector('.ix-masthead-word')).fontFamily};
+    });
+    assert.ok(type.loaded&&type.body.includes('Golos Text')&&type.title.includes('Lora')&&!type.brand.includes('Golos Text'),label+' type system '+JSON.stringify(type));checks++;
+   }
    assert.equal(await page.locator('.ix-panel:visible').count(),1);checks++;
    assert.ok(await page.locator('#project-freeride').isVisible());checks++;
    assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-freeride');checks++;
@@ -131,9 +138,11 @@ const server=http.createServer(async(req,res)=>{try{
    await languagePage.goto(base+(path.startsWith('/')?path:route+path)+hash);
    const other=languagePage.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]');
    await languagePage.waitForFunction(h=>[...document.querySelectorAll('.ix-language a[hreflang]')].every(e=>e.hash===h),hash);checks++;
-   await other.click();
-   assert.ok(languagePage.url().endsWith(hash));checks++;
-   assert.ok(await languagePage.locator(hash).isVisible());checks++;
+   const target=await other.evaluate(a=>a.href);
+   await Promise.all([languagePage.waitForURL(target,{waitUntil:'domcontentloaded'}),other.click()]);
+   assert.equal(languagePage.url(),target,path+' language destination');checks++;
+   await languagePage.locator(hash).waitFor({state:'visible'});
+   assert.ok(await languagePage.locator(hash).isVisible(),path+' '+hash+' translated section');checks++;
   }
   await languagePage.close();
   const journal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
@@ -166,11 +175,12 @@ const server=http.createServer(async(req,res)=>{try{
     const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});const errors=[];
     p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
     assert.ok((await p.goto(base+dest)).ok());checks++;
+    await p.evaluate(()=>document.fonts.ready);
     assert.ok(await p.locator('main h1').isVisible());checks++;
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
-    assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=13');checks++;
-    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=9');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=14');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=10');checks++;
     assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
 
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
