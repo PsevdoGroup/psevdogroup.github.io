@@ -199,6 +199,55 @@ const server=http.createServer(async(req,res)=>{
     }
    }
   }
+
+  // Progressive WebGL enhancement: fallback, reduced motion and finite drawing.
+  for(const lang of ['ru','en']){
+   const url='http://127.0.0.1:'+server.address().port+(lang==='ru'?'/':'/en/');
+   const fallback=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+   await fallback.addInitScript(()=>{
+    const original=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){
+     if(this.classList.contains('bd-optics-canvas')&&type==='webgl')return null;
+     return original.call(this,type,...args);
+    };
+   });
+   await fallback.goto(url);
+   await fallback.waitForSelector('.bd-optics-canvas[data-optics="fallback"]',{state:'attached'});
+   assert.ok(await fallback.locator('.bd-fold-svg').isVisible(),lang+' SVG fallback');checks++;
+   assert.ok(!(await fallback.locator('.bd-optics-canvas').isVisible()),lang+' fallback canvas hidden');checks++;
+   await fallback.close();
+   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.addInitScript(()=>{
+    window.__pgDraws=0;
+    const original=WebGLRenderingContext.prototype.drawArrays;
+    WebGLRenderingContext.prototype.drawArrays=function(...args){
+     if(this.canvas.classList.contains('bd-optics-canvas'))window.__pgDraws++;
+     return original.apply(this,args);
+    };
+   });
+   await page.goto(url);
+   await page.waitForFunction(()=>['ready','fallback'].includes(document.querySelector('.bd-optics-canvas').dataset.optics));
+   const state=await page.locator('.bd-optics-canvas').getAttribute('data-optics');
+   console.log('Optics '+lang+': '+state);
+   if(state==='ready'){
+    const pixels=await page.locator('.bd-optics-canvas').evaluate(e=>e.width*e.height);
+    assert.ok(pixels<=300000,lang+' pixel budget');checks++;
+    assert.ok(await page.evaluate(()=>window.__pgDraws>0),lang+' GPU draws');checks++;
+    await page.waitForTimeout(3000);
+    const idle=await page.evaluate(()=>window.__pgDraws);
+    await page.waitForTimeout(350);
+    assert.equal(await page.evaluate(()=>window.__pgDraws),idle,lang+' idle GPU must stop');checks++;
+    await page.screenshot({path:'browser-check-output/optics-'+lang+'.png'});
+   }
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.bd-optics-canvas')).display==='none');
+   const stopped=await page.evaluate(()=>window.__pgDraws);
+   await page.waitForTimeout(150);
+   assert.equal(await page.evaluate(()=>window.__pgDraws),stopped,lang+' reduced motion stops GPU');checks++;
+   assert.deepEqual(errors,[],lang+' optics runtime errors');checks++;
+   await page.close();
+  }
   // Ensure the introductory canvas does not keep drawing while the page is idle.
   {
    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});

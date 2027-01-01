@@ -10,6 +10,7 @@ on:
       - 'future-home.css'
       - 'beyond-digital.css'
       - 'beyond-shell.css'
+      - 'beyond-optics.js'
       - 'beyond-aperture.svg'
       - 'mods/index.html'
       - 'en/mods/index.html'

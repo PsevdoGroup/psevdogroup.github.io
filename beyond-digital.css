@@ -392,3 +392,30 @@
 @media(max-width:360px){
  .digital-future.home-page .world-panel .bd-art-band{gap:5px;padding-inline:8px;letter-spacing:0}
 }
+
+/* Concept 05: GPU light field is a non-essential, transparent overlay.
+   The existing SVG and orbit canvas remain the base artwork. */
+.digital-future.home-page .brand-stage .bd-optics-canvas{
+ position:absolute;inset:0;width:100%;height:100%;z-index:2;
+ display:block;pointer-events:none;opacity:0;visibility:hidden;
+ mix-blend-mode:screen;
+}
+.digital-future.home-page .brand-stage .bd-optics-canvas[data-optics="ready"]{
+ opacity:.85;visibility:visible;
+}
+.digital-future.home-page .brand-stage>img{z-index:3}
+@media(prefers-reduced-motion:reduce){
+ .digital-future.home-page .brand-stage .bd-optics-canvas{display:none!important}
+}
+/* Two-stage kinetic lettering without introducing hidden semantic content. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .digital-future.home-page .hero-copy .wordmark span{
+  animation:bd-type-cut .82s cubic-bezier(.22,1,.36,1) backwards;
+ }
+ .digital-future.home-page .hero-copy .wordmark span:last-child{animation-delay:.11s}
+ .digital-future.home-page .hero-copy:focus-within .wordmark span{animation:none}
+ @keyframes bd-type-cut{
+  from{clip-path:polygon(0 0,0 0,0 100%,0 100%);opacity:.5;translate:0 6px}
+  to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1;translate:0 0}
+ }
+}

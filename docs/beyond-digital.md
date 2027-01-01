@@ -29,3 +29,13 @@ Verification: existing three-browser workflow; visual checks are still required.
 - Added responsive cross-browser assertions for five inner page families in both languages and four viewport widths (40 cases per engine), including catalogue keyboard and hash navigation.
 - All existing href sequences checked; only native back-to-top anchors and stylesheet references added.
 - No live deployment; new browser runs required.
+
+## Concept 05 — optical field and kinetic lettering
+
+- Concept 04 passed the three-engine CI matrix.
+- The hero uses a transparent WebGL 1 fragment-shader overlay with signed-distance edge highlights, violet/lime light, a soft optical field and pointer-responsive specular accents. The folded SVG remains the underlying object: this is an artistic optical approximation, not physical ray tracing or actual refraction.
+- No external libraries or network assets. Render target capped at 300,000 pixels; animation settles after a short introduction, wakes on pointer or resize, stops when offscreen or hidden.
+- Context loss and unsupported WebGL leave the SVG visible; reduced motion skips GPU animation.
+- Two-stage geometric typography reveal with accessibility fallbacks.
+- CI tests check fallback in both languages and GPU draw/idle behavior when a real context is available; fallback-only engines must be reported honestly.
+- No live deployment.
