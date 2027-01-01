@@ -27,6 +27,15 @@ const server=http.createServer(async(req,res)=>{try{
    assert.equal(layout.rail,width>760?'fixed':'static');checks++;
    assert.equal(layout.original,'/brand.webp');checks++;
    assert.equal(layout.old,0);checks++;
+   const masthead=await page.locator('.ix-masthead').evaluate(e=>{
+    const word=e.querySelector('.ix-masthead-word'),info=e.querySelector('.ix-masthead-info'),r=e.getBoundingClientRect(),b=info.getBoundingClientRect();
+    const range=document.createRange();range.selectNodeContents(word);
+    const rects=[...range.getClientRects()];
+    return {visible:getComputedStyle(word).display!=='none',fit:rects.every(x=>x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1)&&b.left>=r.left-1&&b.right<=r.right+1,colors:[...word.children].map(c=>getComputedStyle(c).color),title:info.querySelector('h1').textContent};
+   });
+   assert.ok(masthead.visible===(width>760)&&masthead.fit&&masthead.title.length>0,label+' masthead '+JSON.stringify(masthead));checks++;
+   assert.deepEqual(masthead.colors,['rgb(128, 255, 0)','rgb(200, 102, 255)']);checks++;
+
    const studies=await page.locator('.ix-dev-art').evaluateAll(nodes=>nodes.map(e=>({art:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().width,hidden:e.getAttribute('aria-hidden')})));
    assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
 
@@ -89,7 +98,10 @@ const server=http.createServer(async(req,res)=>{try{
 
     }
     if(kind==='neposeda'){assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;}
-    if(kind==='about'){const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
+    if(kind==='about'){
+     const art=await p.locator('.ix-identity-art').evaluate(e=>{const r=e.getBoundingClientRect(),img=e.querySelector('img'),range=document.createRange();range.selectNodeContents(e.querySelector('.ix-identity-name'));return {original:img.getAttribute('src')==='/brand.webp'&&img.complete&&img.naturalWidth>0,fit:[...range.getClientRects()].every(b=>b.left>=r.left-1&&b.right<=r.right+1&&b.bottom<=r.bottom+1)}});
+     assert.ok(art.original&&art.fit,dest+' '+width+' identity '+JSON.stringify(art));checks++;
+     const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
     if([320,1440].includes(width)){
      await p.goto(base+dest);await p.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0)});
      await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});

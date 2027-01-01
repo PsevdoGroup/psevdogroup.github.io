@@ -138,3 +138,9 @@ Owner feedback after Concept 13: previous redesign still feels like the old site
 - Replaced the remaining arch-style study cropping with open fades; refined the exhibition typography and selected state. Native cross-document content transitions are progressive enhancement only, with static reduced-motion fallback and ordinary browser history.
 - Preserved the selected home project across RU/EN language changes. Added language-switch regression checks.
 - No new offerings, fixed counts, replacement brand mark or external runtime. No deployment.
+
+## Index 07 — studio identity instead of a product-dominated homepage
+- Index 06 passed 2,544 assertions, with 18 fact bindings synchronized. Actual Russian desktop capture reviewed; PsevdoGroup visually receded behind the selected product.
+- Replaced the generic Projects header with a compact brand masthead, using the existing lime/violet text colors, not an invented logo or full-height welcome screen. Project heading and real descriptor remain. The original logo remains in the rail; narrow layouts avoid a duplicate wordmark.
+- Rebuilt the About introduction as a dark brand portrait beside the factual description, with the original unmodified brand.webp. Added a consistent lime/violet divider. No future offerings, speculative slogans, numbers or decorative arrows.
+- Browser assertions cover wordmark color and bounds, narrow fallback, original asset and About portrait. New CI and visual assessment required. No deployment.

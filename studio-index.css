@@ -315,3 +315,51 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
 }
 @media(prefers-reduced-motion:reduce){.ix-page main,.ix-rail{view-transition-name:none}}
 @media(forced-colors:active){.ix-main-nav a[aria-current]{background:none}.ix-home .ix-dev-copy h3 a:hover{color:LinkText}}
+
+/* Index 07 — a compact, typographic studio masthead.
+   Actual brand name, original palette and original mark. No new symbol. */
+.ix-home .ix-intro.ix-masthead{
+ margin:calc(-1 * clamp(24px,4.2vw,64px)) calc(-1 * var(--gutter)) 0;
+ padding:clamp(23px,3.8vw,60px) var(--gutter) clamp(22px,3vw,42px);
+ background:var(--ink);color:var(--paper);border-bottom:0;
+ display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+ align-items:end;gap:clamp(18px,4vw,70px);isolation:isolate;
+}
+.ix-masthead-word{display:flex;flex-wrap:wrap;gap:0;align-items:baseline;line-height:.98;font-size:clamp(2rem,4.75vw,5.9rem);font-weight:550;letter-spacing:-.08em;min-width:0}
+.ix-masthead-word span{display:inline-block}
+.ix-masthead-word span:first-child,.ix-identity-name span:first-child{color:var(--lime)}
+.ix-masthead-word span:last-child,.ix-identity-name span:last-child{color:var(--violet)}
+.ix-masthead-info{min-width:0;border-left:1px solid #fcfaff3b;padding-left:clamp(16px,2.4vw,34px)}
+.ix-home .ix-masthead-info h1{font-size:clamp(1.45rem,2.4vw,2.8rem);font-weight:490;letter-spacing:-.04em;margin:0 0 8px;line-height:1.04}
+.ix-home .ix-masthead-info p{font-size:clamp(.8rem,1vw,.95rem);color:#c9c4d2;max-width:38ch;margin:0}
+.ix-home .ix-exhibition{border-top:1px solid #fcfaff32}
+.ix-home .ix-directory{min-height:70px}
+.ix-home .ix-directory h2{font-weight:540}
+.ix-home .ix-project-index strong{font-weight:490}
+.ix-home .ix-project-index a[aria-current="true"] strong{font-weight:610}
+.ix-home .ix-rail .ix-brand{min-height:70px}
+.ix-home .ix-lower{position:relative}
+.ix-home .ix-lower::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,var(--lime),var(--violet));opacity:.8}
+@media(min-width:761px){
+ .ix-home .ix-rail .ix-brand>span{display:none}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .ix-home .ix-intro.ix-masthead{grid-template-columns:minmax(0,1fr);gap:18px}
+ .ix-masthead-word{font-size:clamp(2.4rem,5.6vw,5rem)}
+ .ix-masthead-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding-left:0;border:0}
+ .ix-home .ix-masthead-info h1{margin:0}
+}
+@media(max-width:760px){
+ .ix-home .ix-intro.ix-masthead{margin:-28px calc(-1 * var(--gutter)) 0;padding:24px var(--gutter) 20px;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #fcfaff25}
+ .ix-masthead-word{display:none}
+ .ix-masthead-info{border:0;padding:0}
+ .ix-home .ix-masthead-info h1{font-size:clamp(2.2rem,9vw,4rem);font-weight:530;letter-spacing:-.06em}
+ .ix-home .ix-masthead-info p{font-size:.84rem}
+ .ix-home .ix-rail .ix-brand{min-height:0}
+ .ix-home .ix-directory{min-height:0}
+}
+@media(forced-colors:active){
+ .ix-home .ix-intro.ix-masthead{background:Canvas;color:CanvasText;border-bottom:1px solid CanvasText}
+ .ix-home .ix-masthead-info p,.ix-masthead-word span,.ix-identity-name span{color:CanvasText}
+ .ix-home .ix-lower::before{background:CanvasText}
+}
