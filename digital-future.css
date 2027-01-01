@@ -94,7 +94,7 @@
  @keyframes future-appear{from{opacity:0}to{opacity:1}}
  @keyframes future-trace{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
  ::view-transition-old(studio-content){animation:future-out .18s ease-out both}
- ::view-transition-new(studio-content){animation:future-in .42s var(--future-ease) both}
+ ::view-transition-new(studio-content){animation:future-in .42s cubic-bezier(.22,1,.36,1) both}
  @keyframes future-out{to{opacity:0;transform:translateY(-6px)}}
  @keyframes future-in{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
@@ -102,3 +102,14 @@
 @media(max-width:720px){.digital-future main{padding-block:18px 36px}.digital-future .future-hero{grid-template-columns:1fr;min-height:0;gap:12px;padding:8px 0 32px}.digital-future .brand-stage{grid-row:1;width:min(100%,320px);justify-self:center;aspect-ratio:1.7}.digital-future .brand-stage img{width:min(56%,172px)}.digital-future .wordmark{font-size:clamp(2.35rem,9vw,4rem)}.digital-future .future-hero::before{background:radial-gradient(ellipse at 50% 25%,#251635,transparent 58%)}.digital-future .product-stage{grid-template-columns:1fr}.digital-future .product-panel{min-height:340px}.digital-future .panel-content{padding:20px}.digital-future .development-strip{grid-template-columns:1fr}.digital-future .signal-link{min-height:120px}.digital-future .identity-stage{grid-template-columns:1fr;padding:8px 0 24px;gap:16px}.digital-future .identity-stage .brand-stage{display:none}.digital-future .support-entry{padding:18px;gap:14px}.digital-future .support-notes{grid-template-columns:1fr;gap:12px}}
 @media(max-width:460px){.digital-future .support-entry{grid-template-columns:48px minmax(0,1fr)}.digital-future .support-entry .product-icon{width:48px;height:48px}.digital-future .support-entry .actions{grid-column:1/-1}.digital-future .panel-content .actions .button,.digital-future .support-entry .actions .button{flex:1 1 auto}.digital-future .support-entry .actions .primary{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.digital-future .brand-stage img,.digital-future .product-panel::before,.digital-future .panel-visual img{transform:none!important}.digital-future .pointer-light{display:none}}
+
+/* Keep the orbital illustration within the viewport and preserve focus clarity. */
+.digital-future .brand-stage svg{overflow:hidden}
+.digital-future .product-panel:focus-within,.digital-future .support-entry:focus-within{border-color:var(--purple)}
+.digital-future .signal-link:focus-visible{outline-offset:3px}
+.digital-future .signal-link.news-signal time{margin-bottom:6px}
+.digital-future .support-entry :is(.button,.email-link){position:relative;z-index:4}
+.digital-future .support-entry .actions{min-width:0}
+.digital-future .secondary-zone section{display:flex;flex-direction:column}
+.digital-future .development-strip,.digital-future .news-signal{flex:1}
+@media(min-width:721px) and (max-width:1000px){.digital-future .product-panel{min-height:380px}.digital-future .panel-content .actions .button{flex:1 1 auto}}
