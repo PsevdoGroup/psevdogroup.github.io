@@ -9,3 +9,12 @@ Design choices:
 - Reduced motion remains respected. Existing native anchor navigation and keyboard focus are preserved.
 
 Verification: existing three-browser workflow; visual checks are still required. Scope: RU/EN homepages only. No live deployment.
+
+## Concept 03 — product stories and closing signature
+
+- FreeRide: directional route overlay, two-way signal motion, and short feature list; the landscape remains labeled concept illustration.
+- Neposeda: route illustration and actual app icon; feature list repeats existing product information, not invented claims.
+- Chapter seam: geometric visual transition without scroll hijacking.
+- Footer: custom folded mark, readable links, and native back-to-top anchor.
+- New responsive assertions cover both languages, product stories, art label bounds, footer link bounds, and the brand assets.
+- No new third-party dependencies. No changes to product destinations or other pages.

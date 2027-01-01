@@ -246,3 +246,132 @@
  .digital-future.home-page .development-strip .signal-link{grid-template-columns:38px minmax(0,1fr) 32px;gap:8px;min-height:94px}
  .digital-future.home-page .bd-lab-art{width:38px;height:38px}
 }
+
+/* Concept 03 — expressive product stories and a closing signature.
+   Decoration is separate from semantic content and native navigation. */
+.digital-future.home-page .bd-story{
+ display:flex;flex-wrap:wrap;gap:7px 12px;list-style:none;padding:0;
+ margin:0 0 24px;color:#ddd5e7;font-size:.79rem;line-height:1.55;
+}
+.digital-future.home-page .bd-story li{display:flex;align-items:center;gap:7px;min-width:0}
+.digital-future.home-page .bd-story li::before{
+ content:"";width:6px;height:6px;flex:none;background:#80ff00;
+ clip-path:polygon(0 0,100% 0,100% 45%,45% 100%,0 100%);
+}
+.digital-future.home-page .app-panel .bd-story li::before{background:#c9f49c}
+.digital-future.home-page .forest-panel.world-panel{
+ background:linear-gradient(115deg,#171020 0%,#14101c 45%,#1a1928 100%);
+}
+.digital-future.home-page .forest-panel .world-landscape::after{
+ background:linear-gradient(90deg,#14101c 0%,#14101c33 18%,transparent 40%),linear-gradient(0deg,#090910a0,transparent 35%);
+}
+.digital-future.home-page .world-panel .bd-art-band{
+ position:absolute;bottom:0;left:0;right:0;z-index:2;
+ display:flex;align-items:center;gap:12px;padding:12px 16px;
+ background:linear-gradient(90deg,#090910e8,#090910a8);
+ border-top:1px solid #fcfaff2a;pointer-events:none;
+ color:#fcfaff;font:500 .68rem/1.35 ui-monospace,Consolas,monospace;
+ letter-spacing:.05em;
+}
+.digital-future.home-page .bd-art-band span:last-child{margin-left:auto;text-align:right}
+.digital-future.home-page .bd-art-band .bd-band-mark{
+ display:block;width:28px;height:12px;flex:none;
+ background:linear-gradient(145deg,#80ff00 0 40%,transparent 41% 58%,#c866ff 59% 100%);
+ clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
+}
+.digital-future.home-page .app-panel .bd-art-band{background:linear-gradient(90deg,#10251be8,#10251ba8)}
+.digital-future.home-page .world-panel .bd-diagram{
+ position:absolute;pointer-events:none;z-index:1;inset:0;width:100%;height:100%;
+}
+.digital-future.home-page .world-panel .bd-diagram .bd-flow{
+ fill:none;stroke:#80ff00;stroke-width:2;stroke-linecap:round;
+ stroke-dasharray:12 988;opacity:.92;
+}
+.digital-future.home-page .app-panel .bd-diagram .bd-flow{stroke:#d9ffbd}
+.digital-future.home-page .world-panel .bd-diagram .bd-scan{
+ transform-box:fill-box;transform-origin:center;
+}
+.digital-future.home-page .bd-chapter-divider{
+ display:grid;grid-template-columns:18px minmax(0,1fr) 18px;align-items:center;
+ gap:12px;margin:clamp(28px,5vw,65px) 0 0;pointer-events:none;
+}
+.digital-future.home-page .bd-chapter-divider::before,
+.digital-future.home-page .bd-chapter-divider::after{
+ content:"";width:18px;height:10px;background:#80ff00;
+ clip-path:polygon(0 0,100% 0,78% 100%,0 100%);
+}
+.digital-future.home-page .bd-chapter-divider::after{
+ background:#c866ff;transform:rotate(180deg)
+}
+.digital-future.home-page .bd-chapter-divider>span{
+ position:relative;height:1px;background:linear-gradient(90deg,#80ff0070,#fcfaff20,#c866ff80);
+}
+.digital-future.home-page .bd-chapter-divider>span::after{
+ content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;
+ background:#fcfaff;transform:rotate(45deg);
+}
+.digital-future.home-page .secondary-zone{margin-top:24px;padding-top:12px;border-top:0}
+.digital-future.home-page .news-signal{border:0;border-block:1px solid #80ff0040;background:linear-gradient(120deg,#80ff000b,transparent)}
+.digital-future.home-page .bd-footer{
+ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+ gap:clamp(18px,4vw,48px);align-items:end;
+ padding-block:clamp(24px,4vw,54px);border-top:1px solid #c866ff60;
+}
+.digital-future.home-page .bd-footer-main{min-width:0;display:grid;gap:14px}
+.digital-future.home-page .bd-footer .bd-footer-identity{
+ display:flex;align-items:center;gap:12px;
+ font-size:clamp(1.7rem,4vw,3.8rem);line-height:1.04;font-weight:850;letter-spacing:-.07em;
+ color:#fcfaff;text-decoration:none;overflow-wrap:anywhere;width:fit-content;max-width:100%;
+}
+.digital-future.home-page .bd-footer-mark{width:clamp(38px,5vw,66px);height:auto;flex:none}
+.digital-future.home-page .bd-footer-identity span{min-width:0}
+.digital-future.home-page .bd-footer-identity span b{color:#80ff00}
+.digital-future.home-page .bd-footer-tag{margin:0;color:#d4cbdf;font-size:.95rem;line-height:1.5}
+.digital-future.home-page .bd-footer-meta{display:grid;gap:10px;justify-items:end;min-width:0}
+.digital-future.home-page .bd-footer .footer-links{justify-content:flex-end;column-gap:18px}
+.digital-future.home-page .bd-footer .bd-backtop{
+ display:inline-flex;min-height:44px;align-items:center;gap:10px;
+ color:#fcfaff;text-decoration:none;font-weight:650;font-size:.85rem;
+}
+.digital-future.home-page .bd-backtop span{
+ display:grid;place-items:center;width:34px;height:34px;border:1px solid #80ff0066;color:#80ff00;
+}
+.digital-future.home-page .bd-backtop:hover span{background:#80ff00;color:#090910}
+.digital-future.home-page .bd-footer .bd-footer-rule{
+ grid-column:1/-1;display:flex;gap:12px;align-items:center;
+ font:500 .69rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.1em;
+ color:#c7b7d5;min-width:0;
+}
+.digital-future.home-page .bd-footer-rule::after{
+ content:"";flex:1;height:1px;background:linear-gradient(90deg,#c866ff70,#80ff0040,transparent);
+}
+@media(max-width:720px){
+ .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#14101c99,transparent 38%)}
+ .digital-future.home-page .world-panel .bd-art-band{padding:9px 12px;gap:8px;font-size:.6rem}
+ .digital-future.home-page .bd-art-band .bd-band-mark{width:18px;height:8px}
+ .digital-future.home-page .bd-story{margin-bottom:18px;gap:6px 12px}
+ .digital-future.home-page .bd-footer{grid-template-columns:minmax(0,1fr);align-items:start}
+ .digital-future.home-page .bd-footer-meta{justify-items:start}
+ .digital-future.home-page .bd-footer .footer-links{justify-content:flex-start}
+ .digital-future.home-page .bd-footer-rule{grid-column:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .world-panel.revealed .bd-diagram .bd-flow{
+  animation:bd-route-travel 2s .18s var(--bd-ease) backwards;
+ }
+ .digital-future.home-page .world-panel.revealed .bd-art-band{
+  animation:bd-band-enter .65s .15s var(--bd-ease) backwards;
+ }
+ .digital-future.home-page .bd-backtop span{transition:background .2s,color .2s,transform .3s var(--bd-ease)}
+ .digital-future.home-page .bd-backtop:hover span{transform:translateY(-3px)}
+ @media(hover:hover) and (pointer:fine){
+  .digital-future.home-page .world-panel:hover .bd-diagram .bd-flow{animation:bd-route-travel 2s var(--bd-ease)}
+ }
+ @keyframes bd-route-travel{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+ @keyframes bd-band-enter{from{opacity:.3;translate:0 6px}to{opacity:1;translate:0 0}}
+ .digital-future.home-page .world-panel:focus-within .bd-art-band,
+ .digital-future.home-page .world-panel:focus-within .bd-diagram .bd-flow{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .digital-future.home-page .bd-backtop span{transform:none;transition:none}
+}

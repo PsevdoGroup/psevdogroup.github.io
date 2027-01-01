@@ -51,6 +51,18 @@ const server=http.createServer(async(req,res)=>{
     assert.deepEqual(errors,[],label+' runtime/resource errors');checks++;
     assert.ok(layout.iconRatio>=.24&&layout.iconRatio<=.46,label+' app icon ratio '+layout.iconRatio);checks++;
     assert.ok(layout.arrows.every(Boolean),label+' detached arrow');checks++;
+    const concept=await page.evaluate(()=>{
+     const stories=[...document.querySelectorAll('.bd-story')];
+     const footer=document.querySelector('.bd-footer');
+     const fr=footer.getBoundingClientRect();
+     const children=[...footer.querySelectorAll('a')].map(e=>{const r=e.getBoundingClientRect();return r.left>=fr.left-1&&r.right<=fr.right+1&&r.height>=30});
+     const art=[...document.querySelectorAll('.bd-art-band')].map(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1&&r.bottom<=p.bottom+1});
+     return {stories:stories.map(e=>e.children.length),art,children,fold:!!document.querySelector('.bd-fold-upper')&&!!document.querySelector('.bd-fold-lower'),lab:document.querySelectorAll('.bd-lab-art').length};
+    });
+    assert.deepEqual(concept.stories,[3,2],label+' missing product features');checks++;
+    assert.ok(concept.art.length===2&&concept.art.every(Boolean),label+' art label overflow');checks++;
+    assert.ok(concept.children.length===5&&concept.children.every(Boolean),label+' footer link overflow');checks++;
+    assert.ok(concept.fold&&concept.lab===2,label+' missing brand art');checks++;
     if(width>=721&&width<=1149){assert.ok(layout.menuOneRow,label+' wrapped navigation');checks++;}
     await page.close();
    }
