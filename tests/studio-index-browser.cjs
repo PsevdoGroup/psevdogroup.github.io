@@ -44,6 +44,22 @@ const server=http.createServer(async(req,res)=>{try{
     return b.width>0&&b.left>=a.left-1&&b.right<=a.right+1&&r.left>=a.left-1&&r.right<=a.right+1&&r.bottom<=a.bottom+1;
    }));
    assert.ok(editorial,label+' open editorial study bounds');checks++;
+   const spread=await page.locator('.ix-dev-spread').evaluate(e=>{
+    const a=e.querySelector('.ix-dev-nav').getBoundingClientRect(),b=e.querySelector('.ix-dev-inventory').getBoundingClientRect();
+    const font=getComputedStyle(document.getElementById('home-development')).fontFamily;
+    return {sideBySide:a.right<=b.left+1,stagger:b.top>=a.top,stacked:a.bottom<=b.top+1,editorial:font.includes('Georgia')};
+   });
+   assert.ok(spread.editorial&&(width>760?spread.sideBySide&&spread.stagger:spread.stacked),label+' asymmetric spread '+JSON.stringify(spread));checks++;
+   if(width===1440){
+    const future=await page.locator('.ix-dev-spread').evaluate(e=>{
+     const node=e.lastElementChild.cloneNode(true);e.append(node);
+     const rect=node.getBoundingClientRect(),parent=e.getBoundingClientRect();
+     const fit=rect.left>=parent.left-1&&rect.right<=parent.right+1&&rect.bottom<=parent.bottom+1;
+     node.remove();return fit;
+    });
+    assert.ok(future,label+' additional project fits');checks++;
+   }
+
    const stage=await page.locator('#project-freeride .ix-visual-composition').evaluate(e=>{
     const a=e.querySelector('.ix-art'),h=e.querySelector('h3'),copy=e.querySelector('.ix-panel-copy'),b=e.getBoundingClientRect(),hr=h.getBoundingClientRect();
     return {art:getComputedStyle(a).backgroundImage.includes('index-freeride-landscape.svg'),fits:hr.left>=b.left-1&&hr.right<=b.right+1&&hr.bottom<=b.bottom+1,copy:!!copy.closest('.ix-story'),horizontal:getComputedStyle(document.querySelector('.ix-project-index')).flexDirection==='row'};

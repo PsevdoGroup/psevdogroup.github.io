@@ -418,3 +418,61 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
  .ix-home .ix-dev-entry:hover .ix-dev-art{background-position:58% center}
 }
 @media(forced-colors:active){.ix-home .ix-development .ix-dev-entry .ix-dev-art{mask-image:none;-webkit-mask-image:none}.ix-home .ix-dev-entry h3 a:focus-visible::after{outline-color:Highlight}}
+
+/* Index 09 — typographic editorial spread. Project roles, not item counts,
+   determine emphasis; additional articles flow into the same open grid. */
+:root{--ix-editorial:Georgia,"Times New Roman",serif}
+.ix-home .ix-masthead-info h1{font-family:var(--ix-editorial);font-weight:400;letter-spacing:-.04em}
+.ix-home .ix-development h2,.ix-home .ix-news h2{
+ font-family:var(--ix-editorial);font-weight:400;letter-spacing:-.065em;
+ font-size:clamp(2.15rem,4.7vw,5.25rem);line-height:1;
+}
+.ix-home .ix-development h2{padding-bottom:clamp(20px,3vw,40px)}
+.ix-home .ix-dev-spread{
+ display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+ gap:clamp(26px,5vw,84px);align-items:start;padding:clamp(24px,4vw,60px) 0;
+ border-bottom:1px solid var(--line);
+}
+.ix-home .ix-development .ix-dev-entry{
+ display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.4vw,32px);
+ padding:0;min-height:0;border:0;overflow:visible;
+}
+.ix-home .ix-development .ix-dev-entry .ix-dev-copy{align-self:stretch}
+.ix-home .ix-development .ix-dev-entry .ix-dev-art{
+ position:relative;inset:auto;width:100%;max-width:100%;height:auto;
+ aspect-ratio:1.55;min-height:0;max-height:none;z-index:auto;
+ background-position:center;
+ mask-image:radial-gradient(ellipse at 50% 50%,#000 26%,#000 44%,#000a 60%,transparent 77%);
+ -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 26%,#000 44%,#000a 60%,transparent 77%);
+}
+.ix-home .ix-development .ix-dev-nav .ix-dev-art{order:-1;aspect-ratio:1.38;background-size:cover}
+.ix-home .ix-development .ix-dev-inventory{padding-top:clamp(36px,6.8vw,112px)}
+.ix-home .ix-development .ix-dev-inventory .ix-dev-art{aspect-ratio:1.18;background-size:cover}
+.ix-home .ix-dev-entry h3{font-size:clamp(1.7rem,3.8vw,4.3rem);line-height:1.06;font-weight:510;max-width:100%;overflow-wrap:normal}
+.ix-home .ix-dev-inventory h3{font-size:clamp(1.5rem,3.05vw,3.65rem)}
+.ix-home .ix-dev-entry p{max-width:38ch;line-height:1.6;margin-top:12px}
+.ix-home .ix-dev-entry h3 a::after{inset:0}
+.ix-home .ix-dev-entry h3 a:focus-visible{outline-offset:5px}
+.ix-home .ix-dev-entry h3 a:focus-visible::after{outline:0}
+.ix-home .ix-news{margin-top:clamp(36px,6vw,88px);grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.ix-home .ix-news h3{font-family:var(--ix-editorial);font-size:clamp(1.85rem,3.75vw,4.5rem);letter-spacing:-.045em}
+.ix-home .ix-news time{font-variant-numeric:tabular-nums}
+@media(min-width:761px) and (max-width:1100px){
+ .ix-home .ix-dev-spread{gap:26px}
+ .ix-home .ix-dev-entry h3,.ix-home .ix-dev-inventory h3{font-size:clamp(1.4rem,3vw,2.6rem)}
+ .ix-home .ix-development .ix-dev-inventory{padding-top:42px}
+}
+@media(max-width:760px){
+ .ix-home .ix-development h2,.ix-home .ix-news h2{font-size:clamp(2rem,8vw,3.6rem)}
+ .ix-home .ix-dev-spread{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:24px}
+ .ix-home .ix-development .ix-dev-entry,.ix-home .ix-development .ix-dev-inventory{padding:0;gap:12px}
+ .ix-home .ix-development .ix-dev-entry .ix-dev-art,.ix-home .ix-development .ix-dev-nav .ix-dev-art,.ix-home .ix-development .ix-dev-inventory .ix-dev-art{order:0;aspect-ratio:1.85}
+ .ix-home .ix-dev-entry h3,.ix-home .ix-dev-inventory h3{font-size:clamp(1.65rem,6.6vw,3rem)}
+ .ix-home .ix-news{grid-template-columns:minmax(0,1fr);gap:20px}
+ .ix-home .ix-news h3{font-size:clamp(1.65rem,6.6vw,3rem)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .ix-home .ix-dev-entry .ix-dev-art{transition:transform .55s var(--ease),background-position .55s var(--ease)}
+ .ix-home .ix-dev-entry:hover .ix-dev-art{transform:translateY(-4px)}
+}
+@media(forced-colors:active){.ix-home .ix-development .ix-dev-entry .ix-dev-art{mask-image:none;-webkit-mask-image:none}}

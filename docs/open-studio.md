@@ -150,3 +150,9 @@ Owner feedback after Concept 13: previous redesign still feels like the old site
 - Replaced the lower two-column thumbnail list with full-width illustrated development spreads and a separate editorial news composition. Existing illustrations, titles, facts and destinations retained. No new artwork claim, arrows, fixed counts or substitute logo.
 - Added keyboard project selection using Left/Right/Home/End while keeping native links, browser history and no-JS fallback.
 - Added checks for editorial bounds and keyboard focus. New CI and visual assessment required. No deployment.
+
+## Index 09 — typographic rhythm and asymmetric editorial spread
+- Index 08 passed 2,760 assertions, 920 in each engine. Actual Chromium RU desktop capture reviewed: the development area remained two nearly identical horizontal strips.
+- Changed development presentation to an open staggered editorial spread, with distinct image/title order for the actual two projects. Organic image masks remove the rectangular thumbnail appearance. Additional projects flow through the grid rather than depending on a fixed item count.
+- Introduced a consistent serif hierarchy for editorial section headings and inner-page introductions, leaving the original logo and colored brand name unchanged. Uses local system typefaces, not a bespoke font or a new identity mark.
+- Added layout and synthetic additional-project regression checks. New CI and visual assessment still required. No deployment.

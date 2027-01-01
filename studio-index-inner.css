@@ -185,3 +185,17 @@
 @media(max-width:1100px){.ix-inner .identity-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ix-identity-name{font-size:clamp(1.8rem,3.7vw,3.5rem)}}
 @media(max-width:760px){.ix-inner .identity-stage{grid-template-columns:minmax(0,1fr)}.ix-inner .ix-identity-art{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:16px;padding:24px var(--gutter)}.ix-inner .ix-identity-art img{width:clamp(64px,18vw,108px)}.ix-identity-name{font-size:clamp(1.5rem,5.7vw,3rem)}.ix-inner .identity-stage .hero-copy{padding:26px var(--gutter) 0}.ix-inner .identity-stage h1{font-size:clamp(2rem,8vw,4rem)}}
 @media(forced-colors:active){.ix-inner .ix-identity-art{background:Canvas;color:CanvasText;border:1px solid CanvasText}.ix-inner .ix-identity-art::after{background:CanvasText}}
+
+/* Editorial section hierarchy, distinct from the original PG wordmark. */
+.ix-inner .section-intro h1,.ix-inner .identity-stage h1,
+.ix-inner .group-heading h2,.ix-inner .neposeda-section h2{
+ font-family:var(--ix-editorial);font-weight:400;letter-spacing:-.045em;
+}
+.ix-inner .section-intro h1{line-height:1.04}
+.ix-inner .development-entry .ix-dev-art{
+ mask-image:radial-gradient(ellipse at center,#000 36%,#000 50%,#000a 65%,transparent 81%);
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 36%,#000 50%,#000a 65%,transparent 81%);
+}
+.ix-inner .development-entry.ix-dev-inventory .ix-dev-art{background-size:cover}
+.ix-inner .development-entry h3{font-weight:510;letter-spacing:-.05em}
+@media(forced-colors:active){.ix-inner .development-entry .ix-dev-art{mask-image:none;-webkit-mask-image:none}}
