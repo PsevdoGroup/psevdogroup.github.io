@@ -66,3 +66,11 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Product-only serif typography creates contrast with the studio's neutral sans-serif identity. Each of the three product placements crops the artwork according to its layout. Existing app functionality is summarized on the home page without a numerical count.
 - Development titles remain the links; duplicate "About the project" controls removed from the visual and accessibility tree. No arrows or new offerings. Original brand assets and all link destinations retained.
 - New resource and layout checks require confirmation. No deployment.
+
+## Concept 09 — original identity and editorial index
+
+- Concept 08 passed 1,914 assertions (638 per browser) and verified the static project facts. Reviewed actual Russian desktop and mobile captures of the main page and six inner compositions.
+- Rebuilt the home masthead as an asymmetric composition around the unmodified original PG image and the existing lime/violet wordmark. No substitute symbol, speculative slogan or catalogue metric.
+- Development projects now use open editorial title/description rows; layout remains independent of how many projects are added. No decorative arrows.
+- Replaced the mobile menu chevron with a conventional two-line menu/close symbol and removed its card-like background.
+- Refined existing native content transitions for supporting browsers; ordinary navigation and reduced motion remain intact. Added navigation and masthead regression checks. New CI and visual assessment still required. No deployment.

@@ -37,6 +37,13 @@ const server=http.createServer(async(req,res)=>{try{
    });
    assert.ok(art.scene&&art.motion==='none'&&art.icon==='/neposeda/assets/icon.svg'&&parseFloat(art.radius)>0,lang+' '+width+' product scene');checks++;
    assert.equal(await page.locator('.os-lab-title').count(),2);checks++;
+   const masthead=await page.evaluate(()=>{
+    const hero=document.querySelector('.os-hero').getBoundingClientRect(),h=document.querySelector('.os-name').getBoundingClientRect(),m=document.querySelector('.os-hero-mark img'),r=m.getBoundingClientRect();
+    const info=document.querySelector('.os-hero-info').getBoundingClientRect();
+    return {original:m.getAttribute('src')==='/brand.webp'&&m.complete&&m.naturalWidth>0,fit:r.left>=hero.left&&r.right<=hero.right&&h.right<=r.left+2&&info.left>=hero.left&&info.right<=hero.right,animation:getComputedStyle(m).animationName};
+   });
+   assert.ok(masthead.original&&masthead.fit&&masthead.animation==='none',lang+' '+width+' masthead '+JSON.stringify(masthead));checks++;
+
 
    assert.equal(await page.locator('.os-app-number,.os-app-number-label').count(),0);checks++;
    assert.ok(!(await page.locator('#project-neposeda').innerText()).match(/\b110\b/));checks++;
@@ -66,6 +73,18 @@ const server=http.createServer(async(req,res)=>{try{
   }
 
   await page.close();
+  for(const motion of ['reduce','no-preference']){
+   const nav=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:motion});
+   const errors=[];nav.on('pageerror',e=>errors.push(e.message));
+   await nav.goto(base+route);
+   await nav.locator('.site-nav a[href="'+route+'mods/"]').click();
+   await nav.waitForURL(base+route+'mods/');
+   assert.ok(await nav.locator('main h1').isVisible());checks++;
+   await nav.goBack();await nav.waitForURL(base+route); 
+   assert.ok(await nav.locator('.os-name').isVisible());checks++;
+   assert.deepEqual(errors,[]);checks++;
+   await nav.close();
+  }
   const nojs=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});await nojs.goto(base+route);assert.equal(await nojs.locator('.site-nav a:visible').count(),5);checks++;assert.ok(await nojs.locator('[data-mode-caption="long"]').isVisible());checks++;assert.ok(!(await nojs.locator('.os-feature-options').isVisible()));checks++;await nojs.close();
   for(const kind of ['mods','apps','news','about','neposeda']){
    const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
