@@ -4,6 +4,7 @@ on:
     paths:
       - 'open-studio.css'
       - 'studio-index.css'
+      - 'studio-index-poster.css'
       - 'studio-index-inner.css'
       - 'studio-index.js'
       - 'studio-index-language.js'

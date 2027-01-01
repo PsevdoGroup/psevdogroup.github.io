@@ -2,6 +2,10 @@ const {chromium,firefox,webkit}=require('playwright');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 const root=process.cwd(),engine=process.env.BROWSER||'chromium';
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.ttf':'font/ttf'};
+async function capture(page,file,fullPage=true){
+ await page.evaluate(async()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0);await document.fonts.ready});
+ await page.screenshot({path:file,fullPage,animations:'disabled'});
+}
 const server=http.createServer(async(req,res)=>{try{
  let p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
  if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403);return res.end()}
@@ -17,6 +21,18 @@ const server=http.createServer(async(req,res)=>{try{
    page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
    await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const label=lang+' '+width;
+   const navAudit=await page.evaluate(()=>{
+    const nav=document.querySelector('.ix-main-nav'),skip=document.querySelector('.ix-skip'),rect=nav.getBoundingClientRect();
+    return {skipHidden:getComputedStyle(skip).opacity==='0',navHeight:rect.height,touch:[...nav.querySelectorAll('a')].every(a=>a.getBoundingClientRect().height>=44)};
+   });
+   assert.ok(navAudit.skipHidden&&navAudit.touch&&(width>480||navAudit.navHeight<=100),label+' compact navigation '+JSON.stringify(navAudit));checks++;
+   if(width===1440){
+    const cover=await page.locator('.ix-masthead').evaluate(e=>e.getBoundingClientRect().height);
+    assert.ok(cover<=410,label+' cover height '+cover);checks++;
+    await page.locator('.ix-skip').focus();
+    assert.equal(await page.locator('.ix-skip').evaluate(e=>getComputedStyle(e).opacity),'1');checks++;
+    await page.locator('.ix-skip').evaluate(e=>e.blur());
+   }
    if(width===1440){
     const type=await page.evaluate(async()=>{
      const [a,b]=await Promise.all([document.fonts.load('400 16px "Golos Text"','Привет Hello'),document.fonts.load('400 28px "Lora"','Проекты Projects')]);
@@ -106,7 +122,10 @@ const server=http.createServer(async(req,res)=>{try{
 
 
    assert.equal(await page.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
-   if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-freeride.png',fullPage:true});
+   if([320,1440].includes(width)){
+    await capture(page,'browser-check-output/index-'+lang+'-'+width+'-freeride.png');
+    await capture(page,'browser-check-output/index-'+lang+'-'+width+'-freeride-viewport.png',false);
+   }
    await page.locator('[data-project="project-neposeda"]').click();
    assert.ok(await page.locator('#project-neposeda').isVisible());checks++;
    assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-neposeda');checks++;
@@ -137,7 +156,10 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(await page.locator('#project-freeride').isHidden());checks++;
    assert.ok(page.url().endsWith('#project-neposeda'));checks++;
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),label+' app overflow');checks++;
-   if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-neposeda.png',fullPage:true});
+   if([320,1440].includes(width)){
+    await capture(page,'browser-check-output/index-'+lang+'-'+width+'-neposeda.png');
+    await capture(page,'browser-check-output/index-'+lang+'-'+width+'-neposeda-viewport.png',false);
+   }
    await page.goBack();await page.waitForFunction(()=>!document.getElementById('project-freeride').hidden);
    assert.ok(await page.locator('#project-freeride').isVisible());checks++;
    assert.ok(await page.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#project-freeride')),label+' language URLs restored after back');checks++;
@@ -199,7 +221,7 @@ const server=http.createServer(async(req,res)=>{try{
   assert.equal(await touch.locator('[data-route-choice="plan"]').getAttribute('aria-pressed'),'true');checks++;
   await touch.locator('#project-neposeda').evaluate(async e=>{await Promise.all(e.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{})))});
   assert.ok(await touch.locator('[data-route-detail="plan"]').isVisible());checks++;
-  await touch.screenshot({path:'browser-check-output/index-'+lang+'-touch-motion.png',fullPage:true});
+  await capture(touch,'browser-check-output/index-'+lang+'-touch-motion.png');
   await touch.close();
   const missing=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
   await missing.route('**/assets/index-freeride-interactive.svg',r=>r.abort());
@@ -217,7 +239,7 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(await p.locator('main h1').isVisible());checks++;
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
-    assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=14');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=15');checks++;
     assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=10');checks++;
     assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
 
