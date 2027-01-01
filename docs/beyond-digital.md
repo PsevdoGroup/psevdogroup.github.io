@@ -39,3 +39,12 @@ Verification: existing three-browser workflow; visual checks are still required.
 - Two-stage geometric typography reveal with accessibility fallbacks.
 - CI tests check fallback in both languages and GPU draw/idle behavior when a real context is available; fallback-only engines must be reported honestly.
 - No live deployment.
+
+## Concept 06 — screenshot review and cross-document polish
+
+- Concept 05: Chromium and WebKit rendered the WebGL effect in both languages; Firefox CI used the SVG fallback. 2,505 successful assertions in the inspected matrix.
+- Downloaded and visually inspected real Chromium captures of the Russian home at 320 and 1440 widths, optical hero, and inner-page contact sheet. Removed the visually redundant legacy logo inside the hero and About graphic (header logo retained). Stacked the wordmark on the smallest screens for legibility.
+- Added separate vector illustrations for mods, apps and news, with restrained mobile treatment.
+- Native cross-document view-transition CSS opt-in in browsers that implement it; reduced motion opts out. No JS navigation interception. Unsupported browsers retain ordinary page navigation.
+- Improved catalogue screenshot capture to show both tabs from the top, rather than a scrolled sticky-header view.
+- New navigation regression scenarios. Concept 06 captures and actual transition rendering remain to be verified.

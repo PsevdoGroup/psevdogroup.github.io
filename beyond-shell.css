@@ -128,3 +128,46 @@
  .bd-shell .bd-footer .footer-links{justify-content:flex-start}
  .bd-shell .bd-footer-rule{grid-column:1}
 }
+
+/* Concept 06 — cross-document native transitions, only where supported.
+   No click interception, history rewriting, network prefetch or loading overlay. */
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-group(root){animation-duration:240ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+ ::view-transition-old(root){animation:bd-document-out 150ms ease-out both}
+ ::view-transition-new(root){animation:bd-document-in 240ms cubic-bezier(.22,1,.36,1) both}
+ @keyframes bd-document-out{to{opacity:0}}
+ @keyframes bd-document-in{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ ::view-transition-old(root),::view-transition-new(root),::view-transition-group(root){animation:none!important}
+}
+/* A different visual signature for each section, drawn with inexpensive CSS. */
+.bd-inner .section-intro{padding-right:clamp(0px,14vw,220px)}
+.bd-inner .bd-section-art{
+ position:absolute;right:0;top:50%;width:clamp(80px,15vw,220px);
+ height:auto;aspect-ratio:1;transform:translateY(-50%);
+ z-index:-1;pointer-events:none;opacity:.72;
+}
+.bd-inner .section-intro h1,.bd-inner .section-intro p{position:relative}
+.bd-inner.about-page .identity-stage .brand-stage>img{display:none}
+.bd-inner .development-entry .bd-catalog-art{width:72px;height:72px}
+.bd-inner .development-entry:first-child{background:linear-gradient(125deg,#14251c,#14131e 75%)}
+.bd-inner .development-entry:last-child{background:linear-gradient(125deg,#24162e,#14131e 75%)}
+.bd-inner .development-entry .development-note{padding-top:12px;border-top:1px solid #c866ff30;width:100%}
+.bd-inner .project-art::after{
+ content:"";position:absolute;inset:30% 5% auto 5%;height:1px;
+ background:linear-gradient(90deg,transparent,#80ff0099,transparent);
+ transform:rotate(-16deg);pointer-events:none;
+}
+.bd-inner .news-meta time{color:#fcfaff;font-size:clamp(.85rem,1.3vw,1.05rem)}
+.bd-inner .news-meta span::before{content:"";display:inline-block;width:6px;height:6px;background:#c866ff;margin-right:8px;vertical-align:1px}
+@media(max-width:720px){
+ .bd-inner .section-intro{padding-right:0}
+ .bd-inner .bd-section-art{width:88px;opacity:.18;top:40%}
+ .bd-inner .development-entry .bd-catalog-art{width:56px;height:56px}
+}
+@media(forced-colors:active){
+ .bd-inner .bd-section-art{display:none}
+}

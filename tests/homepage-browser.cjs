@@ -194,12 +194,41 @@ const server=http.createServer(async(req,res)=>{
       assert.ok(await page.locator('#forest-navigator').isVisible(),label+' deep link');checks++;
      }
      assert.deepEqual(errors,[],label+' runtime errors');checks++;
-     if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/shell-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
+     if([320,1440].includes(width)){
+      if(kind==='mods'){
+       await page.goto('http://127.0.0.1:'+server.address().port+route+'#published');
+       await page.evaluate(()=>window.scrollTo(0,0));
+       await page.screenshot({path:'browser-check-output/shell-'+lang+'-mods-published-'+width+'.png',fullPage:true});
+       await page.locator('#tab-development').click();
+      }
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.screenshot({path:'browser-check-output/shell-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
+     }
      await page.close();
     }
    }
   }
 
+
+  // Cross-document navigation remains native with and without motion.
+  for(const lang of ['ru','en']){
+   for(const motion of ['reduce','no-preference']){
+    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:motion});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const base='http://127.0.0.1:'+server.address().port+(lang==='ru'?'/':'/en/');
+    await page.goto(base);
+    await page.locator('.site-nav a[href="'+(lang==='ru'?'/mods/':'/en/mods/')+'"]').click();
+    await page.waitForURL(base+'mods/');
+    assert.ok(await page.locator('.bd-section-art').isVisible(),lang+' mods section artwork');checks++;
+    assert.equal(await page.locator('.site-nav a[aria-current="page"]').count(),1);checks++;
+    await page.goBack();await page.waitForURL(base);
+    assert.ok(await page.locator('.wordmark').isVisible(),lang+' native back navigation');checks++;
+    await page.locator('.chapter-nav a[href="#project-neposeda"]').click();
+    assert.ok(page.url().endsWith('#project-neposeda'),lang+' native hash navigation');checks++;
+    assert.deepEqual(errors,[],lang+' page transition errors');checks++;
+    await page.close();
+   }
+  }
   // Progressive WebGL enhancement: fallback, reduced motion and finite drawing.
   for(const lang of ['ru','en']){
    const url='http://127.0.0.1:'+server.address().port+(lang==='ru'?'/':'/en/');

@@ -419,3 +419,18 @@
   to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1;translate:0 0}
  }
 }
+
+/* Concept 06 — visual review of actual Chromium captures.
+   The original mark remains in the header; the hero is a single composition. */
+.digital-future.home-page .brand-stage>img{display:none}
+@media(max-width:420px) and (forced-colors:none){
+ .digital-future.home-page .hero-copy .wordmark{
+  flex-direction:column;align-items:flex-start;gap:.12em;
+  font-size:clamp(2.3rem,15.2vw,3.8rem);
+ }
+ .digital-future.home-page .hero-copy .wordmark span:last-child{margin-left:.18em}
+}
+@media(max-width:420px){
+ .digital-future.home-page .future-hero .brand-stage{max-height:230px}
+ .digital-future.home-page .hero-copy>p{max-width:28ch}
+}
