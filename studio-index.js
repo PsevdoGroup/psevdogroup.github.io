@@ -6,7 +6,7 @@
  if(!entries.length)return;
  const exhibition=document.querySelector('.ix-exhibition');
  const languageLinks=[...document.querySelectorAll('.ix-language a[hreflang]')];
- let active;
+ let active,prepareRide=()=>{};
  function select(entry,animate){
   if(!entry||entry===active)return;
   for(const item of entries){
@@ -17,6 +17,7 @@
   active=entry;
   syncLanguage();
   if(exhibition)exhibition.dataset.active=entry.panel.id;
+  if(entry.panel.id==='project-freeride')prepareRide();
   if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)entry.panel.classList.add('ix-enter');
  }
  function fromHash(){
@@ -62,8 +63,7 @@
  }
  addEventListener('popstate',syncHash);
  addEventListener('hashchange',syncHash);
- select(fromHash()||entries[0],false);
- syncLanguage();
+ // Initial selection is applied after the illustration handlers are ready.
 
  // The existing illustrated cable is a quadratic Bezier. Change the
  // rider's position directly (no autoplay or animation loop).
@@ -80,13 +80,22 @@
    rider.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');
   }
   slider.addEventListener('input',position);
-  const asset=new Image();
-  asset.onload=()=>{
-   position();
-   scene.removeAttribute('hidden');
-   control.hidden=false;
+  // Do not request the optional scene until its project is selected.
+  const picture=scene.querySelector('image[data-src]');
+  let requested=false;
+  prepareRide=()=>{
+   if(requested||!picture)return;
+   requested=true;
+   const asset=new Image();
+   asset.onload=()=>{
+    picture.setAttribute('href',picture.dataset.src);
+    position();
+    scene.removeAttribute('hidden');
+    control.hidden=false;
+   };
+   asset.onerror=()=>{requested=false};
+   asset.src=picture.dataset.src;
   };
-  asset.src='/assets/index-freeride-interactive.svg';
  }
  // A conceptual route through the app's documented features.
  const app=document.getElementById('project-neposeda');
@@ -103,4 +112,6 @@
   for(const button of buttons)button.addEventListener('click',()=>choose(button));
   if(buttons.length){choose(buttons[0]);route.hidden=false;}
  }
+ select(fromHash()||entries[0],false);
+ syncLanguage();
 })();

@@ -43,9 +43,13 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(type.loaded&&type.body.includes('Golos Text')&&type.title.includes('Lora')&&!type.brand.includes('Golos Text'),label+' type system '+JSON.stringify(type));checks++;
     assert.ok(['/assets/type/golos-text.woff2','/assets/type/lora.woff2'].every(url=>fontResponses.some(f=>f.url===url&&f.status===200))&&!fontResponses.some(f=>f.url.endsWith('.ttf')),label+' optimized font requests '+JSON.stringify(fontResponses));checks++;
     const resources=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>({path:new URL(e.name).pathname,bytes:e.encodedBodySize,durationMs:Math.round(e.duration)})));
-    const fontBytes=resources.filter(e=>e.path.endsWith('.woff2')).reduce((n,e)=>n+e.bytes,0);
-    assert.ok(fontBytes>0&&fontBytes<=161844,label+' webfont payload '+fontBytes);checks++;
-    await fs.writeFile('browser-check-output/index-'+lang+'-resources.json',JSON.stringify({engine,lang,width,fontBytes,resources},null,2));
+    const fontTimingBytes=resources.filter(e=>e.path.endsWith('.woff2')).reduce((n,e)=>n+e.bytes,0);
+    const fontFiles=await Promise.all(['golos-text.woff2','lora.woff2'].map(async name=>({name,bytes:(await fs.stat(path.join(root,'assets/type',name))).size})));
+    const fontBytes=fontFiles.reduce((n,f)=>n+f.bytes,0);
+    assert.equal(fontBytes,161844,label+' exact webfont file budget');checks++;
+    // Resource Timing may report slightly different byte counts across engines.
+    // Keep the observed number for diagnostics, not as the exact file-size assertion.
+    await fs.writeFile('browser-check-output/index-'+lang+'-resources.json',JSON.stringify({engine,lang,width,fontBytes,fontTimingBytes,fontFiles,resources},null,2));
 
    }
    assert.equal(await page.locator('.ix-panel:visible').count(),1);checks++;
@@ -259,6 +263,22 @@ const server=http.createServer(async(req,res)=>{try{
   });
   assert.ok(fallbackFonts,lang+' TTF font fallback');checks++;
   await fontFallback.close();
+  const deferred=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+  const rideRequests=[];
+  deferred.on('request',r=>{if(new URL(r.url()).pathname==='/assets/index-freeride-interactive.svg')rideRequests.push(r.url())});
+  await deferred.goto(base+route+'#project-neposeda');
+  assert.equal(rideRequests.length,0,lang+' no hidden interactive asset requests');checks++;
+  assert.equal(await deferred.locator('[data-ix-ride-scene] image').getAttribute('href'),null);checks++;
+  await deferred.locator('[data-project="project-freeride"]').click();
+  await deferred.locator('[data-ix-ride-control]').waitFor({state:'visible'});
+  assert.ok(rideRequests.length>0,lang+' asset fetched on demand');checks++;
+  assert.equal(await deferred.locator('[data-ix-ride-scene] image').getAttribute('href'),'/assets/index-freeride-interactive.svg');checks++;
+  const requestCount=rideRequests.length;
+  await deferred.locator('[data-project="project-neposeda"]').click();
+  await deferred.locator('[data-project="project-freeride"]').click();
+  assert.ok(await deferred.locator('[data-ix-ride-control]').isVisible());checks++;
+  assert.equal(rideRequests.length,requestCount,lang+' retained interactive asset');checks++;
+  await deferred.close();
   const missing=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
   await missing.route('**/assets/index-freeride-interactive.svg',r=>r.abort());
   await missing.goto(base+route);
