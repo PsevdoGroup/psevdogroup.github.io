@@ -1,0 +1,66 @@
+/* Spatial edition: home only. All other pages retain their approved styling. */
+.digital-future.home-page .future-hero{min-height:clamp(360px,39vw,530px);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(12px,2.4vw,36px);padding-block:clamp(24px,4vw,48px)}
+.digital-future.home-page .future-hero::before{background:radial-gradient(ellipse at 75% 48%,#30194785 0%,transparent 49%),radial-gradient(ellipse at 84% 60%,#284b1470 0%,transparent 39%);inset:0}
+.digital-future.home-page .wordmark{font-size:clamp(2.4rem,6.1vw,6.15rem);letter-spacing:-.065em}
+.digital-future.home-page .hero-copy{z-index:3}
+.digital-future.home-page .brand-stage{aspect-ratio:1.28;max-height:490px;width:100%;align-self:center;justify-self:center}
+.digital-future.home-page .brand-stage img{width:min(63%,344px);mix-blend-mode:screen;mask-image:none;filter:contrast(1.1);z-index:2;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--brand-scale,1));transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.digital-future.home-page .spatial-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.digital-future.home-page .brand-stage:not(.spatial-ready) .spatial-canvas{display:none}
+.digital-future.home-page .brand-stage.spatial-ready svg{visibility:hidden}
+.digital-future.home-page .explore-link .round-arrow{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.digital-future.home-page .explore-link:hover .round-arrow{box-shadow:0 0 30px #80ff0038;transform:translateY(4px)}
+/* Product chapters: a cinematic landscape followed by a contrasting app world. */
+.digital-future.home-page #projects{scroll-margin-top:12px}
+.digital-future.home-page .product-stage{grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.8vw,32px)}
+.digital-future.home-page .product-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:stretch;min-height:clamp(320px,31vw,420px);border-radius:24px}
+.digital-future.home-page .panel-content{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,4vw,54px);max-width:100%;min-width:0}
+.digital-future.home-page .panel-content h3{font-size:clamp(2.6rem,5.1vw,5.15rem);line-height:1;letter-spacing:-.065em;margin:0 0 16px}
+.digital-future.home-page .panel-content .panel-meta{font-size:.875rem;letter-spacing:.015em;margin-bottom:12px}
+.digital-future.home-page .panel-content>p:not(.panel-meta){font-size:clamp(.98rem,1.35vw,1.12rem);max-width:43ch;margin-bottom:24px}
+.digital-future.home-page .panel-content .actions{margin-top:0}
+.digital-future.home-page .forest-panel .panel-content{grid-column:1;grid-row:1}
+.digital-future.home-page .forest-panel .panel-visual{grid-column:2;grid-row:1;min-width:0}
+.digital-future.home-page .product-panel.forest-panel::before{background-position:72% 45%;transform:translateY(var(--art-shift,0px)) scale(1.065);transition:none}
+.digital-future.home-page .product-panel.forest-panel::after{background:linear-gradient(90deg,#090910fa 0%,#090910ed 25%,#090910b8 42%,#09091045 65%,#09091005 100%),linear-gradient(0deg,#09091055,transparent 60%)}
+.digital-future.home-page .app-panel{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:radial-gradient(ellipse at 25% 35%,#326e4b,#0c362a 45%,#101b19 86%)}
+.digital-future.home-page .app-panel .panel-visual{grid-column:1;grid-row:1;position:relative;min-width:0;isolation:isolate;padding:40px}
+.digital-future.home-page .app-panel .panel-visual::before,.digital-future.home-page .app-panel .panel-visual::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:clamp(180px,26vw,350px);aspect-ratio:1;border:1px solid #c9f49c33;border-radius:50%;transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-20deg);box-shadow:0 0 30px #80ff0010}
+.digital-future.home-page .app-panel .panel-visual::after{width:clamp(140px,20vw,270px);transform:translate(-50%,-50%) rotateX(52deg) rotateZ(24deg);border-color:#c9f49c22}
+.digital-future.home-page .app-panel .panel-visual img{width:clamp(120px,17vw,224px);max-width:68%;transform:translateY(var(--art-shift,0px));filter:drop-shadow(0 22px 35px #0007)}
+.digital-future.home-page .app-panel .panel-content{grid-column:2;grid-row:1}
+.digital-future.home-page .product-panel.app-panel::before{background:repeating-radial-gradient(ellipse at 25% 50%,transparent 0 46px,#c9f49c0d 47px 48px,transparent 49px 76px)}
+.digital-future.home-page .product-panel.app-panel::after{background:linear-gradient(90deg,transparent 15%,#0b151222 44%,#0b1512ce 100%)}
+.digital-future.home-page .secondary-zone{margin-top:clamp(36px,5.4vw,70px)}
+.digital-future.home-page .signal-link{min-height:148px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .digital-future.home-page .product-panel.forest-panel:hover::before{transform:translateY(var(--art-shift,0px)) scale(1.09)}
+ .digital-future.home-page .app-panel:hover .panel-visual img{transform:translateY(calc(var(--art-shift,0px) - 5px)) scale(1.025)}
+ .digital-future.home-page .panel-content .button{transition:background .2s,border-color .2s,box-shadow .25s,transform .15s}
+ .digital-future.home-page .panel-content .primary:hover{box-shadow:0 0 24px #80ff0025}
+}
+@media(min-width:721px) and (max-width:1000px){
+ .digital-future.home-page .future-hero{min-height:340px}
+ .digital-future.home-page .product-panel{min-height:350px}
+ .digital-future.home-page .panel-content{padding:26px}
+ .digital-future.home-page .panel-content h3{font-size:clamp(2.25rem,5.5vw,3.8rem)}
+}
+@media(max-width:720px){
+ .digital-future.home-page .future-hero{grid-template-columns:1fr;min-height:0;padding:12px 0 34px;gap:12px}
+ .digital-future.home-page .brand-stage{grid-row:1;width:min(100%,360px);aspect-ratio:1.65}
+ .digital-future.home-page .brand-stage img{width:min(55%,176px)}
+ .digital-future.home-page .wordmark{font-size:clamp(2.35rem,9vw,4rem)}
+ .digital-future.home-page .product-panel,.digital-future.home-page .app-panel{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;border-radius:18px}
+ .digital-future.home-page .product-panel .panel-visual{grid-column:1;grid-row:1;min-height:clamp(164px,40vw,260px)}
+ .digital-future.home-page .product-panel .panel-content{grid-column:1;grid-row:2;padding:22px}
+ .digital-future.home-page .panel-content h3{font-size:clamp(2.3rem,9vw,3.5rem);margin-bottom:10px}
+ .digital-future.home-page .panel-content>p:not(.panel-meta){margin-bottom:18px}
+ .digital-future.home-page .product-panel.forest-panel::before{background-position:center 25%}
+ .digital-future.home-page .product-panel.forest-panel::after{background:linear-gradient(0deg,#090910 0%,#090910f5 36%,#090910b0 59%,transparent 95%)}
+ .digital-future.home-page .product-panel.app-panel::after{background:linear-gradient(0deg,#0b1512e8 0%,transparent 86%)}
+ .digital-future.home-page .app-panel .panel-visual{padding:24px}
+ .digital-future.home-page .app-panel .panel-visual img{width:clamp(104px,27vw,154px)}
+ .digital-future.home-page .panel-content .actions{width:100%}
+}
+@media(max-width:360px){.digital-future.home-page .panel-content{padding:18px}.digital-future.home-page .panel-content .actions .button{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.digital-future.home-page .spatial-canvas{display:none!important}.digital-future.home-page .brand-stage svg{visibility:visible!important}.digital-future.home-page .brand-stage img,.digital-future.home-page .product-panel::before,.digital-future.home-page .panel-visual img{transform:none!important}}
