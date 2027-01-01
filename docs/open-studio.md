@@ -88,3 +88,10 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Reworked the Neposeda feature spread into an unrestricted heading, one lead feature and an independently flowing list. Removed fixed positional rules and added a regression check using a synthetic extra feature.
 - Moved existing home section links into a native sticky chapter navigation strip. Active location reflects scroll position, with a restrained underline; ordinary anchors and no-JS navigation remain functional. No scroll interception, no decorative arrows or continuous animation.
 - Original project facts and identity retained. CI and updated local preview still require verification. No deployment.
+
+## Concept 12 — a continuous FreeRide landscape
+- Concept 11 passed 2,160 assertions (720 per browser), with local preview available.
+- Replaced the grid schematic with an original layered SVG landscape, retaining the existing forest hero and explicit conceptual illustration label. All three feature choices show the same documented capabilities, with no numerical claims, invented gameplay footage or arrows.
+- Integrated the two dark sections visually; improved feature selection emphasis and matched the uphill color with the cable.
+- Carrier now follows the exact SVG cable path in finite motion, reverse mode travels uphill, reduced motion and tab visibility stop animation. Added tests for exact end position, direction and reduced-motion interruption. No new runtime dependency.
+- Original identity, destinations and project facts unchanged. New CI and visual assessment still required. No deployment.

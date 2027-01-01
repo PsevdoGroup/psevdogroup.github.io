@@ -78,9 +78,29 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(await demo.locator('[data-mode-caption="'+mode+'"]').isVisible());checks++;
    assert.equal(await demo.locator('[data-mode-caption]:visible').count(),1);checks++;
    assert.ok(!(await demo.evaluate(e=>e.classList.contains('is-changing'))),'reduced motion');checks++;
+   const cable=await demo.evaluate((e)=>{
+    const route=e.querySelector('.os-route-'+e.dataset.mode),p=route.querySelector('[data-travel-path]'),c=route.querySelector('.os-carrier');
+    const end=p.getPointAtLength(p.getTotalLength()*(route.hasAttribute('data-reverse')?.25:.75)),m=c.transform.baseVal.consolidate().matrix;
+    return Math.hypot(m.e-end.x,m.f-end.y)<.02;
+   });
+   assert.ok(cable,'carrier remains on cable');checks++;
+
   }
 
   await page.close();
+  const moving=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  await moving.goto(base+route);
+  const scene=moving.locator('[data-feature-explainer]');
+  await scene.locator('button[data-feature="up"]').click();
+  await moving.waitForFunction(()=>document.querySelector('[data-feature-explainer]').classList.contains('is-changing'));
+  await moving.waitForFunction(()=>!document.querySelector('[data-feature-explainer]').classList.contains('is-changing'));
+  const uphill=await scene.evaluate(e=>{const r=e.querySelector('.os-route-up'),p=r.querySelector('[data-travel-path]'),m=r.querySelector('.os-carrier').transform.baseVal.consolidate().matrix;const start=p.getPointAtLength(p.getTotalLength()*.86),end=p.getPointAtLength(p.getTotalLength()*.25);return end.y<start.y&&Math.hypot(m.e-end.x,m.f-end.y)<.02});
+  assert.ok(uphill,'uphill finite animation follows cable');checks++;
+  await scene.locator('button[data-feature="logs"]').click();
+  await moving.emulateMedia({reducedMotion:'reduce'});
+  await moving.waitForFunction(()=>!document.querySelector('[data-feature-explainer]').classList.contains('is-changing'));
+  assert.equal(await scene.getAttribute('data-mode'),'logs');checks++;
+  await moving.close();
   for(const motion of ['reduce','no-preference']){
    const nav=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:motion});
    const errors=[];nav.on('pageerror',e=>errors.push(e.message));
