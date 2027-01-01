@@ -105,6 +105,52 @@ const server=http.createServer(async(req,res)=>{
    assert.equal(await page.locator(':target').getAttribute('id'),'support-neposeda');checks++;
    await page.close();
   }
+  // Test actual user journeys, not just element geometry.
+  for(const lang of ['ru','en']){
+   for(const kind of ['home','about']){
+    const base='http://127.0.0.1:'+server.address().port+(lang==='ru'?'/':'/en/')+(kind==='about'?'about/':'');
+    const label='usability '+lang+' '+kind;
+    const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+    await page.goto(base);
+    const menu=page.locator('.nav-toggle'),nav=page.locator('.site-nav');
+    assert.equal(await menu.getAttribute('aria-expanded'),'false',label+' initial menu');checks++;
+    assert.ok(!(await nav.isVisible()),label+' collapsed menu');checks++;
+    await menu.focus();await page.keyboard.press('Enter');
+    assert.equal(await menu.getAttribute('aria-expanded'),'true',label+' keyboard open');checks++;
+    assert.ok(await nav.isVisible(),label+' menu visible');checks++;
+    await page.keyboard.press('Tab');
+    assert.ok(await nav.evaluate(n=>n.contains(document.activeElement)),label+' keyboard reaches menu links');checks++;
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('aria-expanded'),'false',label+' escape closes');checks++;
+    assert.ok(await menu.evaluate(n=>n===document.activeElement),label+' escape restores focus');checks++;
+    await menu.click();await page.locator('main h1').click();
+    assert.equal(await menu.getAttribute('aria-expanded'),'false',label+' outside click closes');checks++;
+    await menu.click();await page.setViewportSize({width:1440,height:900});
+    await page.waitForFunction(()=>!document.querySelector('.site-nav').hidden);
+    assert.ok(!(await menu.isVisible()),label+' desktop toggle hidden');checks++;
+    await page.setViewportSize({width:375,height:812});
+    await page.waitForFunction(()=>document.querySelector('.site-nav').hidden);
+    assert.equal(await menu.getAttribute('aria-expanded'),'false',label+' resize resets menu');checks++;
+    await page.goto(base);
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('.skip').evaluate(a=>a===document.activeElement),label+' skip first focus');checks++;
+    await page.keyboard.press('Enter');await page.keyboard.press('Tab');
+    assert.ok(await page.locator('main').evaluate(n=>n.contains(document.activeElement)),label+' skip bypasses header');checks++;
+    await page.close();
+    const fallback=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});
+    await fallback.goto(base);
+    assert.equal(await fallback.locator('.site-nav a:visible').count(),5,label+' navigation without JS');checks++;
+    assert.ok(await fallback.locator('main h1').isVisible(),label+' content without JS');checks++;
+    if(kind==='home'){
+     await fallback.locator('.chapter-nav a[href="#project-neposeda"]').click();
+     assert.ok(fallback.url().endsWith('#project-neposeda'),label+' native project anchor');checks++;
+    }else{
+     await fallback.locator('.support-notes summary').click();
+     assert.equal(await fallback.locator('.support-notes details').getAttribute('open'),'',label+' native disclosure');checks++;
+    }
+    await fallback.close();
+   }
+  }
   console.log('Passed '+checks+' browser assertions');
  }finally{if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
