@@ -1,0 +1,106 @@
+/* Beyond Digital: original art direction for Home and About only.
+   Existing navigation, destinations and accessibility behavior remain intact. */
+.studio-site.beyond{--beyond-space:clamp(38px,6.2vw,88px);--beyond-line:#44364f}
+.studio-site.beyond .header{border-bottom-color:#44364f}
+.studio-site.beyond .hero-copy{min-width:0}
+.studio-site.beyond.home-page .future-hero{
+ grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+ gap:clamp(8px,2.1vw,30px);min-height:clamp(380px,44vw,610px);
+ padding:clamp(28px,5vw,68px) 0;isolation:isolate
+}
+.studio-site.beyond.home-page .wordmark{
+ display:flex;flex-direction:column;align-items:flex-start;gap:clamp(3px,.7vw,10px);
+ font-size:0;line-height:1;letter-spacing:0;margin:0 0 26px;max-width:680px;
+}
+.studio-site.beyond.home-page .wordmark span{display:block;width:100%;max-width:100%;padding:0;margin:0}
+.studio-site.beyond.home-page .wordmark span:last-child{width:80%;margin-left:12%;padding:0}
+.studio-site.beyond.home-page .wordmark img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.studio-site.beyond.home-page .hero-copy>p{margin:0 0 22px;max-width:34ch;font-size:clamp(1.05rem,1.7vw,1.45rem);font-weight:550;line-height:1.5}
+.studio-site.beyond.home-page .explore-link{gap:16px}
+.studio-site.beyond.home-page .explore-link .round-arrow{border-radius:8px 18px 8px 18px;width:50px;height:50px;background:var(--accent)}
+.studio-site.beyond .brand-stage{isolation:isolate}
+.studio-site.beyond.home-page .brand-stage{aspect-ratio:1;max-height:530px;width:100%;align-self:center;justify-self:center}
+.studio-site.beyond .brand-stage .continuum-art{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;
+ z-index:1;filter:none;mix-blend-mode:normal;transform:none;pointer-events:none;
+}
+.studio-site.beyond .brand-stage .brand-core{
+ position:relative;z-index:3;width:31%;max-width:160px;height:auto;
+ mix-blend-mode:screen;filter:contrast(1.15);transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--brand-scale,1))
+}
+.studio-site.beyond.home-page .brand-stage .spatial-canvas{z-index:2;opacity:.65}
+.studio-site.beyond .brand-stage>svg{opacity:.32}
+.studio-site.beyond.home-page .chapter-nav{border-color:#44364f;border-radius:4px 16px 4px 16px;background:#100e18f5}
+.studio-site.beyond.home-page .chapter-nav a,.studio-site.beyond.home-page .chapter-cursor{border-radius:3px 10px 3px 10px}
+.studio-site.beyond.home-page #projects>.section-heading{margin-bottom:clamp(18px,3vw,40px)}
+.studio-site.beyond.home-page #projects>.section-heading h2{font-size:clamp(2rem,4.8vw,4.5rem);font-weight:850;letter-spacing:-.06em;line-height:1.05}
+.studio-site.beyond.home-page #projects>.section-heading::after{height:2px;background:linear-gradient(90deg,#80ff00aa,#c866ff44,transparent)}
+.studio-site.beyond.home-page .product-stage{gap:var(--beyond-space)}
+/* Editorial project scenes: no repeated outer card. Artwork has a unique cut. */
+.studio-site.beyond.home-page .product-panel.world-panel{
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+ min-height:clamp(330px,35vw,470px);overflow:visible;
+ grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,4vw,56px)
+}
+.studio-site.beyond.home-page .app-panel.world-panel{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+.studio-site.beyond.home-page .world-panel .panel-content{padding:clamp(18px,2.8vw,38px) 0;justify-content:center;min-width:0}
+.studio-site.beyond.home-page .world-panel .panel-content h3{font-size:clamp(2.2rem,4.65vw,4.8rem);font-weight:850;letter-spacing:-.06em;line-height:1.02}
+.studio-site.beyond.home-page .world-panel .panel-content .panel-meta{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;letter-spacing:0}
+.studio-site.beyond.home-page .world-panel .panel-visual{border:1px solid #554065;border-radius:0;clip-path:polygon(0 0,94% 0,100% 11%,100% 100%,6% 100%,0 89%);min-height:330px}
+.studio-site.beyond.home-page .app-panel.world-panel .panel-visual{clip-path:polygon(6% 0,100% 0,100% 89%,94% 100%,0 100%,0 11%);border-color:#42654e}
+.studio-site.beyond.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#12101988,transparent 32%)}
+.studio-site.beyond.home-page .forest-panel .art-caption{z-index:3;top:14px;right:clamp(22px,4vw,56px);max-width:40%;text-align:right}
+.studio-site.beyond.home-page .product-stage::before{display:none}
+.studio-site.beyond.home-page .world-panel .pointer-light{display:none}
+.studio-site.beyond.home-page .world-panel .button{border-radius:4px 13px 4px 13px}
+.studio-site.beyond.home-page .secondary-zone{margin-top:var(--beyond-space);padding-top:28px;border-top:1px solid var(--beyond-line)}
+.studio-site.beyond.home-page .secondary-zone h2{font-size:clamp(1.45rem,2.8vw,2.6rem);font-weight:780;letter-spacing:-.045em;margin-bottom:16px}
+.studio-site.beyond.home-page .development-strip{grid-template-columns:1fr;gap:0}
+.studio-site.beyond.home-page .signal-link,.studio-site.beyond.home-page .signal-link.news-signal{
+ background:transparent;border:0;border-bottom:1px solid #44364f;
+ border-radius:0;box-shadow:none;min-height:84px;padding:18px 0;
+}
+.studio-site.beyond.home-page .signal-link .signal-icon{border-radius:4px 12px 4px 12px}
+.studio-site.beyond.home-page .signal-link .pointer-light{display:none}
+.studio-site.beyond.home-page .signal-link:hover{border-bottom-color:var(--purple)}
+.studio-site.beyond.home-page .news-signal:hover{border-bottom-color:var(--accent)}
+.studio-site.beyond.about-page .identity-stage{padding:clamp(16px,3vw,44px) 0;border-bottom:1px solid var(--beyond-line)}
+.studio-site.beyond.about-page .identity-stage .brand-stage{aspect-ratio:1}
+.studio-site.beyond.about-page .identity-stage .brand-stage .brand-core{width:36%;max-width:100px}
+.studio-site.beyond.about-page .support-entry{background:transparent!important;border-width:0 0 1px;border-radius:0;border-color:var(--beyond-line);padding-inline:0;overflow:visible}
+.studio-site.beyond.about-page .support-entry .pointer-light{display:none}
+.studio-site.beyond.about-page .support-entry .button{border-radius:4px 13px 4px 13px}
+.studio-site.beyond.about-page .support-notes details{border-radius:4px 13px 4px 13px}
+@media(min-width:1001px){
+ .studio-site.beyond.home-page .secondary-zone{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,84px)}
+}
+@media(min-width:721px) and (max-width:1000px){
+ .studio-site.beyond.home-page .product-panel.world-panel,.studio-site.beyond.home-page .app-panel.world-panel{gap:24px;min-height:320px}
+ .studio-site.beyond.home-page .world-panel .panel-visual{min-height:320px}
+ .studio-site.beyond.home-page .world-panel .panel-content h3{font-size:clamp(2rem,4.1vw,3rem)}
+}
+@media(max-width:720px){
+ .studio-site.beyond.home-page .future-hero{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;padding:12px 0 36px}
+ .studio-site.beyond.home-page .future-hero .brand-stage{width:min(75%,280px);max-height:240px;aspect-ratio:1;grid-row:1}
+ .studio-site.beyond.home-page .wordmark{max-width:460px;margin-bottom:20px;gap:4px}
+ .studio-site.beyond.home-page .hero-copy>p{font-size:1.05rem}
+ .studio-site.beyond.home-page .product-panel.world-panel,.studio-site.beyond.home-page .app-panel.world-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:0;min-height:0}
+ .studio-site.beyond.home-page .world-panel .panel-visual,.studio-site.beyond.home-page .app-panel.world-panel .panel-visual{grid-column:1;grid-row:1;aspect-ratio:1.6;min-height:0}
+ .studio-site.beyond.home-page .world-panel .panel-content{grid-column:1;grid-row:2;padding:20px 0 0}
+ .studio-site.beyond.home-page .world-panel .panel-content h3{font-size:clamp(2.15rem,8vw,3.3rem)}
+ .studio-site.beyond.home-page .forest-panel .art-caption{top:12px;right:22px;max-width:65%}
+ .studio-site.beyond.home-page .secondary-zone{margin-top:40px}
+ .studio-site.beyond.about-page .identity-stage{padding:8px 0 24px}
+ .studio-site.beyond.about-page .support-entry{padding:16px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .studio-site.beyond.home-page .hero-copy .wordmark span{animation:beyond-type .8s cubic-bezier(.16,1,.3,1) backwards}
+ .studio-site.beyond.home-page .hero-copy .wordmark span:last-child{animation-delay:120ms}
+ @keyframes beyond-type{from{opacity:.45;clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{opacity:1;clip-path:inset(0);transform:none}}
+ .studio-site.beyond .brand-stage .continuum-art{transform:translate(var(--bd-x,0px),var(--bd-y,0px)) rotate(var(--bd-turn,0deg));transition:transform .35s cubic-bezier(.16,1,.3,1);animation:beyond-form-in 1.15s cubic-bezier(.16,1,.3,1) backwards}
+ @keyframes beyond-form-in{from{opacity:.45;scale:.92;rotate:-12deg}to{opacity:1;scale:1;rotate:0deg}}
+ .studio-site.beyond.home-page .world-panel.revealed .panel-visual{animation:beyond-scene .85s cubic-bezier(.16,1,.3,1) backwards}
+ @keyframes beyond-scene{from{opacity:.45;translate:0 14px}to{opacity:1;translate:0 0}}
+ .studio-site.beyond .hero-copy:focus-within .wordmark span,.studio-site.beyond .world-panel:focus-within .panel-visual,.studio-site.beyond .world-panel:target .panel-visual{animation:none}
+}
+@media(prefers-reduced-motion:reduce){.studio-site.beyond .brand-stage .continuum-art{transform:none!important;animation:none!important}}
