@@ -119,3 +119,29 @@
  .os-inner .neposeda-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(forced-colors:active){.os-inner .project-art::before{display:none}.os-inner .button.primary{background:ButtonFace;color:ButtonText;border-color:ButtonText}}
+
+/* Concept 05: keep article text readable and reduce visual noise. */
+.os-inner .project-copy h2,.os-inner .project-copy h3{font-weight:530;letter-spacing:-.045em;text-wrap:pretty}
+.os-inner .news-copy{min-width:0}
+.os-inner .news-copy h3{font-weight:530;letter-spacing:-.045em;text-wrap:pretty}
+.os-inner .news-meta{min-width:0}
+.os-inner .development-entry h3{color:var(--ink)}
+.os-inner .development-entry+.development-entry h3{color:var(--ink)}
+.os-inner .neposeda-art strong{display:none}
+.os-inner .neposeda-art small{color:#365343}
+.os-inner .neposeda-feature h3{color:var(--ink)}
+.os-inner .specs span{border-bottom:0}
+.os-inner .specs span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:3px;margin-right:12px}
+.os-inner .section-intro h1,.os-inner .identity-stage h1{font-weight:530;letter-spacing:-.06em;text-wrap:pretty}
+.os-inner .support-entry .button.secondary{font-weight:470}
+.os-inner .header-tools .github{border:0}
+.os-inner .footer-links{min-width:0}
+@media(max-width:720px){
+ .os-inner .header-tools .github{display:none}
+ .os-inner .section-intro h1,.os-inner .identity-stage h1{letter-spacing:-.045em}
+ .os-inner .news-item{gap:20px}
+ .os-inner .news-meta{flex-direction:row;flex-wrap:wrap;gap:8px 18px}
+ .os-inner .news-copy h3{font-size:clamp(1.65rem,6.8vw,3rem)}
+ .os-inner .neposeda-art{min-height:190px;padding:24px}
+ .os-inner .specs{gap:5px 13px}
+}

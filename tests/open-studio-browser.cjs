@@ -29,6 +29,13 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(layout2.fullBleed&&layout2.index===3,lang+' '+width+' full-bleed project layout');checks++;
    assert.equal(layout2.arrowLinks,0,lang+' '+width+' decorative arrows');checks++;
    assert.ok(layout2.brandSrc==='/brand.webp'&&layout2.originalMark);checks++;
+   const polish=await page.evaluate(()=>{
+    const logo=document.querySelector('.os-footer .brand').getBoundingClientRect(),footer=document.querySelector('.os-footer').getBoundingClientRect();
+    const art=getComputedStyle(document.querySelector('.os-forest'),'::before');
+    return {footer:Math.abs(logo.left-footer.left)<2,motion:art.animationName,orbit:!!document.querySelector('.os-app-orbit'),labLinks:document.querySelectorAll('.os-lab-project h3 a').length};
+   });
+   assert.ok(polish.footer&&polish.motion==='none'&&!polish.orbit&&polish.labLinks===2,lang+' '+width+' polish '+JSON.stringify(polish));checks++;
+
    if([320,721,1440].includes(width))await page.screenshot({path:'browser-check-output/open-studio-'+lang+'-'+width+'.png',fullPage:true});
    await page.close();
   }
@@ -47,8 +54,8 @@ const server=http.createServer(async(req,res)=>{try{
     const label=lang+' '+kind+' '+width;
     const geo=await p.evaluate(()=>{
      const root=document.documentElement,h=document.querySelector('main h1'),r=h.getBoundingClientRect();
-     const ranges=[...document.querySelectorAll('main h1,main h2,main h3,main p,main .actions a')].filter(e=>e.getClientRects().length).map(e=>{const box=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);const b=range.getBoundingClientRect();return b.left>=box.left-2&&b.right<=box.right+2&&box.left>=-1&&box.right<=root.clientWidth+1});
-     return {shell:document.body.classList.contains('os-inner'),title:r.width>0,overflow:root.scrollWidth>root.clientWidth+1,fit:ranges.every(Boolean),arrows:[...document.querySelectorAll('a')].filter(a=>/[↗→↓↑←]/u.test(a.textContent)).length,brand:document.querySelector('.header .brand img').src.endsWith('/brand.webp')};
+     const failures=[...document.querySelectorAll('main h1,main h2,main h3,main p,main .actions a')].filter(e=>e.getClientRects().length&&!e.closest('.sr-only,[hidden]')).flatMap(e=>{const box=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);const b=range.getBoundingClientRect();return b.left>=box.left-2&&b.right<=box.right+2&&box.left>=-1&&box.right<=root.clientWidth+1?[]:[{tag:e.tagName,text:e.textContent.slice(0,80),box:[box.left,box.right],textBounds:[b.left,b.right]}]});
+     return {shell:document.body.classList.contains('os-inner'),title:r.width>0,overflow:root.scrollWidth>root.clientWidth+1,fit:failures.length===0,failures,arrows:[...document.querySelectorAll('a')].filter(a=>/[↗→↓↑←]/u.test(a.textContent)).length,brand:document.querySelector('.header .brand img').src.endsWith('/brand.webp')};
     });
     assert.ok(geo.shell&&geo.title&&geo.brand,label+' shell');checks++;
     assert.ok(!geo.overflow&&geo.fit,label+' clipped content '+JSON.stringify(geo));checks++;

@@ -35,3 +35,11 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Removed arrow decorations from links. All original anchor destinations are identical in order. Original logo files, project facts, redirects and privacy pages unchanged.
 - Added browser coverage for all ten pages at 320, 375, 721 and 1440 widths, checking clipped text, resource errors, branding, tab navigation and deep links.
 - Concept 03 CI still pending at start of this iteration; new checks and visual inspection required. No deployment.
+
+## Concept 05 — editorial refinement and motion
+
+- Concept 03 CI passed. Concept 04 stopped at a news geometry assertion on the intentionally clipped screen-reader-only heading; revised the visible-text audit to exclude hidden utility headings and report exact failing text bounds. New CI must confirm that this was the only failure.
+- Reviewed the available Concept 04 Chromium captures of the home, mods, development and app pages (the failed run did not reach later routes). Fixed footer grid-area placement and tightened typography and product scale.
+- Removed remaining ornamental orbit from the home app art. Project names in development act as links, with understated color on hover. No arrow decorations or new symbols.
+- Progressive scroll-linked motion of existing forest artwork and app icon on supporting desktop engines; static on unsupported browsers, small screens and reduced-motion devices. No third-party runtime.
+- Original identity, facts, destinations and public release status preserved. No deployment.
