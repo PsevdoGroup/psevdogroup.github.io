@@ -188,7 +188,7 @@
  .digital-future.home-page .world-panel .panel-content{grid-column:1;grid-row:2;padding:22px}
  .digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2.2rem,8vw,3.4rem)}
  .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#121019 0%,transparent 28%)}
- .digital-future.home-page .app-panel.world-panel .panel-visual img{width:clamp(90px,28vw,152px)}
+ .digital-future.home-page .app-panel.world-panel .panel-visual img{width:clamp(90px,28vw,168px)}
 }
 @media(prefers-reduced-motion:reduce){
  .digital-future.home-page .world-landscape{transform:none!important}
