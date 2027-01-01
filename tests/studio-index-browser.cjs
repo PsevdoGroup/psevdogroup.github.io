@@ -125,6 +125,14 @@ const server=http.createServer(async(req,res)=>{try{
    assert.deepEqual(errors,[]);checks++;
    await page.close();
   }
+  const journal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  await journal.goto(base+route);
+  await journal.locator('.ix-news-story h3 a').click();
+  assert.ok(journal.url().endsWith('/news/#site-structure-2026-12-31'));checks++;
+  assert.ok(await journal.locator('#site-structure-2026-12-31').isVisible());checks++;
+  await journal.locator('.ix-news-related a').first().click();
+  assert.ok(journal.url().endsWith('/mods/'));checks++;
+  await journal.close();
   const keys=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await keys.goto(base+route);
   await keys.locator('[data-project="project-freeride"]').focus();
@@ -201,6 +209,27 @@ const server=http.createServer(async(req,res)=>{try{
      assert.ok(story,dest+' adventure story fit');checks++;
      await p.locator('.hero a[href="#features"]').click();assert.ok(p.url().endsWith('#features'));checks++;
      assert.ok(await p.locator('.os-app-privacy').isVisible());checks++;
+    }
+    if(kind==='news'){
+     const entry=p.locator('#site-structure-2026-12-31');
+     assert.ok(await entry.isVisible());checks++;
+     assert.equal(await entry.locator('time').getAttribute('datetime'),'2026-12-31');checks++;
+     assert.equal(await entry.locator('.ix-news-related a').count(),3);checks++;
+     const edition=await entry.evaluate(e=>{
+      const h=e.querySelector('.ix-news-headline'),a=h.querySelector('h3').getBoundingClientRect(),m=h.querySelector('.news-meta').getBoundingClientRect(),b=h.getBoundingClientRect(),c=e.querySelector('.news-copy').getBoundingClientRect();
+      return {fit:[a,m].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),below:b.bottom<=c.top+1,background:getComputedStyle(h).backgroundColor};
+     });
+     assert.ok(edition.fit&&edition.below&&edition.background==='rgb(9, 9, 16)',dest+' news edition '+JSON.stringify(edition));checks++;
+     if(width===1440){
+      const archive=await entry.evaluate(e=>{
+       const clone=e.cloneNode(true);clone.removeAttribute('id');clone.removeAttribute('aria-labelledby');clone.querySelector('h3').removeAttribute('id');e.after(clone);
+       const rect=clone.getBoundingClientRect(),feed=e.parentElement.getBoundingClientRect();
+       const fit=rect.left>=feed.left-1&&rect.right<=feed.right+1&&rect.top>=e.getBoundingClientRect().bottom-1;
+       const notCover=getComputedStyle(clone.querySelector('.ix-news-headline')).backgroundColor!=='rgb(9, 9, 16)';
+       clone.remove();return fit&&notCover;
+      });
+      assert.ok(archive,dest+' expanding archive');checks++;
+     }
     }
     if(kind==='about'){
      const art=await p.locator('.ix-identity-art').evaluate(e=>{const r=e.getBoundingClientRect(),img=e.querySelector('img'),range=document.createRange();range.selectNodeContents(e.querySelector('.ix-identity-name'));return {original:img.getAttribute('src')==='/brand.webp'&&img.complete&&img.naturalWidth>0,fit:[...range.getClientRects()].every(b=>b.left>=r.left-1&&b.right<=r.right+1&&b.bottom<=r.bottom+1)}});
