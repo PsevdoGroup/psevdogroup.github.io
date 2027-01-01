@@ -1,0 +1,90 @@
+/* Index 29 — dark editorial atmosphere and softer, open silhouettes.
+   Original brand palette, product assets and existing content stay intact.
+   System high-contrast mode retains its original accessible styling. */
+@media (forced-colors:none){
+ body.index-studio{
+  color-scheme:dark;--muted:#c9c1d0;--line:#fcfaff24;
+  --atmosphere:#201b2a;--atmosphere-link:#e2b9ff;
+  color:var(--paper);background-color:var(--atmosphere);
+  background-image:radial-gradient(ellipse at 82% 18%,#30243e 0%,transparent 42%),radial-gradient(ellipse at 18% 72%,#28233a 0%,transparent 50%);
+ }
+ body.index-studio :focus-visible{outline-color:var(--violet)}
+ body.index-studio .ix-rail :focus-visible{outline-color:var(--lime)}
+ body.index-studio .ix-skip{color:var(--ink)}
+ .ix-home .ix-lower,.ix-home .ix-lower h2,.ix-home .ix-news{border-color:var(--line)}
+ .ix-home .ix-lower h2{color:var(--paper)}
+ .ix-home .ix-news time{color:var(--atmosphere-link)}
+ .ix-home .ix-dev-copy h3 a:hover,.ix-home .ix-dev-entry h3 a:hover{color:var(--atmosphere-link)}
+ .ix-home .ix-lower h3 a:hover{text-decoration-color:var(--violet)}
+ .ix-home .ix-development .ix-dev-entry .ix-dev-art{
+  border-radius:12% 4% 14% 5% / 15% 6% 18% 8%;
+  background-color:transparent
+ }
+ .ix-home .ix-intro.ix-masthead{border-radius:0 0 6% 0 / 0 0 14% 0}
+ .ix-home .ix-exhibition{border-radius:0 0 8% 3% / 0 0 7% 4%;border-top:0}
+ .ix-home .ix-exhibition[data-active="project-neposeda"]{
+  background-color:#203c32;background-image:radial-gradient(ellipse at 30% 52%,#355746 0%,transparent 74%);
+  --ex-text:#fcfaff;--ex-muted:#d7e8d9;--ex-line:#fcfaff35;--ex-accent:#c9efab;color:var(--ex-text)
+ }
+ .ix-home .ix-exhibition:not([data-active]){background:#24202e;color:var(--paper);--ex-text:#fcfaff;--ex-muted:#d4cbdf;--ex-line:#fcfaff30;--ex-accent:#c866ff}
+ .ix-home .ix-exhibition:not([data-active]) .ix-app{background:#203c32;color:var(--paper)}
+ .ix-home .ix-app .ix-visual-composition .ix-story h3{color:#fcfaff}
+ .ix-home .ix-app .ix-panel-meta{color:#d7e8d9}
+ .ix-home .ix-app .ix-primary{background:#c9efab;color:#152019}
+ .ix-home .ix-app .ix-primary:hover{background:#e2f5ca;color:#152019}
+ .ix-home .ix-app .ix-route-buttons{border-color:#fcfaff35}
+ .ix-home .ix-app .ix-route-buttons button{color:#d7e8d9}
+ .ix-home .ix-app .ix-route-buttons button[aria-pressed="true"]{color:#fcfaff;border-bottom-color:#c9efab}
+ .ix-home .ix-app .ix-panel-copy .ix-route-details p{color:#d7e8d9}
+ .ix-home .ix-app .ix-app-art::before{opacity:.55}
+ .ix-home .ix-app .ix-app-route{filter:drop-shadow(0 10px 24px #09091026)}
+ .ix-inner .section-intro,.ix-inner .development-grid,.ix-inner .support-hub{border-color:var(--line)}
+ .ix-inner .catalog-tabs a[aria-selected="true"]{color:#fcfaff;border-color:var(--violet)}
+ .ix-inner .development-note,.ix-inner .development-entry:target h3{color:var(--atmosphere-link)}
+ .ix-inner .development-entry:target{border-bottom-color:var(--violet)}
+ .ix-inner .button.secondary:hover,.ix-inner .email-link:hover{color:var(--atmosphere-link)}
+ .ix-inner .support-notes summary{color:#fcfaff}
+ .ix-inner .support-notes summary::after{color:var(--atmosphere-link)}
+ .ix-inner .news-meta span{color:var(--atmosphere-link);background:transparent}
+ .ix-inner.ix-news-edition .news-meta span,.ix-inner.ix-news-edition .ix-news-related a{color:var(--atmosphere-link)}
+ .ix-inner.ix-news-edition .ix-news-related a:hover{color:#fcfaff}
+ .ix-inner.ix-news-edition .news-item:first-of-type .ix-news-headline{border-radius:0 8% 3% 6% / 0 20% 12% 18%}
+ .ix-inner.ix-news-edition .news-item:first-of-type .ix-news-headline::after{inset-inline:var(--gutter)}
+ .ix-inner #freeride{border-radius:0 6% 3% 8% / 0 12% 8% 10%}
+ .ix-inner .os-feature{border-radius:4% 12% 5% 10% / 8% 12% 8% 12%}
+ .ix-inner .os-feature-visual svg{border-radius:4% 8% 4% 8%}
+ .ix-inner.ix-mod-catalog .ix-study-figure img{border-radius:3% 7% 4% 6%}
+ .ix-inner.ix-app-catalog .neposeda-card,.ix-inner.neposeda-page .hero{
+  background-color:#203c32;background-image:radial-gradient(ellipse at 25% 52%,#355746 0%,transparent 72%);
+  color:#fcfaff;border-radius:0 7% 4% 9% / 0 12% 8% 14%
+ }
+ .ix-inner.ix-app-catalog .project-copy p,.ix-inner.ix-app-catalog .project-identity,.ix-inner.ix-app-catalog .specs,
+ .ix-inner.ix-app-catalog .neposeda-art small,.ix-inner.neposeda-page .hero .description,.ix-inner.neposeda-page .hero .specs,.ix-inner.neposeda-page .hero .eyebrow{color:#d7e8d9}
+ .ix-inner.ix-app-catalog .freeride-release-info{border-top-color:#fcfaff35}
+ .ix-inner .neposeda-card .button.primary,.ix-inner.neposeda-page .hero .button.primary{background:#c9efab;color:#152019}
+ .ix-inner .neposeda-card .button.primary:hover,.ix-inner.neposeda-page .hero .button.primary:hover{background:#e2f5ca;color:#152019}
+ .ix-inner.neposeda-page .os-feature-lead{background:radial-gradient(ellipse at 20% 54%,#35574655,transparent 72%)}
+ .ix-inner.neposeda-page .os-app-privacy{background:radial-gradient(ellipse at 60% 40%,#234d3c,#153b30);border-radius:8% 3% 0 5% / 14% 10% 0 10%}
+ .ix-inner .os-store-link{color:var(--atmosphere-link)}
+ .ix-inner.ix-about-page .identity-stage{border-radius:0 0 5% 2% / 0 0 12% 7%}
+ .ix-inner.ix-about-page .ix-identity-art{background:transparent}
+ .ix-inner.ix-about-page .support-hub{
+  background:radial-gradient(ellipse at 16% 25%,#683d7a35,transparent 56%),radial-gradient(ellipse at 86% 76%,#38624950,transparent 58%);
+  border-radius:8% 4% 9% 4% / 12% 8% 12% 8%
+ }
+ .ix-inner.ix-about-page .support-entry,.ix-inner.ix-about-page .support-entry.app-support{background:transparent;border-bottom:1px solid var(--line);color:#fcfaff}
+ .ix-inner.ix-about-page .support-entry .ix-contact-channel{color:var(--atmosphere-link)}
+ .ix-inner.ix-about-page .support-entry.app-support .ix-contact-channel{color:#c9efab}
+ .ix-inner.ix-about-page .support-entry .button.primary{background:#c866ff;color:#090910;border-radius:999px}
+ .ix-inner.ix-about-page .support-entry.app-support .button.primary{background:#c9efab;color:#152019}
+ .ix-inner.ix-about-page .support-entry .button.primary:hover{background:#e2b9ff;color:#090910}
+ .ix-inner.ix-about-page .support-entry.app-support .button.primary:hover{background:#e2f5ca;color:#152019}
+ body.index-studio .ix-colophon{border-radius:7% 2% 0 0 / 20% 8% 0 0}
+ body.index-studio .ix-colophon::before{inset-inline:var(--gutter);height:1px}
+ @media(max-width:760px){
+  .ix-home .ix-exhibition{border-radius:0 0 7% 3% / 0 0 2% 1%}
+  .ix-inner #freeride,.ix-inner.ix-app-catalog .neposeda-card,.ix-inner.neposeda-page .hero{border-radius:0 6% 4% 5% / 0 2% 2% 3%}
+  .ix-inner.ix-about-page .support-hub{border-radius:6% 3% 6% 3% / 3% 2% 3% 2%}
+  body.index-studio .ix-colophon{border-radius:8% 3% 0 0 / 8% 4% 0 0}
+ }
+}

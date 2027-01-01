@@ -23,6 +23,12 @@ const server=http.createServer(async(req,res)=>{try{
    page.on('response',r=>{if(/\/assets\/type\/[^?]+\.(?:woff2|ttf)(?:\?|$)/.test(r.url()))fontResponses.push({url:new URL(r.url()).pathname,status:r.status()})});
    await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const label=lang+' '+width;
+   const atmosphere=await page.evaluate(()=>{
+    const body=getComputedStyle(document.body),art=getComputedStyle(document.querySelector('.ix-dev-art')),foot=getComputedStyle(document.querySelector('.ix-colophon'));
+    return {base:body.backgroundColor,text:body.color,art:art.borderTopLeftRadius,footer:foot.borderTopLeftRadius};
+   });
+   assert.ok(atmosphere.base==='rgb(32, 27, 42)'&&atmosphere.text==='rgb(252, 250, 255)'&&atmosphere.art!=='0px'&&atmosphere.footer!=='0px',label+' atmosphere '+JSON.stringify(atmosphere));checks++;
+
    const navAudit=await page.evaluate(()=>{
     const nav=document.querySelector('.ix-main-nav'),skip=document.querySelector('.ix-skip'),rect=nav.getBoundingClientRect();
     return {skipHidden:getComputedStyle(skip).opacity==='0',navHeight:rect.height,touch:[...nav.querySelectorAll('a')].every(a=>a.getBoundingClientRect().height>=44)};
@@ -155,7 +161,7 @@ const server=http.createServer(async(req,res)=>{try{
    await page.locator('[data-project="project-neposeda"]').click();
    assert.ok(await page.locator('#project-neposeda').isVisible());checks++;
    assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-neposeda');checks++;
-   assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(232, 244, 220)');checks++;
+   assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(32, 60, 50)');checks++;
    assert.ok(await page.locator('#project-neposeda .ix-story .ix-panel-copy').isVisible());checks++;
    const appCover=await page.locator('#project-neposeda .ix-visual-composition').evaluate(e=>{
     const a=e.querySelector('.ix-app-art'),s=e.querySelector('.ix-story'),img=a.querySelector('img');
@@ -297,6 +303,9 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
     assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=16');checks++;
     assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=13');checks++;
+    const atmosphere=await p.evaluate(()=>{const s=getComputedStyle(document.body);return {background:s.backgroundColor,color:s.color,footer:getComputedStyle(document.querySelector('.ix-colophon')).borderTopLeftRadius}});
+    assert.ok(atmosphere.background==='rgb(32, 27, 42)'&&atmosphere.color==='rgb(252, 250, 255)'&&atmosphere.footer!=='0px',dest+' dark editorial shell '+JSON.stringify(atmosphere));checks++;
+
     const closing=await p.locator('.ix-colophon').evaluate(e=>{
      const b=e.getBoundingClientRect(),brand=e.querySelector('.ix-colophon-brand a'),links=[...e.querySelectorAll('.ix-colophon-links a')];
      return {fit:[brand,...links].every(n=>{const r=n.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1}),home:brand.getAttribute('href'),links:links.length,touch:links.every(n=>n.getBoundingClientRect().height>=44),colors:[...brand.children].map(n=>getComputedStyle(n).color),privacy:links[0].getAttribute('href'),top:links.some(n=>n.hash==='#main-content')};
