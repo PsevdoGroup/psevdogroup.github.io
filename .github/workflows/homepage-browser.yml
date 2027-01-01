@@ -4,6 +4,7 @@ on:
     paths:
       - 'open-studio.css'
       - 'open-studio-feature.js'
+      - 'open-studio-chapters.js'
       - 'data/project-info.json'
       - 'tools/sync-project-info.cjs'
       - 'apps/**'

@@ -176,12 +176,11 @@
 
 /* Concept 10: app detail reads as an editorial spread, not a feature grid. */
 .os-inner.neposeda-page .neposeda-section{margin:0;padding:clamp(34px,6vw,86px) var(--gutter)}
-.os-inner.neposeda-page .neposeda-section[aria-labelledby="features-title"]{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr);gap:clamp(24px,6vw,96px)}
-.os-inner.neposeda-page #features-title{font-size:clamp(1.9rem,3.8vw,4.4rem);max-width:100%;margin:0}
+.os-inner.neposeda-page .neposeda-section[aria-labelledby="features-title"]{display:block}
+.os-inner.neposeda-page #features-title{font-size:clamp(1.9rem,3.8vw,4.4rem);max-width:100%;margin:0 0 clamp(24px,4vw,60px);overflow-wrap:normal}
 .os-inner.neposeda-page .neposeda-features{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(22px,4vw,60px)}
-.os-inner.neposeda-page .neposeda-feature:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;padding-right:clamp(10px,2vw,32px);border-top-color:#80ff005e}
-.os-inner.neposeda-page .neposeda-feature:first-child h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.85rem,3.5vw,4.2rem);font-weight:400;line-height:1.04;color:var(--ink);letter-spacing:-.05em}
-.os-inner.neposeda-page .neposeda-feature:nth-child(4){grid-column:2}
+.os-inner.neposeda-page .os-feature-lead{display:flex;flex-direction:column;justify-content:center;padding-right:clamp(10px,2vw,32px);border-top-color:#80ff005e}
+.os-inner.neposeda-page .os-feature-lead h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.85rem,3.5vw,4.2rem);font-weight:400;line-height:1.04;color:var(--ink);letter-spacing:-.05em}
 .os-inner.neposeda-page .neposeda-feature h3{max-width:25ch}
 .os-inner.neposeda-page .os-app-privacy{background:#131019;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,6vw,90px);align-items:start;border-top:1px solid var(--line)}
 .os-inner.neposeda-page .os-app-privacy h2{margin:0;max-width:16ch}
@@ -198,7 +197,15 @@
 }
 @media(max-width:720px){
  .os-inner.neposeda-page .neposeda-features,.os-inner.neposeda-page .os-app-privacy{grid-template-columns:minmax(0,1fr)}
- .os-inner.neposeda-page .neposeda-feature:first-child{grid-row:auto;padding-right:0}
- .os-inner.neposeda-page .neposeda-feature:nth-child(4){grid-column:auto}
- .os-inner.neposeda-page .neposeda-feature:first-child h3{font-size:clamp(1.7rem,7vw,2.8rem)}
+ .os-inner.neposeda-page .os-feature-lead{grid-row:auto;padding-right:0}
+  .os-inner.neposeda-page .os-feature-lead h3{font-size:clamp(1.7rem,7vw,2.8rem)}
 }
+
+/* The feature count can grow without positional rules. */
+.os-inner.neposeda-page .neposeda-features{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;gap:clamp(24px,6vw,90px)}
+.os-inner.neposeda-page .os-feature-lead{padding-block:clamp(28px,5vw,70px);border-bottom:1px solid var(--line)}
+.os-inner.neposeda-page .os-feature-lead h3{max-width:15ch}
+.os-inner.neposeda-page .os-feature-list{min-width:0;display:flex;flex-direction:column}
+.os-inner.neposeda-page .os-feature-list .neposeda-feature{padding-block:clamp(18px,2.4vw,36px);flex:1}
+.os-inner.neposeda-page .os-feature-list .neposeda-feature:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:720px){.os-inner.neposeda-page .neposeda-features{grid-template-columns:minmax(0,1fr);gap:24px}.os-inner.neposeda-page .os-feature-lead{padding:24px 0}.os-inner.neposeda-page .os-feature-lead h3{max-width:none}}

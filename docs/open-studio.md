@@ -82,3 +82,9 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Corrected a Russian copy error from the count-removal iteration.
 - Added a loopback-only local preview package, built from the exact branch revision with all 12 routes and supporting assets. Python 3.8+ required. No deployment.
 - Original logo/palette and all existing link destinations preserved. New CI and visual assessment still required.
+
+## Concept 11 — navigation and flexible editorial feature layout
+- Concept 10 passed 2,106 assertions (702 per browser), with local preview artifact available. Reviewed actual RU desktop captures, including the awkward split of the Features heading.
+- Reworked the Neposeda feature spread into an unrestricted heading, one lead feature and an independently flowing list. Removed fixed positional rules and added a regression check using a synthetic extra feature.
+- Moved existing home section links into a native sticky chapter navigation strip. Active location reflects scroll position, with a restrained underline; ordinary anchors and no-JS navigation remain functional. No scroll interception, no decorative arrows or continuous animation.
+- Original project facts and identity retained. CI and updated local preview still require verification. No deployment.

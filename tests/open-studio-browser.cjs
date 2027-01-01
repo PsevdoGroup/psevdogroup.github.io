@@ -62,6 +62,11 @@ const server=http.createServer(async(req,res)=>{try{
   const menu=page.locator('.nav-toggle');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');checks++;
   await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');checks++;
   await page.locator('.os-index a[href="#projects"]').click();assert.ok(page.url().endsWith('#projects'));checks++;
+  await page.waitForFunction(()=>document.querySelector('[data-chapters] a[aria-current="location"]')?.hash==='#projects');
+  assert.equal(await page.locator('[data-chapters] a[aria-current="location"]').count(),1);checks++;
+  const sticky=await page.locator('[data-chapters]').evaluate(e=>({position:getComputedStyle(e).position,top:e.getBoundingClientRect().top}));
+  assert.ok(sticky.position==='sticky'&&Math.abs(sticky.top)<2,'chapter navigation sticks');checks++;
+
   const demo=page.locator('[data-feature-explainer]');
   for(const mode of ['up','logs','long']){
    await demo.locator('button[data-feature="'+mode+'"]').click();
@@ -86,6 +91,15 @@ const server=http.createServer(async(req,res)=>{try{
    await nav.close();
   }
   const nojs=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});await nojs.goto(base+route);assert.equal(await nojs.locator('.site-nav a:visible').count(),5);checks++;assert.ok(await nojs.locator('[data-mode-caption="long"]').isVisible());checks++;assert.ok(!(await nojs.locator('.os-feature-options').isVisible()));checks++;await nojs.close();
+  const chapters=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  await chapters.goto(base+route);
+  await chapters.locator('[data-chapters] a[href="#home-news"]').click();
+  await chapters.waitForFunction(()=>document.querySelector('[data-chapters] a[aria-current="location"]')?.hash==='#home-news');
+  assert.equal(await chapters.locator('[data-chapters] a[aria-current="location"]').count(),1);checks++;
+  await chapters.locator('[data-chapters] a[href="#projects"]').click();
+  await chapters.waitForFunction(()=>document.querySelector('[data-chapters] a[aria-current="location"]')?.hash==='#projects');
+  assert.ok(chapters.url().endsWith('#projects'));checks++;
+  await chapters.close();
   // Synthetic response tests exercise the gallery loader, not published screenshots.
   const galleryPage=await browser.newPage({viewport:{width:375,height:900}});
   await galleryPage.route('**/neposeda/assets/gallery.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify(['gallery-02.webp','../bad.webp','gallery-02.webp','gallery-03.webp'])}));
@@ -126,6 +140,22 @@ const server=http.createServer(async(req,res)=>{try{
      assert.ok(await p.locator('.os-gallery-section').isHidden(),label+' empty gallery must be absent');checks++;
      assert.ok(await p.locator('.os-store-link').isVisible(),label+' store link retained');checks++;
      assert.ok(await p.locator('.os-app-privacy').isVisible(),label+' privacy content retained');checks++;
+     const featureLayout=await p.evaluate(()=>{
+      const heading=document.getElementById('features-title'),range=document.createRange();range.selectNodeContents(heading);
+      const lead=document.querySelector('.os-feature-lead'),list=document.querySelector('.os-feature-list');
+      const a=lead.getBoundingClientRect(),b=list.getBoundingClientRect();
+      return {oneLine:range.getClientRects().length===1,ordered:a.right<=b.left+1||a.bottom<=b.top+1,valid:list.querySelectorAll('.neposeda-feature').length>0};
+     });
+     assert.ok(featureLayout.oneLine&&featureLayout.ordered&&featureLayout.valid,label+' feature hierarchy '+JSON.stringify(featureLayout));checks++;
+     if(width===1440){
+      const extra=await p.locator('.os-feature-list').evaluate(list=>{
+       const clone=list.lastElementChild.cloneNode(true);list.append(clone);
+       const bounds=[...list.children].map(e=>e.getBoundingClientRect());
+       clone.remove();return bounds.every((b,i)=>i===0||b.top>=bounds[i-1].bottom-1);
+      });
+      assert.ok(extra,label+' future feature fits without changing layout');checks++;
+     }
+
     }
 
 

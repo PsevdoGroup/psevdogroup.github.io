@@ -327,3 +327,19 @@ button{font:inherit}
  @keyframes os-mark-in{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:none}}
 }
 @media(forced-colors:active){.os-hero-mark img{forced-color-adjust:none}.os-work-heading::after{background:CanvasText}}
+
+/* Concept 11: native, sticky editorial chapter strip. */
+.os-chapters{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;justify-content:flex-start;align-items:center;gap:clamp(20px,4vw,70px);margin:0;padding:0 var(--gutter);min-height:56px;background:#090910f7;border-block:1px solid var(--line)}
+.os-chapters a{position:relative;display:inline-flex;align-items:center;min-height:54px;padding:0;white-space:nowrap;color:var(--muted);font-size:.92rem;border:0}
+.os-chapters a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.os-chapters a[aria-current="location"]{color:var(--ink)}
+.os-chapters a[aria-current="location"]::after{transform:scaleX(1)}
+.os-chapters a:hover{color:var(--ink)}
+.os-chapters a:focus-visible{outline-offset:2px}
+body.open-studio:has(.os-chapters) #projects,body.open-studio:has(.os-chapters) #home-development,body.open-studio:has(.os-chapters) #home-news,body.open-studio:has(.os-chapters) .os-project{scroll-margin-top:64px}
+.os-hero{padding-bottom:clamp(26px,4.6vw,68px)}
+.os-work-heading{border-top:0}
+@media(max-width:720px){.os-chapters{gap:clamp(14px,4vw,28px);min-height:48px;flex-wrap:wrap}.os-chapters a{font-size:.82rem;min-height:46px}.os-hero{padding-bottom:28px}}
+@media(max-width:360px){.os-chapters{gap:12px}.os-chapters a{font-size:.76rem}}
+@media(prefers-reduced-motion:no-preference){.os-chapters a::after{transition:transform .28s var(--ease)}.os-chapters a{transition:color .18s ease}}
+@media(forced-colors:active){.os-chapters{background:Canvas;border-color:CanvasText}.os-chapters a[aria-current="location"]::after{background:Highlight}}
