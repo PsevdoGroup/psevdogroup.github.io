@@ -188,7 +188,20 @@ const server=http.createServer(async(req,res)=>{try{
      });
      assert.ok(intro,dest+' '+width+' catalog heading fits');checks++;
     }
-    if(kind==='neposeda'){assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;}
+    if(kind==='neposeda'){
+     assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;
+     const product=await p.locator('.hero').evaluate(e=>{
+      const c=e.querySelector('.hero-copy').getBoundingClientRect(),a=e.querySelector('.hero-logo').getBoundingClientRect(),b=e.getBoundingClientRect(),img=e.querySelector('.hero-logo img');
+      return {right:c.right<=a.left+1,below:c.bottom<=a.top+1,fit:[c,a].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),route:!!e.querySelector('.ix-product-route'),icon:img.complete&&img.naturalWidth>0&&img.getAttribute('src').endsWith('assets/icon.svg')};
+     });
+     assert.ok(product.fit&&product.route&&product.icon&&(width>760?product.right:product.below),dest+' '+width+' product cover '+JSON.stringify(product));checks++;
+     assert.equal(await p.locator('.ix-adventure-story .neposeda-feature').count(),4);checks++;
+     assert.equal(await p.locator('.ix-adventure-story .ix-adventure-glyph').count(),4);checks++;
+     const story=await p.locator('.ix-adventure-story').evaluate(e=>{const b=e.getBoundingClientRect();return [...e.querySelectorAll('h3,.ix-adventure-glyph')].every(x=>{const a=x.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1})});
+     assert.ok(story,dest+' adventure story fit');checks++;
+     await p.locator('.hero a[href="#features"]').click();assert.ok(p.url().endsWith('#features'));checks++;
+     assert.ok(await p.locator('.os-app-privacy').isVisible());checks++;
+    }
     if(kind==='about'){
      const art=await p.locator('.ix-identity-art').evaluate(e=>{const r=e.getBoundingClientRect(),img=e.querySelector('img'),range=document.createRange();range.selectNodeContents(e.querySelector('.ix-identity-name'));return {original:img.getAttribute('src')==='/brand.webp'&&img.complete&&img.naturalWidth>0,fit:[...range.getClientRects()].every(b=>b.left>=r.left-1&&b.right<=r.right+1&&b.bottom<=r.bottom+1)}});
      assert.ok(art.original&&art.fit,dest+' '+width+' identity '+JSON.stringify(art));checks++;

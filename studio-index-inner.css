@@ -308,3 +308,73 @@
  .ix-inner.ix-app-catalog .neposeda-card{background:Canvas;color:CanvasText}
  .ix-inner.ix-app-catalog .project-copy p,.ix-inner.ix-app-catalog .project-identity,.ix-inner.ix-app-catalog .specs{color:CanvasText}
 }
+
+/* Index 15 — Neposeda: one continuous product story, from discovery
+   to memories. Decorative diagrams never pretend to be app screenshots. */
+.ix-inner.neposeda-page .hero{
+ margin-inline:calc(-1 * var(--gutter));padding:clamp(28px,5vw,82px) var(--gutter);
+ border:0;background:#e8f4dc;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+ gap:clamp(20px,4vw,70px)
+}
+.ix-inner.neposeda-page .hero-copy{min-width:0}
+.ix-inner.neposeda-page .hero h1{font-size:clamp(2.8rem,7.6vw,9rem);line-height:1.04;overflow-wrap:break-word}
+.ix-inner.neposeda-page .hero .tagline{font-family:var(--ix-editorial,Georgia,serif);font-size:clamp(1.45rem,2.7vw,3rem);line-height:1.18}
+.ix-inner.neposeda-page .hero .description,.ix-inner.neposeda-page .hero .specs{color:#365343}
+.ix-inner.neposeda-page .hero-logo{
+ position:relative;min-height:0;aspect-ratio:1.12;grid-row:auto;
+ overflow:visible
+}
+.ix-inner.neposeda-page .hero-logo::before{opacity:.34}
+.ix-inner.neposeda-page .ix-product-route{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ix-inner.neposeda-page .hero-logo img{width:clamp(90px,15vw,230px);max-width:42%}
+.ix-inner.neposeda-page .ix-adventure-story{padding-block:clamp(38px,6vw,90px)}
+.ix-inner.neposeda-page .ix-adventure-story h2{margin-bottom:clamp(26px,4vw,56px)}
+.ix-inner.neposeda-page .neposeda-features{
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+ gap:clamp(24px,6vw,92px);align-items:start
+}
+.ix-inner.neposeda-page .os-feature-lead{
+ align-self:stretch;justify-content:center;align-items:flex-start;
+ padding:clamp(28px,4vw,56px) 0;border-top:0;
+ background:radial-gradient(ellipse at 30% 54%,#e8f4dc 0%,transparent 72%)
+}
+.ix-inner.neposeda-page .os-feature-lead .ix-adventure-glyph{width:clamp(56px,8vw,116px);height:auto;margin-bottom:24px}
+.ix-inner.neposeda-page .os-feature-list{position:relative;min-width:0;display:grid;gap:0}
+.ix-inner.neposeda-page .os-feature-list::before{
+ content:"";position:absolute;top:24px;bottom:24px;left:23px;border-left:1px dashed #719776;pointer-events:none
+}
+.ix-inner.neposeda-page .os-feature-list .neposeda-feature{
+ display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:clamp(12px,2vw,26px);
+ align-items:start;padding:22px 0;border:0
+}
+.ix-inner.neposeda-page .os-feature-list .ix-adventure-glyph{grid-column:1;grid-row:1/3;position:relative;width:48px;height:48px}
+.ix-inner.neposeda-page .os-feature-list h3,.ix-inner.neposeda-page .os-feature-list p{grid-column:2}
+.ix-inner.neposeda-page .os-feature-list h3{margin:0 0 8px;line-height:1.16}
+.ix-inner.neposeda-page .os-app-privacy{
+ margin-inline:calc(-1 * var(--gutter));padding:clamp(32px,5vw,80px) var(--gutter);
+ background:#153b30;color:#fcfaff;border:0
+}
+.ix-inner.neposeda-page .os-app-privacy h2{line-height:1.1}
+.ix-inner.neposeda-page .os-app-privacy p{color:#e0ede2}
+.ix-inner.neposeda-page .os-app-privacy .button.secondary,.ix-inner.neposeda-page .os-app-privacy .os-store-link{color:#fcfaff}
+.ix-inner.neposeda-page .os-app-privacy a:hover{color:#c5deb0}
+.ix-inner.neposeda-page .os-app-privacy :focus-visible{outline-color:var(--lime)}
+@media(min-width:761px) and (max-width:1100px){
+ .ix-inner.neposeda-page .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}
+ .ix-inner.neposeda-page .hero h1{font-size:clamp(2.4rem,5.6vw,4.8rem)}
+}
+@media(max-width:760px){
+ .ix-inner.neposeda-page .hero{grid-template-columns:minmax(0,1fr);gap:24px}
+ .ix-inner.neposeda-page .hero h1{font-size:clamp(3rem,12vw,6rem)}
+ .ix-inner.neposeda-page .hero-logo{grid-row:2;aspect-ratio:1.55;max-height:350px}
+ .ix-inner.neposeda-page .hero-logo img{width:clamp(90px,27vw,170px)}
+ .ix-inner.neposeda-page .neposeda-features{grid-template-columns:minmax(0,1fr);gap:16px}
+ .ix-inner.neposeda-page .os-feature-lead{padding:18px 0 24px}
+ .ix-inner.neposeda-page .os-feature-list .neposeda-feature{padding:18px 0}
+ .ix-inner.neposeda-page .os-app-privacy{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(forced-colors:active){
+ .ix-inner.neposeda-page .hero,.ix-inner.neposeda-page .os-app-privacy{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+ .ix-inner.neposeda-page .hero .description,.ix-inner.neposeda-page .hero .specs,.ix-inner.neposeda-page .os-app-privacy p,.ix-inner.neposeda-page .os-app-privacy a{color:CanvasText}
+ .ix-inner.neposeda-page .os-feature-list::before{border-color:CanvasText}
+}
