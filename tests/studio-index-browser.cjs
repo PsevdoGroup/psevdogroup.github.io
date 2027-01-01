@@ -65,6 +65,11 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(identitySpread.infoFit&&(width<=760||identitySpread.stacked),label+' identity spread '+JSON.stringify(identitySpread));checks++;
 
 
+   const actionOrder=await page.locator('#project-freeride .ix-panel-copy').evaluate(e=>{
+    const a=e.querySelector('.ix-actions'),b=e.querySelector('.ix-ride-control');
+    return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
+   });
+   assert.ok(actionOrder,label+' primary actions before optional ride demo');checks++;
    const chapter=await page.locator('.ix-chapter-index').evaluate(e=>{
     const b=e.getBoundingClientRect();return [...e.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect();return {hash:a.hash,exists:!!document.getElementById(a.hash.slice(1)),fit:r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1,touch:r.height>=44}});
    });
@@ -137,6 +142,11 @@ const server=http.createServer(async(req,res)=>{try{
     return {artLeft:ar.right<=sr.left+1,storyFirst:sr.bottom<=ar.top+1,fit:[ar,sr].every(r=>r.left>=er.left-1&&r.right<=er.right+1&&r.bottom<=er.bottom+1),icon:img.getAttribute('src')==='/neposeda/assets/icon.svg'&&img.complete&&img.naturalWidth>0};
    });
    assert.ok(appCover.fit&&appCover.icon&&(width>760?appCover.artLeft:appCover.storyFirst),label+' distinct app cover '+JSON.stringify(appCover));checks++;
+   const appActionOrder=await page.locator('#project-neposeda .ix-panel-copy').evaluate(e=>{
+    const a=e.querySelector('.ix-actions'),b=e.querySelector('.ix-route-control');
+    return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
+   });
+   assert.ok(appActionOrder,label+' app actions before optional route demo');checks++;
    const routeControl=page.locator('[data-ix-route-control]');
    assert.ok(await routeControl.isVisible());checks++;
    for(const step of ['discover','save','plan']){
