@@ -93,10 +93,15 @@
  @keyframes future-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
  @keyframes future-appear{from{opacity:0}to{opacity:1}}
  @keyframes future-trace{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
- ::view-transition-old(studio-content){animation:future-out .18s ease-out both}
- ::view-transition-new(studio-content){animation:future-in .42s cubic-bezier(.22,1,.36,1) both}
- @keyframes future-out{to{opacity:0;transform:translateY(-6px)}}
- @keyframes future-in{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}
+ ::view-transition-image-pair(studio-content){isolation:isolate}
+ ::view-transition-old(studio-content){animation:future-out .24s ease-out both}
+ ::view-transition-new(studio-content){animation:future-in .44s cubic-bezier(.22,1,.36,1) both}
+ @keyframes future-out{to{opacity:0;transform:translateY(-8px)}}
+ @keyframes future-in{from{opacity:.6;clip-path:inset(0 0 0 5% round 14px);transform:translateX(12px)}to{opacity:1;clip-path:inset(0);transform:none}}
+ @media(max-width:720px){
+  ::view-transition-new(studio-content){animation:future-mobile-in .24s ease-out both}
+  @keyframes future-mobile-in{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}
+ }
 }
 @media(max-width:1000px){.digital-future .secondary-zone{grid-template-columns:1fr}.digital-future .support-entry{grid-template-columns:56px minmax(0,1fr)}.digital-future .support-entry .actions{grid-column:2;justify-content:flex-start;max-width:none}.digital-future .support-entry .product-icon{width:56px;height:56px}}
 @media(max-width:720px){.digital-future main{padding-block:18px 36px}.digital-future .future-hero{grid-template-columns:1fr;min-height:0;gap:12px;padding:8px 0 32px}.digital-future .brand-stage{grid-row:1;width:min(100%,320px);justify-self:center;aspect-ratio:1.7}.digital-future .brand-stage img{width:min(56%,172px)}.digital-future .wordmark{font-size:clamp(2.35rem,9vw,4rem)}.digital-future .future-hero::before{background:radial-gradient(ellipse at 50% 25%,#251635,transparent 58%)}.digital-future .product-stage{grid-template-columns:1fr}.digital-future .product-panel{min-height:340px}.digital-future .panel-content{padding:20px}.digital-future .development-strip{grid-template-columns:1fr}.digital-future .signal-link{min-height:120px}.digital-future .identity-stage{grid-template-columns:1fr;padding:8px 0 24px;gap:16px}.digital-future .identity-stage .brand-stage{display:none}.digital-future .support-entry{padding:18px;gap:14px}.digital-future .support-notes{grid-template-columns:1fr;gap:12px}}
@@ -113,3 +118,22 @@
 .digital-future .secondary-zone section{display:flex;flex-direction:column}
 .digital-future .development-strip,.digital-future .news-signal{flex:1}
 @media(min-width:721px) and (max-width:1000px){.digital-future .product-panel{min-height:380px}.digital-future .panel-content .actions .button{flex:1 1 auto}}
+
+/* Motion direction: separate identity, imagery and controls. Never conceal content
+   before JavaScript runs. Focus and deep links bypass entrance choreography. */
+.digital-future .support-notes details{min-width:0}
+.digital-future .support-notes summary{position:relative;padding-right:24px}
+.digital-future .support-notes summary::marker{color:var(--purple)}
+.digital-future .support-notes details[open] summary{color:#e1b4ff}
+.digital-future .support-entry:target{border-color:var(--purple);outline-offset:3px}
+.digital-future .support-entry .button:focus-visible{outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.about-page .support-entry.revealed{animation:future-support-in .48s cubic-bezier(.22,1,.36,1) backwards}
+ .digital-future.about-page .support-entry.revealed:focus-within,.digital-future.about-page .support-entry:target{animation:none}
+ .digital-future .support-notes details[open]>p{animation:future-note-in .24s ease-out backwards}
+ @keyframes future-support-in{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes future-note-in{from{opacity:.55;transform:translateY(-4px)}to{opacity:1;transform:none}}
+ .digital-future .header .site-nav a::before{content:"";position:absolute;inset:auto 12px 4px;height:1px;background:var(--purple);transform:scaleX(0);transform-origin:center;transition:transform .22s cubic-bezier(.22,1,.36,1);pointer-events:none}
+ @media(hover:hover) and (pointer:fine){.digital-future .header .site-nav a:not([aria-current]):hover::before{transform:scaleX(1)}}
+ @media(max-width:720px){.digital-future .header .site-nav a::before{display:none}}
+}
