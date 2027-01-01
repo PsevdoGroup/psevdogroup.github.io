@@ -234,3 +234,46 @@ button{font:inherit}
  .os-app-field img{width:clamp(132px,40vw,195px)}
 }
 @media(forced-colors:active){.os-app-field::before{display:none}}
+
+/* Concept 08: real product identity, landscape-inspired editorial scene.
+   Artwork is decorative, not a geographic map or application screenshot. */
+.os-app .os-app-visual{margin:0;align-content:stretch;min-height:clamp(300px,38vw,550px)}
+.os-app-field{
+ min-height:100%;isolation:isolate;overflow:visible;
+}
+.os-app-field::before{inset:-14% -24%;background:url("/neposeda/assets/editorial-landscape.svg") center/cover no-repeat;transform:none;opacity:.94;mask-image:radial-gradient(ellipse at 50% 50%,#000 46%,#000b 62%,transparent 79%)}
+.os-app-field img{position:relative;width:clamp(140px,22vw,300px);border-radius:16%;box-shadow:0 22px 60px #193e3440;filter:none}
+.os-app .os-app-copy h3{
+ font-family:Georgia,"Times New Roman",serif;font-weight:400;
+ letter-spacing:-.06em;line-height:1.04;font-size:clamp(2.8rem,7.3vw,7.5rem)
+}
+.os-app .os-app-copy{position:relative;z-index:2}
+.os-app .os-copy{font-size:clamp(1rem,1.45vw,1.24rem);line-height:1.55}
+.os-app .os-meta{letter-spacing:.025em}
+.os-app .os-app-feature-line{color:#365343;font-size:.92rem;margin:0 0 22px;max-width:42ch}
+.os-app .os-cta{padding-inline:26px}
+.os-lab-project h3{font-weight:550;letter-spacing:-.045em}
+.os-lab-project .os-lab-title{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat}
+.os-lab-project .os-lab-title:hover,.os-lab-project .os-lab-title:focus-visible{background-size:100% 1px}
+.os-lab-project p{margin:16px 0 0;max-width:40ch}
+.os-lab-project .os-quiet{display:none}
+.os-news-row a{text-decoration-color:transparent;text-underline-offset:5px}
+.os-news-row a:hover{text-decoration:underline;text-decoration-color:var(--purple)}
+@media(max-width:720px){
+ .os-app .os-app-visual{min-height:230px}
+ .os-app-field{min-height:230px}
+ .os-app-field::before{inset:-16% -16%;mask-image:radial-gradient(ellipse at center,#000 43%,#000b 61%,transparent 81%)}
+ .os-app-field img{width:clamp(132px,40vw,195px)}
+ .os-app .os-app-copy h3{font-size:clamp(2.45rem,10vw,4.7rem);letter-spacing:-.045em}
+ .os-lab-project p{margin-top:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .os-lab-project .os-lab-title{transition:background-size .28s var(--ease),color .22s}
+ @supports (animation-timeline:view()){
+  @media(min-width:721px){
+   .os-app-field::before{animation:os-meadow-shift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+   @keyframes os-meadow-shift{from{transform:translateY(12px)}to{transform:translateY(-12px)}}
+  }
+ }
+}
+@media(forced-colors:active){.os-app-field::before{display:none}.os-app-field img{box-shadow:none}}

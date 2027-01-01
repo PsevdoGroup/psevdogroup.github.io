@@ -30,6 +30,14 @@ const server=http.createServer(async(req,res)=>{try{
    assert.equal(layout2.arrowLinks,0,lang+' '+width+' decorative arrows');checks++;
    assert.ok(layout2.brandSrc==='/brand.webp'&&layout2.originalMark);checks++;
    assert.equal(await page.locator('.os-app-field img').count(),1);checks++;
+   const art=await page.locator('.os-app-field').evaluate(e=>{
+    const pseudo=getComputedStyle(e,'::before');
+    const icon=e.querySelector('img');
+    return {scene:pseudo.backgroundImage.includes('editorial-landscape.svg'),motion:pseudo.animationName,icon:icon.getAttribute('src'),radius:getComputedStyle(icon).borderTopLeftRadius};
+   });
+   assert.ok(art.scene&&art.motion==='none'&&art.icon==='/neposeda/assets/icon.svg'&&parseFloat(art.radius)>0,lang+' '+width+' product scene');checks++;
+   assert.equal(await page.locator('.os-lab-title').count(),2);checks++;
+
    assert.equal(await page.locator('.os-app-number,.os-app-number-label').count(),0);checks++;
    assert.ok(!(await page.locator('#project-neposeda').innerText()).match(/\b110\b/));checks++;
 
@@ -77,6 +85,9 @@ const server=http.createServer(async(req,res)=>{try{
     assert.deepEqual(errors,[],label+' resource errors');checks++;
     if(kind==='apps'||kind==='neposeda'){
      assert.equal(await p.locator('[data-project-value="neposeda.version"]').count(),1);checks++;
+     const productArt=await p.locator(kind==='apps'?'.neposeda-art':'.hero-logo').evaluate(e=>getComputedStyle(e,'::before').backgroundImage);
+     assert.ok(productArt.includes('editorial-landscape.svg'),label+' consistent app art');checks++;
+
      assert.ok(!/\b110\b/.test(await p.locator('main').innerText()),label+' no stale count');checks++;
     }
     if(kind==='mods'){assert.equal(await p.locator('.catalog-tabs .count').count(),0);checks++;}
