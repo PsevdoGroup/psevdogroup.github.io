@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 610" fill="none">
+<title>Beyond Digital — folded aperture</title>
+<defs>
+ <linearGradient id="violet" x1="110" y1="80" x2="430" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#f8eaff"/><stop offset=".18" stop-color="#c866ff"/><stop offset=".48" stop-color="#533277"/><stop offset=".77" stop-color="#1b102c"/><stop offset="1" stop-color="#a55cf1"/></linearGradient>
+ <linearGradient id="green" x1="190" y1="440" x2="530" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#253719"/><stop offset=".27" stop-color="#80ff00"/><stop offset=".48" stop-color="#d8ffac"/><stop offset=".72" stop-color="#496c26"/><stop offset="1" stop-color="#151b17"/></linearGradient>
+ <linearGradient id="dark" x1="180" y1="150" x2="440" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#4c335e"/><stop offset=".52" stop-color="#090910"/><stop offset="1" stop-color="#2a3c1b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#c866ff" stop-opacity=".2"/><stop offset=".6" stop-color="#80ff00" stop-opacity=".06"/><stop offset="1" stop-color="#090910" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="320" cy="304" rx="300" ry="285" fill="url(#halo)"/>
+<g opacity=".34" stroke="#c866ff" stroke-width="1">
+ <path d="M66 158V85H139M501 85H574V158M66 452V525H139M501 525H574V452"/>
+ <path d="M320 58V76M320 534V552M38 305H56M584 305H602" />
+ <ellipse cx="320" cy="305" rx="247" ry="224" stroke-dasharray="2 13" transform="rotate(-17 320 305)"/>
+</g>
+<!-- The two opposing folded bands share a diagonal aperture, not a closed ring. -->
+<g stroke-linejoin="round">
+ <path d="M119 234 286 90 481 139 526 234 393 218 290 174 205 247 214 330 155 381 105 297Z" fill="url(#violet)" stroke="#d3a2f5" stroke-width="1.5"/>
+ <path d="M119 234 286 90 290 174 205 247 214 330 155 381 105 297Z" fill="#c866ff" fill-opacity=".12" stroke="#edcfff" stroke-opacity=".35"/>
+ <path d="M286 90 481 139 526 234 393 218 290 174Z" fill="#090910" fill-opacity=".28" stroke="#f4daff" stroke-opacity=".55"/>
+ <path d="M205 247 290 174 393 218 341 261 301 242 252 288 255 347 214 330Z" fill="url(#dark)" stroke="#c866ff" stroke-opacity=".6"/>
+ <path d="M521 376 354 520 159 471 114 376 247 392 350 436 435 363 426 280 485 229 535 313Z" fill="url(#green)" stroke="#c8ff95" stroke-width="1.5"/>
+ <path d="M521 376 354 520 350 436 435 363 426 280 485 229 535 313Z" fill="#80ff00" fill-opacity=".1" stroke="#ebffce" stroke-opacity=".5"/>
+ <path d="M354 520 159 471 114 376 247 392 350 436Z" fill="#090910" fill-opacity=".25" stroke="#d9ffa5" stroke-opacity=".6"/>
+ <path d="M435 363 350 436 247 392 299 349 339 368 388 322 385 263 426 280Z" fill="url(#dark)" stroke="#80ff00" stroke-opacity=".55"/>
+ <path d="M155 381 214 330M485 229 426 280M290 174 393 218M350 436 247 392" stroke="#fcfaff" stroke-opacity=".8" stroke-width="2"/>
+ <path d="M123 241 287 98 477 146M517 370 353 512 163 464" stroke="#fcfaff" stroke-opacity=".43" stroke-width="2"/>
+</g>
+<g stroke="#fcfaff" opacity=".8"><path d="M320 294v22M309 305h22" stroke-width="1"/><circle cx="320" cy="305" r="20" stroke-opacity=".2"/></g>
+<g fill="#80ff00"><circle cx="574" cy="158" r="3"/><circle cx="66" cy="452" r="3"/></g>
+<g fill="#c866ff"><circle cx="66" cy="158" r="3"/><circle cx="574" cy="452" r="3"/></g>
+</svg>

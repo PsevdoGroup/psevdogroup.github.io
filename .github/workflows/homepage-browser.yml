@@ -8,6 +8,21 @@ on:
       - 'en/about/index.html'
       - 'future-type.css'
       - 'future-home.css'
+      - 'beyond-digital.css'
+      - 'beyond-shell.css'
+      - 'assets/pg-aperture-display.ttf'
+      - 'tools/build-pg-display.cjs'
+      - 'beyond-optics.js'
+      - 'beyond-aperture.svg'
+      - 'mods/index.html'
+      - 'en/mods/index.html'
+      - 'apps/index.html'
+      - 'en/apps/index.html'
+      - 'news/index.html'
+      - 'en/news/index.html'
+      - 'neposeda/index.html'
+      - 'neposeda/en/index.html'
+      - 'catalog-tabs.js'
       - 'chapter-motion.js'
       - 'digital-future.css'
       - 'spatial-motion.js'
@@ -39,6 +54,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tools/build-pg-display.cjs && git diff --exit-code -- assets/pg-aperture-display.ttf
       - run: node tests/homepage-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()

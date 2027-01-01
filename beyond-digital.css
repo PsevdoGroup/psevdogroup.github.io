@@ -1,0 +1,412 @@
+/* Beyond Digital / concept 01 — home only. Original site remains functional. */
+.digital-future.home-page {
+ --bd-ease:cubic-bezier(.22,1,.36,1);
+ --bd-line:#c866ff45;
+ --bd-space:clamp(28px,5vw,76px);
+ --bd-paper:#fcfaff;
+ --bd-energy:#80ff00;
+ --bd-violet:#c866ff;
+}
+.digital-future.home-page .future-hero{
+ min-height:clamp(410px,44vw,610px);
+ grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+ gap:clamp(10px,2.4vw,36px);
+ padding-block:clamp(32px,5vw,74px);
+ border-block-end:1px solid var(--bd-line);
+}
+.digital-future.home-page .hero-kicker{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:clamp(18px,3vw,34px);
+ color:#e4c9f8;font:600 .72rem/1.5 ui-monospace,Consolas,monospace;
+ letter-spacing:.12em;text-transform:uppercase;
+}
+.digital-future.home-page .hero-kicker::before{
+ content:"";width:28px;height:7px;flex:none;
+ background:var(--bd-energy);clip-path:polygon(0 0,100% 0,78% 100%,0 100%);
+}
+.digital-future.home-page .wordmark{
+ font-weight:900;letter-spacing:-.085em;line-height:.96;
+}
+.digital-future.home-page .wordmark span:first-child{
+ color:var(--bd-paper);background:none;-webkit-text-fill-color:currentColor;
+}
+.digital-future.home-page .wordmark span:last-child{
+ color:var(--bd-energy);background:none;-webkit-text-fill-color:currentColor;
+ padding-left:.18em;
+}
+.digital-future.home-page .hero-copy>p{max-width:31ch;margin-top:8px}
+.digital-future.home-page .hero-copy .explore-link{
+ border-bottom:1px solid #80ff0066;padding-bottom:8px;
+}
+.digital-future.home-page .brand-stage{
+ aspect-ratio:1.04;max-height:550px;isolation:isolate;
+}
+.digital-future.home-page .brand-stage .bd-aperture{
+ position:absolute;inset:1% 0 1%;z-index:1;pointer-events:none;
+ background:url("/beyond-aperture.svg") center/contain no-repeat;
+ transform:translate(var(--dx,0px),var(--dy,0px));
+ transition:transform .65s var(--bd-ease);
+}
+.digital-future.home-page .brand-stage .spatial-canvas{z-index:0;opacity:.72}
+.digital-future.home-page .brand-stage>img{
+ position:absolute;right:4%;bottom:4%;width:clamp(52px,11%,92px);
+ max-width:20%;transform:none;z-index:2;filter:none;
+}
+.digital-future.home-page .brand-stage::after{
+ content:"PG / 01";position:absolute;left:5%;bottom:5%;
+ color:#dfd3ed;letter-spacing:.14em;font:500 .66rem/1.2 ui-monospace,Consolas,monospace;
+}
+.digital-future.home-page .chapter-nav{
+ border-radius:0;border-inline:0;margin-block:20px var(--bd-space);
+ background:#101019f2;box-shadow:none;
+}
+.digital-future.home-page .chapter-nav a,.digital-future.home-page .chapter-cursor{border-radius:4px}
+.digital-future.home-page #projects>.section-heading h2{
+ font-size:clamp(2.4rem,5vw,4.6rem);font-weight:850;letter-spacing:-.065em;
+}
+.digital-future.home-page #projects>.section-heading::after{
+ height:3px;max-width:90px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%);
+ background:linear-gradient(90deg,#80ff00,#c866ff);opacity:1;
+}
+.digital-future.home-page .product-stage{gap:var(--bd-space)}
+.digital-future.home-page .product-stage::before{display:none}
+.digital-future.home-page .product-panel.world-panel{
+ border-radius:4px;border:0;border-block:1px solid #c866ff50;
+ box-shadow:none;
+}
+.digital-future.home-page .forest-panel.world-panel{
+ grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+ background:#14101c;
+}
+.digital-future.home-page .app-panel.world-panel{
+ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+ background:#12231b;border-block-color:#80ff0050;
+}
+.digital-future.home-page .world-panel .panel-content{
+ padding-block:clamp(28px,4vw,58px);
+}
+.digital-future.home-page .world-panel .panel-meta{
+ font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em;
+}
+.digital-future.home-page .world-panel .bd-index{
+ display:flex;align-items:center;gap:9px;color:#d8b8ff;
+ font:600 .7rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.13em;
+ margin:0 0 18px;
+}
+.digital-future.home-page .app-panel .bd-index{color:#d5ffb2}
+.digital-future.home-page .world-panel .bd-index::after{
+ content:"";height:1px;width:42px;background:currentColor;opacity:.6;
+}
+.digital-future.home-page .world-panel .panel-content .button{
+ border-radius:4px;transition:background .2s,border-color .2s;
+}
+.digital-future.home-page .world-panel .panel-content .primary{
+ border-radius:4px 4px 15px 4px;
+}
+.digital-future.home-page .secondary-zone{padding-top:32px;border-top:1px solid var(--bd-line)}
+.digital-future.home-page .signal-link{
+ border-radius:4px;background:#1a1524;
+}
+.digital-future.home-page .signal-link.news-signal{background:#17221a}
+.digital-future.home-page footer{border-top:1px solid var(--bd-line)}
+@media(min-width:1001px){
+ .digital-future.home-page .app-panel.world-panel{width:93%;justify-self:end}
+}
+@media(min-width:721px) and (max-width:1000px){
+ .digital-future.home-page .forest-panel.world-panel,
+ .digital-future.home-page .app-panel.world-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .digital-future.home-page .future-hero{
+  grid-template-columns:minmax(0,1fr);min-height:0;
+  gap:20px;padding-block:18px 26px;
+ }
+ .digital-future.home-page .future-hero .hero-copy{grid-row:1}
+ .digital-future.home-page .future-hero .brand-stage{
+  grid-row:2;max-height:260px;aspect-ratio:1.35;
+ }
+ .digital-future.home-page .hero-kicker{margin-bottom:16px;font-size:.66rem}
+ .digital-future.home-page .wordmark{letter-spacing:-.065em;line-height:1.06}
+ .digital-future.home-page .wordmark span:last-child{padding-left:0}
+ .digital-future.home-page .brand-stage>img{width:54px}
+ .digital-future.home-page .chapter-nav{margin-block:14px 28px}
+ .digital-future.home-page .forest-panel.world-panel,
+ .digital-future.home-page .app-panel.world-panel{grid-template-columns:minmax(0,1fr);min-height:0}
+ .digital-future.home-page .world-panel .panel-content{padding-block:24px}
+ .digital-future.home-page .world-panel .bd-index{margin-bottom:12px}
+ .digital-future.home-page .product-stage{gap:28px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .brand-stage .bd-aperture{
+  animation:bd-aperture-enter .85s var(--bd-ease) backwards;
+ }
+ .digital-future.home-page .hero-kicker{animation:bd-label-enter .55s var(--bd-ease) backwards}
+ @keyframes bd-aperture-enter{from{opacity:.35;scale:.92;rotate:-5deg}to{opacity:1;scale:1;rotate:0deg}}
+ @keyframes bd-label-enter{from{opacity:.4;translate:0 8px}to{opacity:1;translate:0 0}}
+ .digital-future.home-page .hero-copy:focus-within .hero-kicker{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .digital-future.home-page .brand-stage .bd-aperture{transform:none;transition:none;animation:none}
+ .digital-future.home-page .hero-kicker{animation:none}
+}
+
+/* Concept 02: custom vector display lettering, folded motion, and lab motifs.
+   The original H1 text remains in the DOM for assistive tech, selection and SEO. */
+@media screen and (forced-colors:none){
+ .digital-future.home-page .hero-copy .wordmark{
+  display:flex;flex-direction:column;align-items:flex-start;gap:.12em;
+  font-size:clamp(2.6rem,20.5cqi,8rem);line-height:1;
+ }
+ .digital-future.home-page .hero-copy .wordmark span{
+  display:block;position:relative;white-space:nowrap;min-width:0;
+  color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;
+  background-repeat:no-repeat;background-position:left center;background-size:contain;
+  margin:0;padding:0;letter-spacing:-.08em;
+ }
+ .digital-future.home-page .hero-copy .wordmark span:first-child{
+  width:min(100%,4.22em);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20453%20100%22%3E%3Cg%20fill%3D%22%23FCFAFF%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20transform%3D%22translate(0%200)%22%20d%3D%22M0%20100V0H50L68%2018V47L50%2065H17V100ZM17%2017V48H43L51%2040V25L43%2017Z%22%2F%3E%3Cpath%20transform%3D%22translate(77%200)%22%20d%3D%22M0%2018L18%200H68V17H25L17%2025V34L25%2042H50L68%2060V82L50%20100H0V83H43L51%2075V67L43%2059H18L0%2041Z%22%2F%3E%3Cpath%20transform%3D%22translate(154%200)%22%20d%3D%22M0%200H68L58%2017H17V41H57V58H17V83H68L58%20100H0Z%22%2F%3E%3Cpath%20transform%3D%22translate(231%200)%22%20d%3D%22M0%200H18L34%2073L50%200H68L44%20100H24Z%22%2F%3E%3Cpath%20transform%3D%22translate(308%200)%22%20d%3D%22M0%200H46L68%2022V78L46%20100H0ZM17%2017V83H39L51%2071V29L39%2017Z%22%2F%3E%3Cpath%20transform%3D%22translate(385%200)%22%20d%3D%22M0%2018L18%200H50L68%2018V82L50%20100H18L0%2082ZM17%2025V75L25%2083H43L51%2075V25L43%2017H25Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ }
+ .digital-future.home-page .hero-copy .wordmark span:last-child{
+  width:min(100%,3.5em);margin-left:.18em;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20376%20100%22%3E%3Cg%20fill%3D%22%2380FF00%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20transform%3D%22translate(0%200)%22%20d%3D%22M0%2018L18%200H68V17H25L17%2025V75L25%2083H51V59H35V42H68V100H18L0%2082Z%22%2F%3E%3Cpath%20transform%3D%22translate(77%200)%22%20d%3D%22M0%200H50L68%2018V46L52%2062L68%20100H49L34%2065H17V100H0ZM17%2017V48H43L51%2040V25L43%2017Z%22%2F%3E%3Cpath%20transform%3D%22translate(154%200)%22%20d%3D%22M0%2018L18%200H50L68%2018V82L50%20100H18L0%2082ZM17%2025V75L25%2083H43L51%2075V25L43%2017H25Z%22%2F%3E%3Cpath%20transform%3D%22translate(231%200)%22%20d%3D%22M0%200H17V75L25%2083H43L51%2075V0H68V82L50%20100H18L0%2082Z%22%2F%3E%3Cpath%20transform%3D%22translate(308%200)%22%20d%3D%22M0%20100V0H50L68%2018V47L50%2065H17V100ZM17%2017V48H43L51%2040V25L43%2017Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ }
+ @media(max-width:720px){
+  .digital-future.home-page .hero-copy .wordmark{
+   flex-direction:row;align-items:center;gap:.18em;
+   font-size:clamp(1.7rem,11.25cqi,3.8rem);line-height:1;
+  }
+  .digital-future.home-page .hero-copy .wordmark span:last-child{margin-left:0}
+ }
+}
+@media print,(forced-colors:active){
+ .digital-future.home-page .hero-copy .wordmark span{
+  background:none;color:CanvasText;-webkit-text-fill-color:currentColor;
+ }
+}
+/* Layered motion: two counter-moving folds with a shared aperture. */
+.digital-future.home-page .brand-stage .bd-aperture{
+ background:none;transform:none;transition:none;
+}
+.digital-future.home-page .brand-stage .bd-fold-svg{
+ position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+}
+.digital-future.home-page .brand-stage.spatial-ready .bd-fold-svg{visibility:visible}
+.digital-future.home-page .brand-stage .bd-fold-upper,
+.digital-future.home-page .brand-stage .bd-fold-lower{
+ transform-box:view-box;transform-origin:center;
+}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .brand-stage .bd-fold-upper{
+  transform:translate(calc(var(--dx,0px) * .85),calc(var(--dy,0px) * .85));
+  transition:transform .65s var(--bd-ease);
+  animation:bd-upper-assemble .95s var(--bd-ease) backwards;
+ }
+ .digital-future.home-page .brand-stage .bd-fold-lower{
+  transform:translate(calc(var(--dx,0px) * -.65),calc(var(--dy,0px) * -.65));
+  transition:transform .65s var(--bd-ease);
+  animation:bd-lower-assemble 1s .09s var(--bd-ease) backwards;
+ }
+ .digital-future.home-page .brand-stage .bd-energy-seam{
+  stroke-dasharray:1000;animation:bd-seam 1.2s .3s var(--bd-ease) backwards;
+ }
+ @keyframes bd-upper-assemble{from{translate:-24px -32px;opacity:.4}to{translate:0 0;opacity:1}}
+ @keyframes bd-lower-assemble{from{translate:24px 32px;opacity:.4}to{translate:0 0;opacity:1}}
+ @keyframes bd-seam{from{stroke-dashoffset:1000;opacity:0}to{stroke-dashoffset:0;opacity:.66}}
+}
+/* Development entries are distinct editorial rows rather than a pair of identical cards. */
+.digital-future.home-page .development-strip{grid-template-columns:minmax(0,1fr);gap:0}
+.digital-future.home-page .development-strip .signal-link{
+ grid-template-columns:52px minmax(0,1fr) 36px;
+ border:0;border-bottom:1px solid #c866ff45;border-radius:0;
+ background:transparent;min-height:96px;
+ padding-inline:clamp(8px,1.2vw,16px);
+ box-shadow:none;
+}
+.digital-future.home-page .development-strip .signal-link:first-child{border-top:1px solid #c866ff45}
+.digital-future.home-page .development-strip .signal-link>div{grid-column:2}
+.digital-future.home-page .development-strip .signal-link .signal-icon{grid-column:3}
+.digital-future.home-page .bd-lab-art{
+ display:block;grid-column:1;grid-row:1;width:52px;height:52px;
+ color:#80ff00;pointer-events:none;
+}
+.digital-future.home-page .bd-inventory-art{color:#c866ff}
+.digital-future.home-page .development-strip .signal-link:focus-visible{
+ outline:2px solid #fcfaff;outline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine){
+ .digital-future.home-page .development-strip .signal-link:hover{background:#ffffff08}
+}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .bd-lab-art .bd-art-motion{transition:transform .55s var(--bd-ease);transform-box:fill-box;transform-origin:center}
+ .digital-future.home-page .signal-link:hover .bd-navigator-art .bd-art-motion,
+ .digital-future.home-page .signal-link:focus-visible .bd-navigator-art .bd-art-motion{transform:rotate(22deg)}
+ .digital-future.home-page .signal-link:hover .bd-inventory-art .bd-art-motion,
+ .digital-future.home-page .signal-link:focus-visible .bd-inventory-art .bd-art-motion{transform:scale(1.12)}
+}
+@media(max-width:480px){
+ .digital-future.home-page .development-strip .signal-link{grid-template-columns:38px minmax(0,1fr) 32px;gap:8px;min-height:94px}
+ .digital-future.home-page .bd-lab-art{width:38px;height:38px}
+}
+
+/* Concept 03 — expressive product stories and a closing signature.
+   Decoration is separate from semantic content and native navigation. */
+.digital-future.home-page .bd-story{
+ display:flex;flex-wrap:wrap;gap:7px 12px;list-style:none;padding:0;
+ margin:0 0 24px;color:#ddd5e7;font-size:.79rem;line-height:1.55;
+}
+.digital-future.home-page .bd-story li{display:flex;align-items:center;gap:7px;min-width:0}
+.digital-future.home-page .bd-story li::before{
+ content:"";width:6px;height:6px;flex:none;background:#80ff00;
+ clip-path:polygon(0 0,100% 0,100% 45%,45% 100%,0 100%);
+}
+.digital-future.home-page .app-panel .bd-story li::before{background:#c9f49c}
+.digital-future.home-page .forest-panel.world-panel{
+ background:linear-gradient(115deg,#171020 0%,#14101c 45%,#1a1928 100%);
+}
+.digital-future.home-page .forest-panel .world-landscape::after{
+ background:linear-gradient(90deg,#14101c 0%,#14101c33 18%,transparent 40%),linear-gradient(0deg,#090910a0,transparent 35%);
+}
+.digital-future.home-page .world-panel .bd-art-band{
+ position:absolute;bottom:0;left:0;right:0;z-index:2;
+ display:flex;align-items:center;gap:12px;padding:12px 16px;
+ background:linear-gradient(90deg,#090910e8,#090910a8);
+ border-top:1px solid #fcfaff2a;pointer-events:none;
+ color:#fcfaff;font:500 .68rem/1.35 ui-monospace,Consolas,monospace;
+ letter-spacing:.05em;
+}
+.digital-future.home-page .bd-art-band span:last-child{margin-left:auto;text-align:right}
+.digital-future.home-page .bd-art-band .bd-band-mark{
+ display:block;width:28px;height:12px;flex:none;
+ background:linear-gradient(145deg,#80ff00 0 40%,transparent 41% 58%,#c866ff 59% 100%);
+ clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
+}
+.digital-future.home-page .app-panel .bd-art-band{background:linear-gradient(90deg,#10251be8,#10251ba8)}
+.digital-future.home-page .world-panel .bd-diagram{
+ position:absolute;pointer-events:none;z-index:1;inset:0;width:100%;height:100%;
+}
+.digital-future.home-page .world-panel .bd-diagram .bd-flow{
+ fill:none;stroke:#80ff00;stroke-width:2;stroke-linecap:round;
+ stroke-dasharray:12 988;opacity:.92;
+}
+.digital-future.home-page .app-panel .bd-diagram .bd-flow{stroke:#d9ffbd}
+.digital-future.home-page .world-panel .bd-diagram .bd-scan{
+ transform-box:fill-box;transform-origin:center;
+}
+.digital-future.home-page .bd-chapter-divider{
+ display:grid;grid-template-columns:18px minmax(0,1fr) 18px;align-items:center;
+ gap:12px;margin:clamp(28px,5vw,65px) 0 0;pointer-events:none;
+}
+.digital-future.home-page .bd-chapter-divider::before,
+.digital-future.home-page .bd-chapter-divider::after{
+ content:"";width:18px;height:10px;background:#80ff00;
+ clip-path:polygon(0 0,100% 0,78% 100%,0 100%);
+}
+.digital-future.home-page .bd-chapter-divider::after{
+ background:#c866ff;transform:rotate(180deg)
+}
+.digital-future.home-page .bd-chapter-divider>span{
+ position:relative;height:1px;background:linear-gradient(90deg,#80ff0070,#fcfaff20,#c866ff80);
+}
+.digital-future.home-page .bd-chapter-divider>span::after{
+ content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;
+ background:#fcfaff;transform:rotate(45deg);
+}
+.digital-future.home-page .secondary-zone{margin-top:24px;padding-top:12px;border-top:0}
+.digital-future.home-page .news-signal{border:0;border-block:1px solid #80ff0040;background:linear-gradient(120deg,#80ff000b,transparent)}
+@media(max-width:720px){
+ .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#14101c99,transparent 38%)}
+ .digital-future.home-page .world-panel .bd-art-band{padding:9px 12px;gap:8px;font-size:.6rem}
+ .digital-future.home-page .bd-art-band .bd-band-mark{width:18px;height:8px}
+ .digital-future.home-page .bd-story{margin-bottom:18px;gap:6px 12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .world-panel.revealed .bd-diagram .bd-flow{
+  animation:bd-route-travel 2s .18s var(--bd-ease) backwards;
+ }
+ .digital-future.home-page .world-panel.revealed .bd-art-band{
+  animation:bd-band-enter .65s .15s var(--bd-ease) backwards;
+ }
+ .digital-future.home-page .bd-backtop span{transition:background .2s,color .2s,transform .3s var(--bd-ease)}
+ .digital-future.home-page .bd-backtop:hover span{transform:translateY(-3px)}
+ @media(hover:hover) and (pointer:fine){
+  .digital-future.home-page .world-panel:hover .bd-diagram .bd-flow{animation:bd-route-travel 2s var(--bd-ease)}
+ }
+ @keyframes bd-route-travel{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+ @keyframes bd-band-enter{from{opacity:.3;translate:0 6px}to{opacity:1;translate:0 0}}
+ .digital-future.home-page .world-panel:focus-within .bd-art-band,
+ .digital-future.home-page .world-panel:focus-within .bd-diagram .bd-flow{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .digital-future.home-page .bd-backtop span{transform:none;transition:none}
+}
+
+/* Concept 04: avoid WebKit's absolute grid-child positioning ambiguity.
+   Artwork captions share the visual grid cell and align to its lower edge. */
+.digital-future.home-page .world-panel .panel-visual{
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+}
+.digital-future.home-page .world-panel .panel-visual .bd-art-band{
+ position:relative;inset:auto;grid-area:1/1;align-self:end;justify-self:stretch;
+ width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+}
+.digital-future.home-page .world-panel .bd-art-band span{min-width:0;overflow-wrap:anywhere}
+.digital-future.home-page .app-panel.world-panel .panel-visual>img{grid-area:1/1}
+.digital-future.home-page .world-panel .panel-visual>.bd-diagram,
+.digital-future.home-page .forest-panel .panel-visual>.world-landscape{grid-area:1/1}
+@media(max-width:360px){
+ .digital-future.home-page .world-panel .bd-art-band{gap:5px;padding-inline:8px;letter-spacing:0}
+}
+
+/* Concept 05: GPU light field is a non-essential, transparent overlay.
+   The existing SVG and orbit canvas remain the base artwork. */
+.digital-future.home-page .brand-stage .bd-optics-canvas{
+ position:absolute;inset:0;width:100%;height:100%;z-index:2;
+ display:block;pointer-events:none;opacity:0;visibility:hidden;
+ mix-blend-mode:screen;
+}
+.digital-future.home-page .brand-stage .bd-optics-canvas[data-optics="ready"]{
+ opacity:.85;visibility:visible;
+}
+.digital-future.home-page .brand-stage>img{z-index:3}
+@media(prefers-reduced-motion:reduce){
+ .digital-future.home-page .brand-stage .bd-optics-canvas{display:none!important}
+}
+/* Two-stage kinetic lettering without introducing hidden semantic content. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .digital-future.home-page .hero-copy .wordmark span{
+  animation:bd-type-cut .82s cubic-bezier(.22,1,.36,1) backwards;
+ }
+ .digital-future.home-page .hero-copy .wordmark span:last-child{animation-delay:.11s}
+ .digital-future.home-page .hero-copy:focus-within .wordmark span{animation:none}
+ @keyframes bd-type-cut{
+  from{clip-path:polygon(0 0,0 0,0 100%,0 100%);opacity:.5;translate:0 6px}
+  to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1;translate:0 0}
+ }
+}
+
+/* Concept 06 — visual review of actual Chromium captures.
+   The original mark remains in the header; the hero is a single composition. */
+.digital-future.home-page .brand-stage>img{display:none}
+@media(max-width:420px) and (forced-colors:none){
+ .digital-future.home-page .hero-copy .wordmark{
+  flex-direction:column;align-items:flex-start;gap:.12em;
+  font-size:clamp(2.3rem,15.2vw,3.8rem);
+ }
+ .digital-future.home-page .hero-copy .wordmark span:last-child{margin-left:.18em}
+}
+@media(max-width:420px){
+ .digital-future.home-page .future-hero .brand-stage{max-height:230px}
+ .digital-future.home-page .hero-copy>p{max-width:28ch}
+}
+
+/* Align the editorial headline with the catalogue display face. */
+.digital-future.home-page #projects>.section-heading h2{
+ font-family:"PG Aperture Display",system-ui,sans-serif;font-weight:500;
+ font-synthesis:none;text-transform:uppercase;letter-spacing:0;
+ font-size:clamp(2rem,4.4vw,4rem);line-height:1.2;
+}
+@media(forced-colors:active){
+ .digital-future.home-page .hero-copy .wordmark span{
+  background-image:none;color:CanvasText;-webkit-text-fill-color:CanvasText;
+ }
+ .digital-future.home-page .brand-stage .bd-optics-canvas{display:none!important}
+}
