@@ -35,7 +35,7 @@ const server=http.createServer(async(req,res)=>{
      const range=document.createRange();range.selectNodeContents(word);
      const a=word.getBoundingClientRect(),b=range.getBoundingClientRect();
      const panels=[...document.querySelectorAll('.world-panel')].map(p=>{const r=p.getBoundingClientRect();return [...p.querySelectorAll('.panel-content h3,.panel-content .button')].every(e=>{const q=e.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})});
-     return {viewport:root.clientWidth,scroll:root.scrollWidth,titleFits:b.left>=a.left-2&&b.right<=a.right+2,panels,active:document.querySelectorAll('.chapter-nav [aria-current=location]').length,canvasHidden:getComputedStyle(document.querySelector('.spatial-canvas')).display==='none'};
+     const icon=document.querySelector('.app-panel .panel-visual img').getBoundingClientRect();const art=document.querySelector('.app-panel .panel-visual').getBoundingClientRect();const nav=[...document.querySelectorAll('.site-nav a')].map(e=>e.getBoundingClientRect());const arrows=[...document.querySelectorAll('.signal-link')].map(e=>{const a=e.querySelector('.signal-icon').getBoundingClientRect(),t=e.querySelector('div').getBoundingClientRect();return a.left>=t.right-1&&Math.abs((a.top+a.bottom-t.top-t.bottom)/2)<3});return {iconRatio:icon.width/art.width,menuOneRow:nav.every(r=>Math.abs(r.top-nav[0].top)<2),arrows,viewport:root.clientWidth,scroll:root.scrollWidth,titleFits:b.left>=a.left-2&&b.right<=a.right+2,panels,active:document.querySelectorAll('.chapter-nav [aria-current=location]').length,canvasHidden:getComputedStyle(document.querySelector('.spatial-canvas')).display==='none'};
     });
     const label=lang+' '+width;
     if([320,721,1440].includes(width))await page.screenshot({path:'browser-check-output/'+lang+'-'+width+'.png',fullPage:true});
@@ -45,6 +45,9 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(layout.active,1,label+' unique active chapter');checks++;
     assert.ok(layout.canvasHidden,label+' reduced-motion canvas');checks++;
     assert.deepEqual(errors,[],label+' runtime/resource errors');checks++;
+    assert.ok(layout.iconRatio>=.24&&layout.iconRatio<=.46,label+' app icon ratio '+layout.iconRatio);checks++;
+    assert.ok(layout.arrows.every(Boolean),label+' detached arrow');checks++;
+    if(width>=721&&width<=1149){assert.ok(layout.menuOneRow,label+' wrapped navigation');checks++;}
     await page.close();
    }
    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
