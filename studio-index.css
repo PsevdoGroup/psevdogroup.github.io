@@ -603,3 +603,49 @@ main{flex:1;padding:clamp(24px,4.2vw,64px) var(--gutter) 0}
  .ix-home .ix-ride-control small{color:CanvasText}
  .ix-home .ix-ride-control input{accent-color:Highlight}
 }
+
+/* Index 13 — the app's visual identity is an illustrated journey, not
+   a mockup of its interface. Each route node describes a real feature. */
+.ix-home .ix-app .ix-app-art::before{opacity:.42}
+.ix-home .ix-app .ix-app-route{
+ position:absolute;inset:0;width:100%;height:100%;
+ overflow:visible;pointer-events:none;z-index:0
+}
+.ix-home .ix-app .ix-app-art img{
+ position:relative;z-index:1;width:clamp(92px,15vw,220px);max-width:45%;
+ filter:drop-shadow(0 16px 22px #193e3430)
+}
+.ix-home .ix-app [data-route-art]{opacity:.64}
+.ix-home .ix-app[data-route-active="discover"] [data-route-art="discover"],
+.ix-home .ix-app[data-route-active="save"] [data-route-art="save"],
+.ix-home .ix-app[data-route-active="plan"] [data-route-art="plan"]{opacity:1}
+.ix-home .ix-route-control{margin:18px 0 6px;max-width:42ch}
+.ix-home .ix-route-buttons{display:flex;flex-wrap:wrap;gap:0 12px;border-bottom:1px solid #36534344}
+.ix-home .ix-route-buttons button{
+ min-height:44px;background:transparent;color:#365343;border:0;border-bottom:2px solid transparent;
+ padding:6px 0;cursor:pointer;font-size:clamp(.83rem,1.15vw,1.02rem);font-weight:550
+}
+.ix-home .ix-route-buttons button[aria-pressed="true"]{border-bottom-color:#365343;color:#152019}
+.ix-home .ix-route-buttons button:hover{text-decoration:underline;text-underline-offset:4px}
+.ix-home .ix-route-details{min-height:4.6em;padding-top:10px}
+.ix-home .ix-app .ix-panel-copy .ix-route-details p{margin:0;font-size:.88rem;line-height:1.55;color:#365343}
+.ix-home .ix-route-control+.ix-actions{margin-top:12px}
+@media(min-width:761px) and (max-width:1100px){
+ .ix-home .ix-app .ix-visual-composition{min-height:460px}
+}
+@media(max-width:760px){
+ .ix-home .ix-app .ix-app-art img{width:clamp(80px,26vw,158px)}
+ .ix-home .ix-route-details{min-height:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ix-home .ix-app [data-route-art]{transition:opacity .35s var(--ease)}
+ .ix-home .ix-app[data-route-active="discover"] [data-route-art="discover"] circle,
+ .ix-home .ix-app[data-route-active="save"] [data-route-art="save"] circle,
+ .ix-home .ix-app[data-route-active="plan"] [data-route-art="plan"] circle{animation:ix-route-node .48s var(--ease) both;transform-box:fill-box;transform-origin:center}
+ @keyframes ix-route-node{from{transform:scale(.88)}to{transform:scale(1)}}
+}
+@media(forced-colors:active){
+ .ix-home .ix-route-buttons{border-color:CanvasText}
+ .ix-home .ix-route-buttons button,.ix-home .ix-app .ix-panel-copy .ix-route-details p{color:CanvasText}
+ .ix-home .ix-route-buttons button[aria-pressed="true"]{border-bottom-color:Highlight;color:CanvasText}
+}

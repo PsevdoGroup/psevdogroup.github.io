@@ -67,4 +67,19 @@
   };
   asset.src='/assets/index-freeride-interactive.svg';
  }
+ // A conceptual route through the app's documented features.
+ const app=document.getElementById('project-neposeda');
+ const route=app&&app.querySelector('[data-ix-route-control]');
+ if(route){
+  const buttons=[...route.querySelectorAll('[data-route-choice]')];
+  const details=[...route.querySelectorAll('[data-route-detail]')];
+  function choose(button){
+   const key=button.dataset.routeChoice;
+   app.dataset.routeActive=key;
+   for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+   for(const detail of details)detail.hidden=detail.dataset.routeDetail!==key;
+  }
+  for(const button of buttons)button.addEventListener('click',()=>choose(button));
+  if(buttons.length){choose(buttons[0]);route.hidden=false;}
+ }
 })();

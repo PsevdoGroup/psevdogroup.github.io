@@ -99,6 +99,19 @@ const server=http.createServer(async(req,res)=>{try{
     return {artLeft:ar.right<=sr.left+1,storyFirst:sr.bottom<=ar.top+1,fit:[ar,sr].every(r=>r.left>=er.left-1&&r.right<=er.right+1&&r.bottom<=er.bottom+1),icon:img.getAttribute('src')==='/neposeda/assets/icon.svg'&&img.complete&&img.naturalWidth>0};
    });
    assert.ok(appCover.fit&&appCover.icon&&(width>760?appCover.artLeft:appCover.storyFirst),label+' distinct app cover '+JSON.stringify(appCover));checks++;
+   const routeControl=page.locator('[data-ix-route-control]');
+   assert.ok(await routeControl.isVisible());checks++;
+   for(const step of ['discover','save','plan']){
+    const button=routeControl.locator('[data-route-choice="'+step+'"]');
+    await button.focus();await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#project-neposeda').getAttribute('data-route-active'),step);checks++;
+    assert.equal(await button.getAttribute('aria-pressed'),'true');checks++;
+    assert.equal(await routeControl.locator('[data-route-detail]:visible').count(),1);checks++;
+    assert.ok(await routeControl.locator('[data-route-detail="'+step+'"]').isVisible());checks++;
+    assert.ok(await page.locator('[data-route-art="'+step+'"]').isVisible());checks++;
+   }
+   await routeControl.locator('[data-route-choice="discover"]').click();
+
    assert.ok(await page.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#project-neposeda')),label+' language URLs preserve selected app before click');checks++;
 
    assert.ok(await page.locator('#ix-app-title').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1}));checks++;
@@ -122,7 +135,7 @@ const server=http.createServer(async(req,res)=>{try{
   assert.ok(await keys.locator('#project-freeride').isVisible());checks++;
   await keys.close();
   const fallback=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
-  await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;assert.ok(await fallback.locator('[data-ix-ride-control]').isHidden());checks++;assert.ok(await fallback.locator('[data-ix-ride-scene]').isHidden());checks++;
+  await fallback.goto(base+route);assert.equal(await fallback.locator('.ix-panel:visible').count(),2);checks++;assert.ok(await fallback.locator('[data-ix-ride-control]').isHidden());checks++;assert.ok(await fallback.locator('[data-ix-ride-scene]').isHidden());checks++;assert.ok(await fallback.locator('[data-ix-route-control]').isHidden());checks++;assert.ok(await fallback.locator('.ix-app-route').isVisible());checks++;
   await fallback.locator('[data-project="project-neposeda"]').click();assert.ok(fallback.url().endsWith('#project-neposeda'));checks++;await fallback.close();
   const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;await deep.locator('.ix-language a[hreflang="'+(lang==='ru'?'en':'ru')+'"]').click();
   await deep.waitForFunction(()=>location.hash==='#project-neposeda'&&document.querySelector('.ix-exhibition').dataset.active==='project-neposeda');
