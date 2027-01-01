@@ -155,6 +155,32 @@ const server=http.createServer(async(req,res)=>{
     await fallback.close();
    }
   }
+  // Ensure the introductory canvas does not keep drawing while the page is idle.
+  {
+   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+   await page.addInitScript(()=>{
+    window.__orbitDraws=0;
+    const original=CanvasRenderingContext2D.prototype.clearRect;
+    CanvasRenderingContext2D.prototype.clearRect=function(...args){
+     if(this.canvas.classList.contains('spatial-canvas'))window.__orbitDraws++;
+     return original.apply(this,args);
+    };
+   });
+   await page.goto('http://127.0.0.1:'+server.address().port+'/');
+   await page.waitForSelector('.brand-stage.spatial-ready');
+   assert.ok(await page.evaluate(()=>window.__orbitDraws>0),'orbital canvas drawn');checks++;
+   await page.waitForTimeout(5100);
+   const idle=await page.evaluate(()=>window.__orbitDraws);
+   await page.waitForTimeout(400);
+   assert.equal(await page.evaluate(()=>window.__orbitDraws),idle,'settled canvas must not draw indefinitely');checks++;
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.spatial-canvas')).display==='none');
+   const reduced=await page.evaluate(()=>window.__orbitDraws);
+   await page.evaluate(()=>window.scrollTo(0,200));
+   await page.waitForTimeout(200);
+   assert.equal(await page.evaluate(()=>window.__orbitDraws),reduced,'reduced motion stops canvas');checks++;
+   await page.close();
+  }
   console.log('Passed '+checks+' browser assertions in '+engine);
  }finally{if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
