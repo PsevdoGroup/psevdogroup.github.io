@@ -10,13 +10,16 @@ const chapters=links.map(link=>{
 }).filter(c=>c.section);
 if(!chapters.length)return;
 let frame=0,current=null;
+const written=new WeakMap();
+function write(el,key,value){let prev=written.get(el);if(!prev){prev=new Map();written.set(el,prev)}if(prev.get(key)!==value){el.style.setProperty(key,value);prev.set(key,value)}}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function update(){
  frame=0;
  const h=window.innerHeight||1;
- if(header)nav.parentElement.style.setProperty('--site-header-height',header.getBoundingClientRect().height+'px');
+ const headerHeight=header?header.getBoundingClientRect().height:0;
+ if(header)write(nav.parentElement,'--site-header-height',headerHeight+'px');
  const bounds=nav.getBoundingClientRect(),sticky=getComputedStyle(nav).position==='sticky';
- nav.parentElement.style.setProperty('--chapter-nav-height',bounds.height+'px');
+ write(nav.parentElement,'--chapter-nav-height',bounds.height+'px');
  const offset=Math.min(h*.45,Math.max(h*.24,sticky?bounds.bottom+28:0));
  const positions=chapters.map(c=>({c,r:c.section.getBoundingClientRect()}));
  const visible=positions.filter(p=>p.r.top<=offset&&p.r.bottom>offset);
@@ -37,13 +40,14 @@ function update(){
   current=active;
  }
  const r=active.link.getBoundingClientRect();
- nav.style.setProperty('--cursor-x',(r.left-bounds.left-nav.clientLeft)+'px');
- nav.style.setProperty('--cursor-y',(r.top-bounds.top-nav.clientTop)+'px');
- nav.style.setProperty('--cursor-width',r.width+'px');
- nav.style.setProperty('--cursor-height',r.height+'px');
+ write(nav,'--cursor-x',(r.left-bounds.left-nav.clientLeft)+'px');
+ write(nav,'--cursor-y',(r.top-bounds.top-nav.clientTop)+'px');
+ write(nav,'--cursor-width',r.width+'px');
+ write(nav,'--cursor-height',r.height+'px');
  const first=positions[0].r.top,last=Math.max(...positions.map(p=>p.r.bottom));
- nav.style.setProperty('--chapter-progress',clamp((offset-first)/Math.max(1,last-first-(h-offset)),0,1).toFixed(4));
- nav.setAttribute('data-ready','');
+ const progress=last<=h?1:clamp((offset-first)/Math.max(1,last-first-(h-offset)),0,1);
+ write(nav,'--chapter-progress',progress.toFixed(4));
+ if(!nav.hasAttribute('data-ready'))nav.setAttribute('data-ready','');
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(update)}
 window.addEventListener('scroll',schedule,{passive:true});

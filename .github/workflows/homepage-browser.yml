@@ -1,0 +1,39 @@
+name: Homepage browser checks
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'en/index.html'
+      - 'future-home.css'
+      - 'chapter-motion.js'
+      - 'digital-future.css'
+      - 'spatial-motion.js'
+      - 'ambient-space.js'
+      - 'digital-future.js'
+      - 'interactions.js'
+      - 'interactions.css'
+      - 'signature.css'
+      - '.github/workflows/homepage-browser.yml'
+      - 'tests/homepage-browser.cjs'
+  push:
+    branches: [digital-future-release-polish]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/homepage-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage-browser-screenshots
+          path: browser-check-output/
+          if-no-files-found: ignore
