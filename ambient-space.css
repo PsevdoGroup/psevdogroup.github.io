@@ -4,6 +4,7 @@
 .digital-future.home-page .site-atmosphere::before,.digital-future.home-page .site-atmosphere::after{content:"";position:absolute;inset:0;pointer-events:none}
 .digital-future.home-page .site-atmosphere::before{background:radial-gradient(ellipse 52% 64% at 82% 28%,#3b1b5466,transparent 100%),radial-gradient(ellipse 50% 56% at 94% 80%,#335b1840,transparent 100%);opacity:var(--violet-light,1)}
 .digital-future.home-page .site-atmosphere::after{background:radial-gradient(ellipse 56% 65% at 14% 46%,#20583d66,transparent 100%),radial-gradient(ellipse 40% 42% at 72% 95%,#37234d44,transparent 100%);opacity:var(--green-light,.12)}
+.digital-future.home-page .future-hero{isolation:auto}
 .digital-future.home-page .future-hero::before{background:none}
 .digital-future.home-page .future-hero{padding-bottom:clamp(28px,4vw,48px)}
 .digital-future.home-page .chapter-nav{background:#14111ef2}
@@ -16,28 +17,19 @@
 .digital-future.home-page .forest-panel.world-panel{border-color:#6b498164;background:linear-gradient(125deg,#1d1429,#121019 65%)}
 .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(90deg,#121019 0%,#12101955 12%,transparent 35%),linear-gradient(0deg,#12101988,transparent 35%)}
 .digital-future.home-page .app-panel.world-panel{border-color:#52794e80;background:linear-gradient(240deg,#17291e,#101b18 65%)}
-/* Open, lighter secondary composition: information rather than another row of boxes. */
-.digital-future.home-page .secondary-zone{position:relative;gap:clamp(24px,4vw,56px);padding-top:28px;border-top:1px solid #c866ff30}
-.digital-future.home-page .secondary-zone h2{margin-bottom:12px}
-.digital-future.home-page .development-strip{display:grid;grid-template-columns:1fr;gap:0}
-.digital-future.home-page .signal-link,.digital-future.home-page .signal-link.news-signal{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:16px;min-height:88px;padding:16px 0;border:0;border-bottom:1px solid #a48ab52c;border-radius:0;background:transparent;overflow:visible}
-.digital-future.home-page .signal-link.news-signal{min-height:88px;flex:0 1 auto}
-.digital-future.home-page .signal-link>div{min-width:0}
-.digital-future.home-page .signal-link .pointer-light{border-radius:8px;inset:2px -8px;z-index:-1}
-.digital-future.home-page .signal-link strong{font-size:clamp(1rem,1.4vw,1.22rem)}
-.digital-future.home-page .signal-link .signal-icon{justify-self:end}
-.digital-future.home-page .signal-link:focus-visible{outline-offset:4px}
-.digital-future.home-page .signal-link:hover{border-bottom-color:#c866ff80}
-.digital-future.home-page .news-signal:hover{border-bottom-color:#80ff0080}
-.digital-future.home-page .secondary-zone section{align-self:start;width:100%}
+/* Let the secondary area breathe while retaining its integrated click targets. */
+.digital-future.home-page .secondary-zone{position:relative;gap:clamp(24px,4vw,48px);padding-top:28px;border-top:1px solid #c866ff30}
+.digital-future.home-page .secondary-zone h2{margin-bottom:16px}
+.digital-future.home-page .signal-link{background:linear-gradient(145deg,#241633db,#15131ef5 85%);border-color:#5a3d6c80;box-shadow:0 10px 24px #00000014}
+.digital-future.home-page .signal-link.news-signal{background:linear-gradient(145deg,#1d2b18dd,#15131ef5 85%);border-color:#52664380}
+.digital-future.home-page .signal-link:hover{border-color:var(--purple)}
+.digital-future.home-page .signal-link.news-signal:hover{border-color:var(--accent)}
 .digital-future.home-page footer{background:transparent}
-@media(min-width:1001px){.digital-future.home-page .secondary-zone{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 @media(max-width:720px){
  .digital-future.home-page .site-atmosphere::before{background:radial-gradient(ellipse 88% 55% at 75% 16%,#3b1b5455,transparent 100%)}
  .digital-future.home-page .site-atmosphere::after{background:radial-gradient(ellipse 90% 60% at 12% 45%,#20583d55,transparent 100%)}
  .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#121019 0%,transparent 28%)}
  .digital-future.home-page .secondary-zone{padding-top:20px;gap:26px}
- .digital-future.home-page .signal-link,.digital-future.home-page .signal-link.news-signal{min-height:78px}
  .digital-future.home-page .product-stage{gap:24px}
 }
 @media(prefers-reduced-motion:reduce){
