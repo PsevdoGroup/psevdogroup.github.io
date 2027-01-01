@@ -225,6 +225,33 @@ const server=http.createServer(async(req,res)=>{try{
   await Promise.all([journal.waitForURL(base+route+'mods/',{waitUntil:'domcontentloaded'}),journal.locator('.ix-news-related a').first().click()]);
   assert.equal(journal.url(),base+route+'mods/');checks++;
   await journal.close();
+  // Follow real internal links through both product journeys, not just individual pages.
+  for(const width of [375,1440]){
+   const journey=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+   const go=async(locator,destination)=>{
+    await Promise.all([journey.waitForURL(base+destination,{waitUntil:'domcontentloaded'}),locator.click()]);
+    assert.equal(journey.url(),base+destination);checks++;
+   };
+   await journey.goto(base+route);
+   await go(journey.locator('#project-freeride .ix-primary'),route+'mods/#freeride');
+   await journey.locator('#freeride').waitFor({state:'visible'});checks++;
+   await journey.locator('#freeride .actions a[href="#freeride-features-title"]').click();
+   await journey.waitForURL(base+route+'mods/#freeride-features-title');checks++;
+   assert.ok(await journey.locator('.ix-next-step a[href^="https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/"]').count()===1);checks++;
+   await go(journey.locator('.ix-next-step a[href$="#support-freeride"]'),route+'about/#support-freeride');
+   await go(journey.locator('#support-freeride a[href$="mods/#freeride"]'),route+'mods/#freeride');
+   await go(journey.locator('.ix-location a').first(),route);
+   await journey.locator('[data-project="project-neposeda"]').click();
+   const appPath=lang==='ru'?'/neposeda/':'/neposeda/en/';
+   await go(journey.locator('#project-neposeda .ix-primary'),appPath);
+   assert.equal(await journey.locator('.ix-location a').count(),2);checks++;
+   assert.ok(await journey.locator('.hero .button.primary[href^="https://www.rustore.ru/"]').isVisible());checks++;
+   await go(journey.locator('.hero a[href$="#support-neposeda"]'),route+'about/#support-neposeda');
+   await go(journey.locator('#support-neposeda a[href="'+appPath+'"]'),appPath);
+   await go(journey.locator('.ix-location a').nth(1),route+'apps/#neposeda');
+   await journey.locator('#neposeda').waitFor({state:'visible'});checks++;
+   await journey.close();
+  }
   const keys=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await keys.goto(base+route);
   await keys.locator('[data-project="project-freeride"]').focus();
@@ -303,6 +330,11 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
     assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=16');checks++;
     assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=13');checks++;
+    const locationNav=await p.locator('.ix-location').evaluate(e=>{
+     const b=e.getBoundingClientRect();return {current:e.querySelectorAll('[aria-current="page"]').length,home:e.querySelector('a').getAttribute('href'),fit:[...e.children].every(n=>{const r=n.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1}),touch:[...e.querySelectorAll('a')].every(n=>n.getBoundingClientRect().height>=44)};
+    });
+    assert.ok(locationNav.current===1&&locationNav.home===route&&locationNav.fit&&locationNav.touch,dest+' location trail '+JSON.stringify(locationNav));checks++;
+
     const atmosphere=await p.evaluate(()=>{const s=getComputedStyle(document.body);return {background:s.backgroundColor,color:s.color,footer:getComputedStyle(document.querySelector('.ix-colophon')).borderTopLeftRadius}});
     assert.ok(atmosphere.background==='rgb(32, 27, 42)'&&atmosphere.color==='rgb(252, 250, 255)'&&atmosphere.footer!=='0px',dest+' dark editorial shell '+JSON.stringify(atmosphere));checks++;
 
