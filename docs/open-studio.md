@@ -16,3 +16,13 @@ New direction after owner feedback on Beyond Digital RC1. The studio can encompa
 - Added a native three-part contents index, softer masthead weight and stronger editorial hierarchy.
 - No new brand mark. Original logo and color order preserved.
 - New layout checks and visual review required. Inner pages still unchanged; this iteration focuses on home art direction before expanding.
+
+## Concept 03 — restart from the actual brand and content
+
+Owner feedback: no speculative statements about future directions; no recurring arrow decorations; no square project cards. Preserve original logo and lime/violet palette. Do not redesign the logo without approval.
+
+- Replaced the homepage stylesheet rather than layering another restyle. Compact masthead with only the existing positioning, an edge-to-edge forest scene, a distinct pale-green app section, two unboxed development presentations, and plain news typography.
+- All existing homepage anchor destinations retained. No invented future releases. Original logo asset, title metadata, and current project facts unchanged.
+- Removed arrow decorations from homepage controls. Inner page redesign remains a separate task.
+- Concept 02 CI failed due to a duplicate locator in the test after adding section navigation; corrected the locator and added checks for full-bleed sections, original logo, arrow-free links, and responsive bounds.
+- New CI and visual review required. No deployment.
