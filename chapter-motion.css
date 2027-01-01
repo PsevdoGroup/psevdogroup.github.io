@@ -32,11 +32,16 @@
 @media(prefers-reduced-motion:no-preference){
  .digital-future.home-page .chapter-nav[data-ready] .chapter-cursor{transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1)}
  .digital-future.home-page .panel-content .button span{transition:transform .22s cubic-bezier(.22,1,.36,1)}
- .digital-future.home-page .product-panel.revealed .panel-content>*{animation:chapter-text-in .58s cubic-bezier(.22,1,.36,1) backwards}
+ .digital-future.home-page .product-panel.revealed{animation:none}
+ .digital-future.home-page .product-panel.forest-panel.revealed::before{animation:chapter-image-in .72s cubic-bezier(.22,1,.36,1)}
+ .digital-future.home-page .app-panel.revealed .panel-visual{animation:chapter-art-in .72s cubic-bezier(.22,1,.36,1) backwards}
+ .digital-future.home-page .product-panel.revealed .panel-content>*{animation:chapter-text-in .5s cubic-bezier(.22,1,.36,1) backwards}
+ @keyframes chapter-image-in{from{clip-path:inset(0 0 0 9%);opacity:.5}to{clip-path:inset(0);opacity:1}}
+ @keyframes chapter-art-in{from{opacity:.55;transform:translateX(-12px)}to{opacity:1;transform:none}}
  .digital-future.home-page .product-panel.revealed .panel-content h3{animation-delay:70ms}
  .digital-future.home-page .product-panel.revealed .panel-content>p:not(.panel-meta){animation-delay:120ms}
  .digital-future.home-page .product-panel.revealed .panel-content .actions{animation-delay:160ms}
- @keyframes chapter-text-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes chapter-text-in{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}
  @media(hover:hover) and (pointer:fine){
   .digital-future.home-page .product-panel .primary:hover::after{animation:chapter-sheen .7s cubic-bezier(.22,1,.36,1)}
   .digital-future.home-page .panel-content .button:hover span{transform:translateX(3px)}
@@ -46,3 +51,25 @@
 @media(prefers-reduced-motion:reduce){.digital-future.home-page .chapter-cursor{transition:none!important}.digital-future.home-page .chapter-progress{display:none}}
 
 @media(max-width:480px){.digital-future.home-page #projects{scroll-margin-top:calc(var(--chapter-nav-height,104px) + 16px)}}
+
+/* Native anchor travel, compact navigation and reliable keyboard focus. */
+@media(min-width:1000px){
+ .digital-future.home-page .chapter-nav{width:min(100%,880px);margin-inline:auto}
+}
+@media(min-width:1000px) and (min-height:650px){
+ .digital-future.home-page .product-panel .button,.digital-future.home-page .signal-link{scroll-margin-top:calc(var(--chapter-nav-height,56px) + 32px)}
+}
+@media(max-width:999px){
+ .digital-future.home-page #projects{scroll-margin-top:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:has(body.digital-future.home-page){scroll-behavior:smooth}
+ .digital-future.home-page .product-panel.revealed:focus-within .panel-content>*,
+ .digital-future.home-page .product-panel.revealed:target .panel-content>*,
+ .digital-future.home-page .product-panel.revealed:focus-within .panel-visual,
+ .digital-future.home-page .product-panel.revealed:target .panel-visual,
+ .digital-future.home-page .product-panel.revealed:target::before{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(body.digital-future.home-page){scroll-behavior:auto}
+}

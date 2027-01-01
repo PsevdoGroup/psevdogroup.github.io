@@ -4,7 +4,10 @@
 const nav=document.querySelector('.chapter-nav');
 if(!nav)return;
 const links=[...nav.querySelectorAll('a[href^="#"]')],header=document.querySelector('.header');
-const chapters=links.map(link=>({link,section:document.getElementById(link.getAttribute('href').slice(1))})).filter(c=>c.section);
+const chapters=links.map(link=>{
+ const target=document.getElementById(link.getAttribute('href').slice(1));
+ return {link,section:target?.matches('h2,h3')?target.closest('section')||target:target};
+}).filter(c=>c.section);
 if(!chapters.length)return;
 let frame=0,current=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -47,7 +50,7 @@ window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',schedule,{passive:true});
 window.addEventListener('hashchange',schedule);
 window.addEventListener('pageshow',schedule);
-nav.addEventListener('focusin',schedule);
+document.addEventListener('focusin',schedule);
 if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);ro.observe(nav);if(header)ro.observe(header);for(const c of chapters)ro.observe(c.section)}
 schedule();
 })();
