@@ -27,12 +27,19 @@ const server=http.createServer(async(req,res)=>{try{
    assert.equal(layout.rail,width>760?'fixed':'static');checks++;
    assert.equal(layout.original,'/brand.webp');checks++;
    assert.equal(layout.old,0);checks++;
+   const stage=await page.locator('#project-freeride .ix-visual-composition').evaluate(e=>{
+    const a=e.querySelector('.ix-art'),h=e.querySelector('h3'),copy=e.querySelector('.ix-panel-copy'),b=e.getBoundingClientRect(),hr=h.getBoundingClientRect();
+    return {art:getComputedStyle(a).backgroundImage.includes('index-freeride-landscape.svg'),fits:hr.left>=b.left-1&&hr.right<=b.right+1&&hr.bottom<=b.bottom+1,copy:!!copy.closest('.ix-story'),horizontal:getComputedStyle(document.querySelector('.ix-project-index')).flexDirection==='row'};
+   });
+   assert.ok(stage.art&&stage.fits&&stage.copy&&stage.horizontal,label+' stage '+JSON.stringify(stage));checks++;
+
    assert.equal(await page.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
    if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/index-'+lang+'-'+width+'-freeride.png',fullPage:true});
    await page.locator('[data-project="project-neposeda"]').click();
    assert.ok(await page.locator('#project-neposeda').isVisible());checks++;
    assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-neposeda');checks++;
    assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(232, 244, 220)');checks++;
+   assert.ok(await page.locator('#project-neposeda .ix-story .ix-panel-copy').isVisible());checks++;
    assert.ok(await page.locator('#ix-app-title').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1}));checks++;
    assert.ok(await page.locator('#project-freeride').isHidden());checks++;
    assert.ok(page.url().endsWith('#project-neposeda'));checks++;

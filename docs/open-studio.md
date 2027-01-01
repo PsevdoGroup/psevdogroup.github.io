@@ -118,3 +118,9 @@ Owner feedback after Concept 13: previous redesign still feels like the old site
 - Native no-JS anchors still show both projects, and history preserves selection. Reduced motion retains static scenes.
 - Added assertions for actual selected background, title bounds, and selection state. Screenshot captures now start at the clean route, rather than after a tab/keyboard test, and include development separately.
 - New CI and visual review pending. No deployment.
+
+## Index 04 — project as an editorial stage
+- Index 03 passed 2,268 assertions. Actual Chromium captures show that the directory repeats the product name at large scale and the right-hand image still resembles an ordinary thumbnail.
+- Rebuilt both home compositions: compact horizontal project selector, one spacious integrated scene with title, explanation and actions, no separate framed image column. The original logo remains the only studio mark.
+- Created an original screenprint-inspired vector landscape for the FreeRide exhibition, with an explicit conceptual illustration label. Neposeda retains its real app icon and earlier decorative landscape. Neither illustration represents actual gameplay/app screenshots. No new claims or counts.
+- Added layout checks for the integrated stage and new asset. Existing inner-page layouts stay unchanged in this iteration. New browser and visual review required. No deployment.
