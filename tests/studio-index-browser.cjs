@@ -44,16 +44,23 @@ const server=http.createServer(async(req,res)=>{try{
   const deep=await browser.newPage({viewport:{width:1440,height:900}});await deep.goto(base+route+'#project-neposeda');assert.ok(await deep.locator('#project-neposeda').isVisible());checks++;await deep.close();
   for(const kind of ['mods','apps','news','about','neposeda']){
    const dest=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):route+kind+'/';
-   for(const width of [320,1440]){
+   for(const width of [320,375,761,1024,1440,1920]){
     const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});const errors=[];
     p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
     assert.ok((await p.goto(base+dest)).ok());checks++;
     assert.ok(await p.locator('main h1').isVisible());checks++;
+    const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
+    assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
+    assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
+
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
     if(kind==='mods'){
      const demo=p.locator('[data-feature-explainer]');await demo.locator('button[data-feature="up"]').click();assert.equal(await demo.getAttribute('data-mode'),'up');checks++;
      await p.locator('#tab-development').click();assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
     }
+    if(kind==='neposeda'){assert.ok(await p.locator('.os-gallery-section').isHidden());checks++;}
+    if(kind==='about'){const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
+    if([320,1440].includes(width))await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);checks++;await p.close();
    }
   }

@@ -105,3 +105,9 @@ Owner feedback: no speculative statements about future directions; no recurring 
 
 ## Independent design alternative — Index
 Owner feedback after Concept 13: previous redesign still feels like the old site. Separate branch, not an incremental home CSS layer. Replaced both home documents and the home stylesheet completely. Compact original brand rail, paper-colored editorial project index, selectable individual product exhibition, development and news in a shared lower composition. Removed duplicated chapter menu, oversized brand hero, continuous project strips. The previous FreeRide explainer is now in the published mods catalogue, not deleted. All external destinations and current project facts retained. Home prototype only: inner pages remain Concept 13 for comparison; they are not yet a unified Index design. The new browser suite tests the new structure and inner route smoke checks. No deployment.
+
+## Index 02 — common editorial shell
+- Index 01 passed 1,038 assertions across three engines.
+- Replaced all ten inner-page shells and presentation styles with the same original-logo rail and light paper canvas. No Open Studio CSS loaded on the 12 principal pages.
+- Individual layouts for the mod catalogue, development list, app catalogue, product detail, news and support. Existing feature explainer, catalog tabs, gallery loader and links preserved. Removed redundant large About logo; the original mark remains in the persistent rail.
+- Expanded inner browser coverage to six widths per language, shell and keyboard checks, and actual screenshot capture. Local preview includes the new stylesheet. New CI and visual assessment still required. No deployment.
