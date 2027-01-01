@@ -1,0 +1,42 @@
+name: Beyond Digital local preview
+on:
+  push:
+    branches: [digital-future-beyond-digital]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package exact static site revision
+        run: |
+          python3 tools/package-local-preview.py
+      - name: Smoke test local preview
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys, urllib.request, json
+          from pathlib import Path
+          root = Path("preview-output")
+          p = subprocess.Popen([sys.executable, str(root / "preview.py"), "--no-browser"], stdout=subprocess.PIPE, text=True)
+          try:
+              origin = p.stdout.readline().strip()
+              assert origin.startswith("http://127.0.0.1:"), origin
+              routes = ["", "en/", "mods/", "en/mods/", "apps/", "en/apps/", "news/", "en/news/", "about/", "en/about/", "neposeda/", "neposeda/en/", "assets/pg-aperture-display.ttf", "beyond-optics.js"]
+              for route in routes:
+                  with urllib.request.urlopen(origin + route, timeout=5) as r:
+                      assert r.status == 200 and r.read(), route
+              print(f"Preview smoke test passed: {len(routes)} resources")
+          finally:
+              p.terminate()
+              p.wait(timeout=5)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Beyond-Digital-RC1-local-preview
+          path: preview-output/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
