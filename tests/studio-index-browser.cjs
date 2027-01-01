@@ -252,6 +252,29 @@ const server=http.createServer(async(req,res)=>{try{
    await journey.locator('#neposeda').waitFor({state:'visible'});checks++;
    await journey.close();
   }
+  // Page compass follows scroll without modifying the URL or browser history.
+  for(const path of [route,lang==='ru'?'/neposeda/':'/neposeda/en/']){
+   const compass=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+   await compass.goto(base+path);
+   await compass.locator('.ix-context-nav').waitFor({state:'visible'});
+   assert.equal(await compass.locator('.ix-context-track a').count(),3);checks++;
+   await compass.waitForFunction(()=>document.querySelectorAll('.ix-context-track a[aria-current="location"]').length===1);checks++;
+   assert.ok(await compass.locator('.ix-context-track a').evaluateAll(a=>a.every(n=>n.getBoundingClientRect().height>=44)));checks++;
+   const original=compass.url();
+   await compass.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+   await compass.waitForFunction(()=>document.querySelector('.ix-context-track a:last-child').getAttribute('aria-current')==='location');checks++;
+   assert.equal(compass.url(),original);checks++;
+   await compass.evaluate(()=>scrollTo(0,0));
+   await compass.waitForFunction(()=>document.querySelector('.ix-context-track a:first-child').getAttribute('aria-current')==='location');checks++;
+   const middle=compass.locator('.ix-context-track a').nth(1),hash=await middle.getAttribute('href');
+   await middle.click();await compass.waitForURL(base+path+hash);checks++;
+   await compass.locator(hash).waitFor({state:'visible'});checks++;
+   await compass.setViewportSize({width:375,height:812});
+   assert.ok(await compass.locator('.ix-context-nav').isHidden());checks++;
+   await compass.setViewportSize({width:1024,height:500});
+   assert.ok(await compass.locator('.ix-context-nav').isHidden());checks++;
+   await compass.close();
+  }
   const keys=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await keys.goto(base+route);
   await keys.locator('[data-project="project-freeride"]').focus();

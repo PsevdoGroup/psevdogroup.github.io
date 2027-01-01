@@ -8,6 +8,7 @@ on:
       - 'studio-index-poster.css'
       - 'studio-index-inner.css'
       - 'studio-index.js'
+      - 'studio-index-context.js'
       - 'studio-index-language.js'
       - 'catalog-tabs.js'
       - 'assets/type/**'

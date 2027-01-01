@@ -112,3 +112,27 @@
 }
 @media(max-width:760px){.ix-location{gap:0 8px;margin-bottom:12px;font-size:.77rem}.ix-location a+a::before,.ix-location a+span::before{margin-right:8px}.ix-next-step{gap:12px}.ix-next-links{gap:8px 16px}}
 @media(forced-colors:active){.ix-location a+span::before,.ix-location a+a::before,.ix-section-link::before{background:CanvasText}.ix-next-links .ix-next-primary{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
+
+/* Index 31 — a quiet page-level compass in the existing desktop rail.
+   No floating controls or additional blocks on narrow and short viewports. */
+.ix-context-nav{display:none}
+@media(min-width:761px) and (min-height:740px){
+ .ix-home .ix-rail,.neposeda-page .ix-rail{gap:clamp(16px,3vh,30px)}
+ .ix-context-nav{display:block;min-width:0;margin:0;padding:0 0 0 12px;color:#c9c4d2}
+ .ix-context-label{display:block;font-size:.73rem;line-height:1.4;margin-bottom:8px;color:#a8a0b2}
+ .ix-context-track{position:relative;display:flex;flex-direction:column;gap:0;isolation:isolate}
+ .ix-context-track::before{content:"";position:absolute;inset:8px auto 8px 0;width:11px;border:1px solid #c866ff50;border-right:0;border-radius:12px 0 0 12px;pointer-events:none}
+ .ix-context-track a{position:relative;min-height:44px;display:flex;align-items:center;padding:6px 0 6px 16px;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
+ .ix-context-track a::before{content:"";position:absolute;left:-2px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#a8a0b2}
+ .ix-context-track a[aria-current="location"]{color:#fcfaff;font-weight:600}
+ .ix-context-track a[aria-current="location"]::before{background:var(--lime);box-shadow:0 0 0 3px #80ff0024}
+ .ix-context-track a:hover{color:var(--lime)}
+}
+.ix-home .ix-chapter-index a[aria-current="location"] span{text-decoration:underline;text-underline-offset:5px;text-decoration-color:currentColor}
+@media(forced-colors:active){
+ .ix-context-nav,.ix-context-label,.ix-context-track a{color:CanvasText}
+ .ix-context-track::before{border-color:CanvasText}
+ .ix-context-track a::before{background:CanvasText}
+ .ix-context-track a[aria-current="location"]{color:Highlight;text-decoration:underline}
+ .ix-context-track a[aria-current="location"]::before{background:Highlight;box-shadow:none}
+}
