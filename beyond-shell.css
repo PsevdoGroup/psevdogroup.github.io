@@ -171,3 +171,32 @@
 @media(forced-colors:active){
  .bd-inner .bd-section-art{display:none}
 }
+
+/* Concept 07: an original uppercase-only display face. Body text stays unchanged. */
+@font-face{
+ font-family:"PG Aperture Display";src:url("/assets/pg-aperture-display.ttf") format("truetype");
+ font-style:normal;font-weight:500;font-display:swap;
+ unicode-range:U+0020,U+002D-002F,U+0030-003A,U+0041-005A,U+00B7,U+0401,U+0410-042F;
+}
+.bd-shell .bd-page-index,.bd-shell .hero-kicker,.bd-shell .bd-footer-rule,
+.bd-shell .bd-index,.bd-shell .bd-art-band{
+ font-family:"PG Aperture Display",ui-monospace,Consolas,monospace;
+ font-weight:500;font-synthesis:none;text-transform:uppercase;letter-spacing:.065em;
+}
+.bd-inner .section-intro h1{
+ font-family:"PG Aperture Display",system-ui,sans-serif;font-weight:500;
+ font-synthesis:none;text-transform:uppercase;letter-spacing:0;
+ font-size:clamp(1.7rem,4.3vw,3.8rem);line-height:1.22;
+}
+@media(max-width:720px){
+ .bd-inner .section-intro h1{font-size:clamp(1.55rem,6.6vw,2.65rem);overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .bd-shell .button.primary{transition:background .22s,border-color .22s,box-shadow .3s var(--bd-ease)}
+ .bd-shell .button.primary:hover{box-shadow:0 0 0 1px #80ff0066,0 7px 24px #80ff0015}
+ .bd-shell .bd-footer-mark{transition:transform .35s var(--bd-ease)}
+ .bd-shell .bd-footer-identity:hover .bd-footer-mark{transform:rotate(-7deg)}
+}
+@media(forced-colors:active){
+ .bd-shell .button.primary:hover{box-shadow:none}
+}

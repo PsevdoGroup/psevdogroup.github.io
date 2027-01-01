@@ -48,3 +48,11 @@ Verification: existing three-browser workflow; visual checks are still required.
 - Native cross-document view-transition CSS opt-in in browsers that implement it; reduced motion opts out. No JS navigation interception. Unsupported browsers retain ordinary page navigation.
 - Improved catalogue screenshot capture to show both tabs from the top, rather than a scrolled sticky-header view.
 - New navigation regression scenarios. Concept 06 captures and actual transition rendering remain to be verified.
+
+## Concept 07 — original display type
+
+- Created PG Aperture Display, a reproducible original geometric TrueType display face: 76 glyphs including .notdef, uppercase Latin/Cyrillic, digits, a small punctuation set and space.
+- Shared chamfered stroke geometry; no imported font or third-party assets. Generator committed in tools/build-pg-display.cjs.
+- Applied only to short editorial headings and technical labels, with Unicode fallback for uncovered characters. Body copy and product text stay in their existing readable faces. Not a complete type family: no lowercase, italics or additional weights yet.
+- Added real FontFaceSet load and narrow viewport heading checks for both languages. Font loading and actual rendering remain subject to browser CI and visual review.
+- Refined button highlight and footer microinteraction; reduced motion retains static controls.

@@ -210,6 +210,26 @@ const server=http.createServer(async(req,res)=>{
   }
 
 
+
+  // The original display font must load (not just name a missing font).
+  for(const lang of ['ru','en']){
+   const page=await browser.newPage({viewport:{width:320,height:900},reducedMotion:'reduce'});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const route=(lang==='ru'?'/':'/en/')+'apps/';
+   await page.goto('http://127.0.0.1:'+server.address().port+route);
+   const typography=await page.evaluate(async()=>{
+    const sample='ABCDEFGHIJKLMNOPQRSTUVWXYZ АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ 0123456789';
+    const faces=await document.fonts.load('500 24px "PG Aperture Display"',sample);
+    const h=document.querySelector('.section-intro h1'),r=h.getBoundingClientRect(),range=document.createRange();
+    range.selectNodeContents(h);const b=range.getBoundingClientRect();
+    return {loaded:faces.length>0&&faces.every(f=>f.status==='loaded'),family:getComputedStyle(h).fontFamily,fit:b.left>=r.left-2&&b.right<=r.right+2,scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth};
+   });
+   assert.ok(typography.loaded,lang+' PG display font failed to load');checks++;
+   assert.ok(typography.family.includes('PG Aperture Display'),lang+' display font not applied');checks++;
+   assert.ok(typography.fit&&typography.scroll<=typography.viewport+1,lang+' display heading overflow '+JSON.stringify(typography));checks++;
+   assert.deepEqual(errors,[],lang+' display typography errors');checks++;
+   await page.close();
+  }
   // Cross-document navigation remains native with and without motion.
   for(const lang of ['ru','en']){
    for(const motion of ['reduce','no-preference']){
