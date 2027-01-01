@@ -1,0 +1,34 @@
+/* Focused refinements for the homepage and developer page only. */
+.home-page .orbit-visual{aspect-ratio:1.85;overflow:visible}
+.home-page .orbit-visual img{width:min(65%,284px);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 79%)}
+.home-page .home-bottom .section-heading{min-height:44px;align-items:center;margin-bottom:12px;gap:8px 12px}
+.home-page .home-bottom .section-heading .text-link{font-size:.875rem}
+.home-page .home-bottom :is(.project-row,.news-link){display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:12px;padding:12px 0;min-height:72px}
+.home-page .home-bottom :is(.project-row,.news-link)>.arrow{display:grid;place-items:center;width:24px;height:24px;line-height:1;transform:none}
+.home-page .home-bottom :is(.project-row,.news-link):hover>.arrow{transform:none;color:var(--ink)}
+.home-page .home-bottom :is(.project-row,.news-link)>span:first-child{min-width:0}
+.about-page .about-grid{align-items:start;gap:var(--gap)}
+.about-page .developer-profile{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px 16px}
+.about-page .developer-profile img{width:64px;height:64px;border-radius:12px}
+.about-page .developer-profile h2{margin:0 0 4px;font-size:1.45rem}
+.about-page .developer-profile .profile-caption{margin:0;font-size:.88rem}
+.about-page .developer-profile>p:last-child{grid-column:1/-1;margin:4px 0 0;max-width:62ch}
+.about-page .about-directions h2{margin:0 0 8px}
+.about-page .about-directions .direction-links{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 8px}
+.about-page .about-directions .direction-links a{min-height:44px;display:inline-flex;align-items:center;font-size:.94rem;font-weight:650;text-decoration:none}
+.about-page .about-directions .direction-links a:first-child{color:#b5ff77}
+.about-page .about-directions .direction-links a:hover{text-decoration:underline}
+.about-page .about-directions p{font-size:.9rem;max-width:62ch}
+.about-page .support-section .group-heading h2{font-size:clamp(1.45rem,2.4vw,1.8rem);margin-bottom:8px}
+.about-page .support-section .section-tile{padding:clamp(18px,2vw,26px)}
+.about-page .support-section .section-tile h3{margin-bottom:10px;font-size:1.25rem}
+.about-page .support-section .section-tile p{max-width:58ch}
+.about-page .support-section .section-tile .actions{align-items:stretch}
+.about-page .support-section .section-tile a.email-link{overflow-wrap:anywhere}
+.about-page .support-section .section-tile:nth-child(2) .primary{background:#c9f49c;color:#10251c;border-color:#c9f49c}
+.about-page .support-section .section-tile:nth-child(2) .primary:hover{background:#e2ffc5}
+.about-page .support-guidance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);border-top:1px solid var(--soft-line);padding-top:24px}
+.about-page .support-guidance .section-content{max-width:62ch}
+.about-page .support-guidance h3{font-size:1.15rem;margin:0 0 10px}
+.about-page .support-guidance p{margin:0;font-size:.94rem}
+@media(max-width:720px){.home-page .orbit-visual{width:min(100%,290px);aspect-ratio:2.1}.home-page .orbit-visual img{width:min(56%,152px)}.home-page .home-bottom .section-heading{min-height:0}.about-page .support-guidance{grid-template-columns:1fr;gap:20px}.about-page .developer-profile{grid-template-columns:56px minmax(0,1fr)}.about-page .developer-profile img{width:56px;height:56px}}
