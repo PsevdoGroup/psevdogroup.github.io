@@ -1,9 +1,12 @@
-name: Homepage browser checks
+name: Site browser checks
 on:
   pull_request:
     paths:
       - 'index.html'
       - 'en/index.html'
+      - 'about/index.html'
+      - 'en/about/index.html'
+      - 'future-type.css'
       - 'future-home.css'
       - 'chapter-motion.js'
       - 'digital-future.css'
@@ -16,7 +19,7 @@ on:
       - '.github/workflows/homepage-browser.yml'
       - 'tests/homepage-browser.cjs'
   push:
-    branches: [digital-future-release-polish, digital-future-visual-review]
+    branches: [main, 'digital-future-*']
 permissions:
   contents: read
 jobs:
