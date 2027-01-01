@@ -65,3 +65,12 @@ Verification: existing three-browser workflow; visual checks are still required.
 - Consistent keyboard focus outlines and heading bounds. Body copy remains in the existing system face.
 - Added real WebGL context loss/restore regression for Chromium where the extension is available. If unavailable, logs identify the skipped branch. Unexpected draw exceptions degrade to SVG.
 - New results and visual captures remain to be checked. No live deployment.
+
+## Concept 09 — pre-release visual audit
+
+- Concept 08 passed 2,711 assertions in the inspected matrix, including actual Chromium WebGL context loss and restore.
+- Reviewed desktop and narrow mobile screenshots. The catalogue had clipped inner content at 320px despite passing document overflow checks. Explicit minmax grid and intrinsic-size corrections, wrapping action controls and child-bound assertions address this.
+- Display typography is now shared by the home projects and About/support headings; technical labels have a minimum size.
+- Added a local resource/anchor audit for the 12 studio routes, duplicate ID assertions and a Chromium forced-colors test. External URLs are deliberately not fetched.
+- Added correct TTF MIME type to the local CI server.
+- New CI and visual captures remain required before release. Main unchanged.

@@ -434,3 +434,16 @@
  .digital-future.home-page .future-hero .brand-stage{max-height:230px}
  .digital-future.home-page .hero-copy>p{max-width:28ch}
 }
+
+/* Align the editorial headline with the catalogue display face. */
+.digital-future.home-page #projects>.section-heading h2{
+ font-family:"PG Aperture Display",system-ui,sans-serif;font-weight:500;
+ font-synthesis:none;text-transform:uppercase;letter-spacing:0;
+ font-size:clamp(2rem,4.4vw,4rem);line-height:1.2;
+}
+@media(forced-colors:active){
+ .digital-future.home-page .hero-copy .wordmark span{
+  background-image:none;color:CanvasText;-webkit-text-fill-color:CanvasText;
+ }
+ .digital-future.home-page .brand-stage .bd-optics-canvas{display:none!important}
+}

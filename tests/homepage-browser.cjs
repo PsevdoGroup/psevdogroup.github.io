@@ -7,7 +7,7 @@ const http=require('node:http');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const root=process.cwd();
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.ico':'image/x-icon'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.ico':'image/x-icon','.ttf':'font/ttf'};
 const server=http.createServer(async(req,res)=>{
  try{
   const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
@@ -189,6 +189,21 @@ const server=http.createServer(async(req,res)=>{
       return b.left>=r.left-2&&b.right<=r.right+2;
      });
      assert.ok(headingFits,label+' heading fits');checks++;
+     if(kind==='apps'||kind==='mods'){
+      const bounds=await page.evaluate(()=>{
+       return [...document.querySelectorAll('.project')].filter(e=>e.getClientRects().length).flatMap(p=>{
+        const r=p.getBoundingClientRect();
+        return [...p.querySelectorAll('.project-art,.neposeda-art,.project-copy,.project-copy h2,.project-copy h3,.project-copy p,.project-copy .specs,.project-copy .actions a')].filter(e=>e.getClientRects().length).map(e=>{
+         const b=e.getBoundingClientRect();
+         const range=document.createRange();range.selectNodeContents(e);
+         const t=range.getBoundingClientRect();
+         return {className:e.className||e.tagName,fit:b.left>=r.left-2&&b.right<=r.right+2&&(t.width===0||t.right<=r.right+2),left:b.left,right:b.right,containerRight:r.right};
+        });
+       });
+      });
+      assert.ok(bounds.length>0&&bounds.every(b=>b.fit),label+' clipped catalogue content '+JSON.stringify(bounds.filter(b=>!b.fit)));checks++;
+     }
+
 
      if(kind!=='neposeda'){assert.ok(geometry.index,label+' missing section index');checks++;}
      if(kind==='mods'){
@@ -235,6 +250,46 @@ const server=http.createServer(async(req,res)=>{
    assert.ok(typography.family.includes('PG Aperture Display'),lang+' display font not applied');checks++;
    assert.ok(typography.fit&&typography.scroll<=typography.viewport+1,lang+' display heading overflow '+JSON.stringify(typography));checks++;
    assert.deepEqual(errors,[],lang+' display typography errors');checks++;
+   await page.close();
+  }
+
+  // Audit local links and resources without contacting external services.
+  {
+   const origin='http://127.0.0.1:'+server.address().port;
+   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+   const routes=['/','/en/','/mods/','/en/mods/','/apps/','/en/apps/','/news/','/en/news/','/about/','/en/about/','/neposeda/','/neposeda/en/'];
+   const seen=new Set(),localLinks=new Set();
+   for(const route of routes){
+    await page.goto(origin+route);
+    const urls=await page.evaluate(()=>[...document.querySelectorAll('a[href],link[href],script[src],img[src]')].map(e=>e.href||e.src).filter(u=>u&&u.startsWith(location.origin+'/')));
+    for(const url of urls)localLinks.add(url);
+    const ids=await page.evaluate(()=>[...document.querySelectorAll('[id]')].map(e=>e.id));
+    assert.equal(new Set(ids).size,ids.length,route+' duplicate HTML IDs');checks++;
+   }
+   for(const url of localLinks){
+    const u=new URL(url),anchor=decodeURIComponent(u.hash.slice(1));u.hash='';
+    if(!seen.has(u.href)){
+     const response=await page.request.get(u.href);
+     assert.ok(response.ok(),u.href+' local resource '+response.status());checks++;
+     await response.dispose();seen.add(u.href);
+    }
+    if(anchor&&routes.includes(u.pathname)){
+     await page.goto(u.href);
+     assert.ok(await page.evaluate(id=>!!document.getElementById(id),anchor),url+' broken anchor');checks++;
+    }
+   }
+   console.log('Local link audit: '+seen.size+' unique resources');
+   await page.close();
+  }
+  if(engine==='chromium'){
+   const page=await browser.newPage({viewport:{width:320,height:900},reducedMotion:'reduce',forcedColors:'active'});
+   await page.goto('http://127.0.0.1:'+server.address().port+'/');
+   const colors=await page.evaluate(()=>{
+    const h=document.querySelector('.wordmark span'),s=getComputedStyle(h);
+    return {forced:matchMedia('(forced-colors: active)').matches,background:s.backgroundImage,color:s.color,fill:s.webkitTextFillColor};
+   });
+   assert.ok(colors.forced&&colors.background==='none'&&colors.color!=='rgba(0, 0, 0, 0)'&&colors.fill!=='rgba(0, 0, 0, 0)','high contrast wordmark '+JSON.stringify(colors));checks++;
+   await page.screenshot({path:'browser-check-output/forced-colors-320.png',fullPage:true});
    await page.close();
   }
   // Cross-document navigation remains native with and without motion.
