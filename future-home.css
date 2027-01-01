@@ -1,0 +1,297 @@
+/* spatial-motion.css */
+/* Spatial edition: home only. All other pages retain their approved styling. */
+.digital-future.home-page .future-hero{min-height:clamp(360px,39vw,530px);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(12px,2.4vw,36px);padding-block:clamp(24px,4vw,48px)}
+.digital-future.home-page .future-hero::before{background:radial-gradient(ellipse at 75% 48%,#30194785 0%,transparent 49%),radial-gradient(ellipse at 84% 60%,#284b1470 0%,transparent 39%);inset:0}
+.digital-future.home-page .wordmark{font-size:clamp(2.4rem,6.1vw,6.15rem);letter-spacing:-.065em}
+.digital-future.home-page .hero-copy{z-index:3}
+.digital-future.home-page .brand-stage{aspect-ratio:1.28;max-height:490px;width:100%;align-self:center;justify-self:center}
+.digital-future.home-page .brand-stage img{width:min(63%,344px);mix-blend-mode:screen;mask-image:none;filter:contrast(1.1);z-index:2;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--brand-scale,1));transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.digital-future.home-page .spatial-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.digital-future.home-page .brand-stage:not(.spatial-ready) .spatial-canvas{display:none}
+.digital-future.home-page .brand-stage.spatial-ready svg{visibility:hidden}
+.digital-future.home-page .explore-link .round-arrow{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.digital-future.home-page .explore-link:hover .round-arrow{box-shadow:0 0 30px #80ff0038;transform:translateY(4px)}
+/* Product chapters: a cinematic landscape followed by a contrasting app world. */
+.digital-future.home-page #projects{scroll-margin-top:12px}
+.digital-future.home-page .product-stage{grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.8vw,32px)}
+.digital-future.home-page .product-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:stretch;min-height:clamp(320px,31vw,420px);border-radius:24px}
+.digital-future.home-page .panel-content{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,4vw,54px);max-width:100%;min-width:0}
+.digital-future.home-page .panel-content h3{font-size:clamp(2.6rem,5.1vw,5.15rem);line-height:1;letter-spacing:-.065em;margin:0 0 16px}
+.digital-future.home-page .panel-content .panel-meta{font-size:.875rem;letter-spacing:.015em;margin-bottom:12px}
+.digital-future.home-page .panel-content>p:not(.panel-meta){font-size:clamp(.98rem,1.35vw,1.12rem);max-width:43ch;margin-bottom:24px}
+.digital-future.home-page .panel-content .actions{margin-top:0}
+.digital-future.home-page .forest-panel .panel-content{grid-column:1;grid-row:1}
+.digital-future.home-page .forest-panel .panel-visual{grid-column:2;grid-row:1;min-width:0}
+.digital-future.home-page .product-panel.forest-panel::before{background-position:72% 45%;transform:translateY(var(--art-shift,0px)) scale(1.065);transition:none}
+.digital-future.home-page .product-panel.forest-panel::after{background:linear-gradient(90deg,#090910fa 0%,#090910ed 25%,#090910b8 42%,#09091045 65%,#09091005 100%),linear-gradient(0deg,#09091055,transparent 60%)}
+.digital-future.home-page .app-panel{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:radial-gradient(ellipse at 25% 35%,#326e4b,#0c362a 45%,#101b19 86%)}
+.digital-future.home-page .app-panel .panel-visual{grid-column:1;grid-row:1;position:relative;min-width:0;isolation:isolate;padding:40px}
+.digital-future.home-page .app-panel .panel-visual::before,.digital-future.home-page .app-panel .panel-visual::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:clamp(180px,26vw,350px);aspect-ratio:1;border:1px solid #c9f49c33;border-radius:50%;transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-20deg);box-shadow:0 0 30px #80ff0010}
+.digital-future.home-page .app-panel .panel-visual::after{width:clamp(140px,20vw,270px);transform:translate(-50%,-50%) rotateX(52deg) rotateZ(24deg);border-color:#c9f49c22}
+.digital-future.home-page .app-panel .panel-visual img{width:clamp(120px,17vw,224px);max-width:68%;transform:translateY(var(--art-shift,0px));filter:drop-shadow(0 22px 35px #0007)}
+.digital-future.home-page .app-panel .panel-content{grid-column:2;grid-row:1}
+.digital-future.home-page .product-panel.app-panel::before{background:repeating-radial-gradient(ellipse at 25% 50%,transparent 0 46px,#c9f49c0d 47px 48px,transparent 49px 76px)}
+.digital-future.home-page .product-panel.app-panel::after{background:linear-gradient(90deg,transparent 15%,#0b151222 44%,#0b1512ce 100%)}
+.digital-future.home-page .secondary-zone{margin-top:clamp(36px,5.4vw,70px)}
+.digital-future.home-page .signal-link{min-height:148px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .digital-future.home-page .product-panel.forest-panel:hover::before{transform:translateY(var(--art-shift,0px)) scale(1.09)}
+ .digital-future.home-page .app-panel:hover .panel-visual img{transform:translateY(calc(var(--art-shift,0px) - 5px)) scale(1.025)}
+ .digital-future.home-page .panel-content .button{transition:background .2s,border-color .2s,box-shadow .25s,transform .15s}
+ .digital-future.home-page .panel-content .primary:hover{box-shadow:0 0 24px #80ff0025}
+}
+@media(min-width:721px) and (max-width:1000px){
+ .digital-future.home-page .future-hero{min-height:340px}
+ .digital-future.home-page .product-panel{min-height:350px}
+ .digital-future.home-page .panel-content{padding:26px}
+ .digital-future.home-page .panel-content h3{font-size:clamp(2.25rem,5.5vw,3.8rem)}
+}
+@media(max-width:720px){
+ .digital-future.home-page .future-hero{grid-template-columns:1fr;min-height:0;padding:12px 0 34px;gap:12px}
+ .digital-future.home-page .brand-stage{grid-row:1;width:min(100%,360px);aspect-ratio:1.65}
+ .digital-future.home-page .brand-stage img{width:min(55%,176px)}
+ .digital-future.home-page .wordmark{font-size:clamp(2.35rem,9vw,4rem)}
+ .digital-future.home-page .product-panel,.digital-future.home-page .app-panel{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;border-radius:18px}
+ .digital-future.home-page .product-panel .panel-visual{grid-column:1;grid-row:1;min-height:clamp(164px,40vw,260px)}
+ .digital-future.home-page .product-panel .panel-content{grid-column:1;grid-row:2;padding:22px}
+ .digital-future.home-page .panel-content h3{font-size:clamp(2.3rem,9vw,3.5rem);margin-bottom:10px}
+ .digital-future.home-page .panel-content>p:not(.panel-meta){margin-bottom:18px}
+ .digital-future.home-page .product-panel.forest-panel::before{background-position:center 25%}
+ .digital-future.home-page .product-panel.forest-panel::after{background:linear-gradient(0deg,#090910 0%,#090910f5 36%,#090910b0 59%,transparent 95%)}
+ .digital-future.home-page .product-panel.app-panel::after{background:linear-gradient(0deg,#0b1512e8 0%,transparent 86%)}
+ .digital-future.home-page .app-panel .panel-visual{padding:24px}
+ .digital-future.home-page .app-panel .panel-visual img{width:clamp(104px,27vw,154px)}
+ .digital-future.home-page .panel-content .actions{width:100%}
+}
+@media(max-width:360px){.digital-future.home-page .panel-content{padding:18px}.digital-future.home-page .panel-content .actions .button{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.digital-future.home-page .spatial-canvas{display:none!important}.digital-future.home-page .brand-stage svg{visibility:visible!important}.digital-future.home-page .brand-stage img,.digital-future.home-page .product-panel::before,.digital-future.home-page .panel-visual img{transform:none!important}}
+
+
+/* chapter-motion.css */
+/* Chapter navigation and coordinated motion: homepage only. */
+.digital-future.home-page .chapter-nav{position:relative;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin:0 0 24px;border:1px solid #443950;border-radius:14px;background:#14111de8;isolation:isolate}
+.digital-future.home-page .chapter-nav a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;color:var(--muted);font-size:.92rem;font-weight:650;line-height:1.35;text-decoration:none;border-radius:9px;overflow-wrap:anywhere}
+.digital-future.home-page .chapter-nav a:hover{color:var(--ink);background:#ffffff08}
+.digital-future.home-page .chapter-nav a[aria-current="location"]{color:#c3ff8d;background:#80ff000c}
+.digital-future.home-page .chapter-nav .chapter-cursor{display:none;position:absolute;z-index:0;pointer-events:none;top:0;left:0;width:var(--cursor-width,0px);height:var(--cursor-height,0px);transform:translate(var(--cursor-x,0px),var(--cursor-y,0px));border-radius:9px;background:linear-gradient(120deg,#80ff001d,#c866ff12);border:1px solid #80ff0040}
+.digital-future.home-page .chapter-nav[data-ready] .chapter-cursor{display:block}
+.digital-future.home-page .chapter-nav[data-ready] a[aria-current="location"]{background:transparent}
+.digital-future.home-page .chapter-progress{position:absolute;bottom:-1px;left:12px;right:12px;height:2px;overflow:hidden;border-radius:3px;pointer-events:none}
+.digital-future.home-page .chapter-progress::after{content:"";display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--chapter-progress,0));background:linear-gradient(90deg,#80ff00,#c866ff)}
+.digital-future.home-page #projects{scroll-margin-top:calc(var(--chapter-nav-height,56px) + 24px)}
+.digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news){scroll-margin-top:24px}
+.digital-future.home-page #projects>.section-heading{margin-bottom:20px}
+.digital-future.home-page .product-panel .panel-content{position:relative}
+.digital-future.home-page .product-panel .primary{position:relative;isolation:isolate;overflow:hidden}
+.digital-future.home-page .product-panel .primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 28%,#fff5 50%,transparent 72%);transform:translateX(-140%);pointer-events:none}
+.digital-future.home-page .panel-content .button:focus-visible{outline-offset:3px}
+.digital-future.home-page .panel-content .button span{display:inline-block}
+.digital-future.home-page .product-panel:target{outline:2px solid #c866ff66;outline-offset:4px}
+@media(min-width:1000px) and (min-height:650px){
+ .digital-future.home-page .chapter-nav{position:sticky;top:0;background:#14111df5}
+ .digital-future.home-page :is(#project-freeride,#project-neposeda,#home-development,#home-news){scroll-margin-top:calc(var(--chapter-nav-height,56px) + 24px)}
+}
+@media(min-width:1150px) and (min-height:650px){
+ .digital-future.home-page .chapter-nav{top:calc(var(--site-header-height,77px) + 10px)}
+}
+@media(max-width:720px){
+ .digital-future.home-page .chapter-nav{gap:4px;margin-bottom:16px;padding:4px}
+ .digital-future.home-page .chapter-nav a{font-size:.8rem;padding:8px 5px}
+}
+@media(max-width:480px){.digital-future.home-page .chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .chapter-nav[data-ready] .chapter-cursor{transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1)}
+ .digital-future.home-page .panel-content .button span{transition:transform .22s cubic-bezier(.22,1,.36,1)}
+ .digital-future.home-page .product-panel.revealed{animation:none}
+ .digital-future.home-page .product-panel.forest-panel.revealed::before{animation:chapter-image-in .72s cubic-bezier(.22,1,.36,1)}
+ .digital-future.home-page .app-panel.revealed .panel-visual{animation:chapter-art-in .72s cubic-bezier(.22,1,.36,1) backwards}
+ .digital-future.home-page .product-panel.revealed .panel-content>*{animation:chapter-text-in .5s cubic-bezier(.22,1,.36,1) backwards}
+ @keyframes chapter-image-in{from{clip-path:inset(0 0 0 9%);opacity:.5}to{clip-path:inset(0);opacity:1}}
+ @keyframes chapter-art-in{from{opacity:.55;transform:translateX(-12px)}to{opacity:1;transform:none}}
+ .digital-future.home-page .product-panel.revealed .panel-content h3{animation-delay:70ms}
+ .digital-future.home-page .product-panel.revealed .panel-content>p:not(.panel-meta){animation-delay:120ms}
+ .digital-future.home-page .product-panel.revealed .panel-content .actions{animation-delay:160ms}
+ @keyframes chapter-text-in{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}
+ @media(hover:hover) and (pointer:fine){
+  .digital-future.home-page .product-panel .primary:hover::after{animation:chapter-sheen .7s cubic-bezier(.22,1,.36,1)}
+  .digital-future.home-page .panel-content .button:hover span{transform:translateX(3px)}
+ }
+ @keyframes chapter-sheen{from{transform:translateX(-140%)}to{transform:translateX(140%)}}
+}
+@media(prefers-reduced-motion:reduce){.digital-future.home-page .chapter-cursor{transition:none!important}.digital-future.home-page .chapter-progress{display:none}}
+
+@media(max-width:480px){.digital-future.home-page #projects{scroll-margin-top:calc(var(--chapter-nav-height,104px) + 16px)}}
+
+/* Native anchor travel, compact navigation and reliable keyboard focus. */
+@media(min-width:1000px){
+ .digital-future.home-page .chapter-nav{width:min(100%,880px);margin-inline:auto}
+}
+@media(min-width:1000px) and (min-height:650px){
+ .digital-future.home-page .product-panel .button,.digital-future.home-page .signal-link{scroll-margin-top:calc(var(--chapter-nav-height,56px) + 32px)}
+}
+@media(max-width:999px){
+ .digital-future.home-page #projects{scroll-margin-top:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:has(body.digital-future.home-page){scroll-behavior:smooth}
+ .digital-future.home-page .product-panel.revealed:focus-within .panel-content>*,
+ .digital-future.home-page .product-panel.revealed:target .panel-content>*,
+ .digital-future.home-page .product-panel.revealed:focus-within .panel-visual,
+ .digital-future.home-page .product-panel.revealed:target .panel-visual,
+ .digital-future.home-page .product-panel.revealed:target::before{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(body.digital-future.home-page){scroll-behavior:auto}
+}
+
+
+/* product-worlds.css */
+/* Product worlds: bespoke visual language, scoped to the two homepage scenes. */
+.digital-future.home-page .product-panel.world-panel{border-radius:24px;min-height:clamp(340px,33vw,440px)}
+.digital-future.home-page .world-panel .panel-content{z-index:2}
+.digital-future.home-page .world-panel .panel-visual{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;overflow:hidden;isolation:isolate}
+.digital-future.home-page .world-panel .panel-visual::before,.digital-future.home-page .world-panel .panel-visual::after{content:none}
+.digital-future.home-page .world-panel .world-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}
+.digital-future.home-page .forest-panel.world-panel{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);background:#121019;border-color:#51405b}
+.digital-future.home-page .forest-panel.world-panel::before,.digital-future.home-page .forest-panel.world-panel::after{content:none}
+.digital-future.home-page .forest-panel.world-panel .panel-visual{background:#1b1929}
+.digital-future.home-page .forest-panel .world-landscape{position:absolute;inset:0;width:100%;height:100%;transform:translateY(var(--art-shift,0px)) scale(1.055);transform-origin:center}
+.digital-future.home-page .forest-panel .world-landscape .world-art{object-fit:cover}
+.digital-future.home-page .forest-panel .world-landscape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121019 0%,#12101955 12%,transparent 35%),linear-gradient(0deg,#12101988,transparent 35%);pointer-events:none}
+.digital-future.home-page .forest-panel .art-caption{top:12px;right:12px}
+.digital-future.home-page .forest-panel .zip-trace{fill:none;stroke:#80ff00;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 988;opacity:.8}
+.digital-future.home-page .app-panel.world-panel{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);background:#101b18;border-color:#42654e}
+.digital-future.home-page .app-panel.world-panel::before,.digital-future.home-page .app-panel.world-panel::after{content:none}
+.digital-future.home-page .app-panel.world-panel .panel-visual{min-height:340px;background:radial-gradient(ellipse at 48% 48%,#275d42 0%,#11372b 47%,#10201b 85%)}
+.digital-future.home-page .app-panel.world-panel .world-art{opacity:.94}
+.digital-future.home-page .app-panel.world-panel .panel-visual img{position:relative;z-index:1;width:clamp(100px,14vw,184px);max-width:37%;transform:translateY(var(--art-shift,0px));filter:drop-shadow(0 16px 30px #0009);border-radius:23%}
+.digital-future.home-page .app-panel .discovery-trace{fill:none;stroke:#c9f49c;stroke-width:2.5;stroke-dasharray:14 986;stroke-linecap:round}
+.digital-future.home-page .world-panel .panel-content .panel-meta{font-size:.84rem;letter-spacing:0}
+.digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2.4rem,4.7vw,4.8rem)}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .world-panel.revealed .world-landscape{animation:world-landscape-in .8s cubic-bezier(.22,1,.36,1)}
+ .digital-future.home-page .world-panel.revealed .zip-trace,.digital-future.home-page .world-panel.revealed .discovery-trace{animation:world-travel 2.8s .15s ease-out backwards}
+ @keyframes world-landscape-in{from{opacity:.45}to{opacity:1}}
+ @keyframes world-travel{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+ @media(hover:hover) and (pointer:fine){
+  .digital-future.home-page .world-panel:hover .zip-trace,.digital-future.home-page .world-panel:hover .discovery-trace{animation:world-travel 2.4s ease-out}
+ }
+}
+@media(min-width:721px) and (max-width:1000px){
+ .digital-future.home-page .world-panel .panel-content{padding:24px}
+ .digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2rem,4.6vw,3.4rem)}
+ .digital-future.home-page .world-panel .panel-content .actions{width:100%}
+}
+@media(max-width:720px){
+ .digital-future.home-page .forest-panel.world-panel,.digital-future.home-page .app-panel.world-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;border-radius:18px}
+ .digital-future.home-page .world-panel .panel-visual,.digital-future.home-page .app-panel.world-panel .panel-visual{grid-column:1;grid-row:1;min-height:0;aspect-ratio:1.75}
+ .digital-future.home-page .world-panel .panel-content{grid-column:1;grid-row:2;padding:22px}
+ .digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2.2rem,8vw,3.4rem)}
+ .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#121019 0%,transparent 28%)}
+ .digital-future.home-page .app-panel.world-panel .panel-visual img{width:clamp(80px,24vw,136px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .digital-future.home-page .world-landscape{transform:none!important}
+ .digital-future.home-page .zip-trace,.digital-future.home-page .discovery-trace{animation:none!important}
+}
+
+
+/* ambient-space.css */
+/* A single atmospheric layer, behind every homepage scene. No layout or input interception. */
+.digital-future.home-page{position:relative;isolation:isolate}
+.digital-future.home-page .site-atmosphere{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+.digital-future.home-page .site-atmosphere::before,.digital-future.home-page .site-atmosphere::after{content:"";position:absolute;inset:0;pointer-events:none}
+.digital-future.home-page .site-atmosphere::before{background:radial-gradient(ellipse 52% 64% at 82% 28%,#3b1b5466,transparent 100%),radial-gradient(ellipse 50% 56% at 94% 80%,#335b1840,transparent 100%);opacity:var(--violet-light,1)}
+.digital-future.home-page .site-atmosphere::after{background:radial-gradient(ellipse 56% 65% at 14% 46%,#20583d66,transparent 100%),radial-gradient(ellipse 40% 42% at 72% 95%,#37234d44,transparent 100%);opacity:var(--green-light,.12)}
+.digital-future.home-page .future-hero{isolation:auto}
+.digital-future.home-page .future-hero::before{background:none}
+.digital-future.home-page .future-hero{padding-bottom:clamp(28px,4vw,48px)}
+.digital-future.home-page .chapter-nav{background:#14111ef2}
+.digital-future.home-page .chapter-nav[data-ready] .chapter-cursor{background:linear-gradient(115deg,#80ff001c,#c866ff19)}
+.digital-future.home-page #projects>.section-heading{display:flex;align-items:center;gap:clamp(16px,3vw,36px);margin-bottom:24px}
+.digital-future.home-page #projects>.section-heading::after{content:"";flex:1;min-width:16px;height:1px;background:linear-gradient(90deg,#c866ff60,#80ff0030,transparent)}
+.digital-future.home-page .product-stage{gap:clamp(28px,4vw,56px);position:relative}
+.digital-future.home-page .product-stage::before{content:"";position:absolute;top:10%;bottom:10%;left:50%;width:1px;z-index:-1;background:linear-gradient(180deg,transparent,#c866ff70 35%,#80ff0070 65%,transparent);pointer-events:none}
+.digital-future.home-page .world-panel{box-shadow:0 12px 40px #00000025}
+.digital-future.home-page .forest-panel.world-panel{border-color:#6b498164;background:linear-gradient(125deg,#1d1429,#121019 65%)}
+.digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(90deg,#121019 0%,#12101955 12%,transparent 35%),linear-gradient(0deg,#12101988,transparent 35%)}
+.digital-future.home-page .app-panel.world-panel{border-color:#52794e80;background:linear-gradient(240deg,#17291e,#101b18 65%)}
+/* Let the secondary area breathe while retaining its integrated click targets. */
+.digital-future.home-page .secondary-zone{position:relative;gap:clamp(24px,4vw,48px);padding-top:28px;border-top:1px solid #c866ff30}
+.digital-future.home-page .secondary-zone h2{margin-bottom:16px}
+.digital-future.home-page .signal-link{background:linear-gradient(145deg,#241633db,#15131ef5 85%);border-color:#5a3d6c80;box-shadow:0 10px 24px #00000014}
+.digital-future.home-page .signal-link.news-signal{background:linear-gradient(145deg,#1d2b18dd,#15131ef5 85%);border-color:#52664380}
+.digital-future.home-page .signal-link:hover{border-color:var(--purple)}
+.digital-future.home-page .signal-link.news-signal:hover{border-color:var(--accent)}
+.digital-future.home-page footer{background:transparent}
+@media(max-width:720px){
+ .digital-future.home-page .site-atmosphere::before{background:radial-gradient(ellipse 88% 55% at 75% 16%,#3b1b5455,transparent 100%)}
+ .digital-future.home-page .site-atmosphere::after{background:radial-gradient(ellipse 90% 60% at 12% 45%,#20583d55,transparent 100%)}
+ .digital-future.home-page .forest-panel .world-landscape::after{background:linear-gradient(0deg,#121019 0%,transparent 28%)}
+ .digital-future.home-page .secondary-zone{padding-top:20px;gap:26px}
+ .digital-future.home-page .product-stage{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .digital-future.home-page .site-atmosphere::before{opacity:1!important}
+ .digital-future.home-page .site-atmosphere::after{opacity:.22!important}
+}
+
+
+/* Final typographic direction: scope to the two requested page families. */
+.digital-future{--editorial-space:clamp(28px,4.2vw,60px)}
+.digital-future.home-page .future-hero{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);min-height:clamp(380px,39vw,540px)}
+.digital-future.home-page .hero-copy{container-type:inline-size}
+.digital-future.home-page .wordmark{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(4rem,9.3vw,9rem);font-size:clamp(3.8rem,22cqi,9rem);line-height:.86;letter-spacing:-.075em;font-weight:850;margin:0 0 26px;overflow-wrap:normal}
+.digital-future.home-page .wordmark span{display:block;max-width:100%;overflow-wrap:normal}
+.digital-future.home-page .wordmark span:last-child{padding-left:.24em}
+.digital-future.home-page .hero-copy>p{font-size:clamp(1.05rem,1.65vw,1.42rem);font-weight:500;line-height:1.45;max-width:34ch;margin-bottom:22px}
+.digital-future.home-page .explore-link{font-size:.95rem;gap:12px}
+.digital-future.home-page .brand-stage{max-height:510px}
+.digital-future.home-page #projects>.section-heading{margin:0 0 26px}
+.digital-future.home-page #projects>.section-heading h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.055em;font-weight:780;line-height:1.05}
+.digital-future.home-page #projects>.section-heading::after{opacity:.7}
+.digital-future.home-page .product-stage{gap:var(--editorial-space)}
+.digital-future.home-page .world-panel .panel-content{padding:clamp(24px,3.6vw,48px)}
+.digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2.4rem,4.45vw,4.45rem);line-height:1.03;letter-spacing:-.055em;margin-bottom:14px;font-weight:800;overflow-wrap:normal}
+.digital-future.home-page .world-panel .panel-content .panel-meta{font-size:.83rem;color:#c7c2d0;font-weight:550;margin-bottom:12px}
+.digital-future.home-page .world-panel .panel-content>p:not(.panel-meta){max-width:39ch;line-height:1.6;margin-bottom:24px}
+.digital-future.home-page .world-panel .panel-content .actions{gap:10px}
+.digital-future.home-page .world-panel .panel-content .button{border-radius:11px;min-height:46px}
+.digital-future.home-page .secondary-zone{margin-top:var(--editorial-space)}
+.digital-future.home-page .secondary-zone h2{font-size:clamp(1.35rem,2.1vw,1.85rem);letter-spacing:-.035em;font-weight:750}
+.digital-future.home-page .signal-link strong{font-weight:720;letter-spacing:-.02em}
+.digital-future.home-page .signal-link small,.digital-future.home-page .signal-link time{line-height:1.5}
+.digital-future.about-page .identity-stage{padding:clamp(20px,4vw,52px) 0 var(--editorial-space);gap:clamp(20px,4vw,56px)}
+.digital-future.about-page .identity-stage h1{font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.05;letter-spacing:-.06em;max-width:15ch;text-wrap:balance;font-weight:800}
+.digital-future.about-page .identity-stage .hero-copy>p{font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.6;color:var(--muted)}
+.digital-future.about-page .support-section{margin-top:var(--editorial-space)}
+.digital-future.about-page .support-section h2{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.1;letter-spacing:-.045em;font-weight:750;margin-bottom:22px}
+.digital-future.about-page .support-entry{padding:clamp(18px,2.5vw,30px);gap:clamp(14px,2vw,24px)}
+.digital-future.about-page .support-entry h3{font-size:1.45rem;letter-spacing:-.03em}
+.digital-future.about-page .support-entry p{max-width:56ch;line-height:1.6}
+.digital-future.about-page .support-notes{gap:clamp(20px,3vw,44px)}
+@media(max-width:1000px){
+ .digital-future.home-page .world-panel .panel-content{padding:24px}
+ .digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2rem,4.2vw,3rem)}
+}
+@media(max-width:720px){
+ .digital-future.home-page .future-hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:10px;padding-block:12px 32px}
+ .digital-future.home-page .wordmark{display:block;font-size:clamp(2rem,9.3vw,4rem);font-size:clamp(1.8rem,11.8cqi,4rem);line-height:1.04;letter-spacing:-.065em;margin-bottom:12px}
+ .digital-future.home-page .wordmark span{display:inline}
+ .digital-future.home-page .wordmark span:last-child{padding-left:0}
+ .digital-future.home-page .hero-copy>p{font-size:1.05rem;margin-bottom:18px}
+ .digital-future.home-page #projects>.section-heading{margin-bottom:18px}
+ .digital-future.home-page .product-stage{gap:24px}
+ .digital-future.home-page .world-panel .panel-content{padding:22px}
+ .digital-future.home-page .world-panel .panel-content h3{font-size:clamp(2rem,8vw,3rem)}
+ .digital-future.home-page .world-panel .panel-content>p:not(.panel-meta){margin-bottom:18px}
+ .digital-future.about-page .identity-stage{padding:8px 0 24px}
+ .digital-future.about-page .identity-stage h1{font-size:clamp(2.2rem,8.5vw,3.5rem);max-width:100%}
+}
+@media(max-width:360px){.digital-future.home-page .world-panel .panel-content{padding:18px}.digital-future.home-page .world-panel .panel-content h3{font-size:1.95rem}}
+@media(prefers-reduced-motion:no-preference){
+ .digital-future.home-page .hero-copy .wordmark span{animation:editorial-title-in .68s cubic-bezier(.22,1,.36,1) backwards}
+ .digital-future.home-page .hero-copy .wordmark span:last-child{animation-delay:90ms}
+ @keyframes editorial-title-in{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:none}}
+ .digital-future.home-page .hero-copy:focus-within .wordmark span{animation:none}
+}

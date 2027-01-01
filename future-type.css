@@ -1,0 +1,12 @@
+/* Final typographic direction: scope to the two requested page families. */
+.digital-future{--editorial-space:clamp(28px,4.2vw,60px)}
+.digital-future.about-page .identity-stage{padding:clamp(20px,4vw,52px) 0 var(--editorial-space);gap:clamp(20px,4vw,56px)}
+.digital-future.about-page .identity-stage h1{font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.05;letter-spacing:-.06em;max-width:15ch;text-wrap:balance;font-weight:800}
+.digital-future.about-page .identity-stage .hero-copy>p{font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.6;color:var(--muted)}
+.digital-future.about-page .support-section{margin-top:var(--editorial-space)}
+.digital-future.about-page .support-section h2{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.1;letter-spacing:-.045em;font-weight:750;margin-bottom:22px}
+.digital-future.about-page .support-entry{padding:clamp(18px,2.5vw,30px);gap:clamp(14px,2vw,24px)}
+.digital-future.about-page .support-entry h3{font-size:1.45rem;letter-spacing:-.03em}
+.digital-future.about-page .support-entry p{max-width:56ch;line-height:1.6}
+.digital-future.about-page .support-notes{gap:clamp(20px,3vw,44px)}
+@media(max-width:720px){.digital-future.about-page .identity-stage{padding:8px 0 24px}.digital-future.about-page .identity-stage h1{font-size:clamp(2.2rem,8.5vw,3.5rem);max-width:100%}}
