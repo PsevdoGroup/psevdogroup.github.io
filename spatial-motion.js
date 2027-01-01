@@ -3,7 +3,7 @@
 'use strict';
 const stage=document.querySelector('.home-page .brand-stage'),canvas=stage?.querySelector('canvas'),hero=document.querySelector('.future-hero');
 if(!stage||!canvas||!hero)return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),ctx=canvas.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)'),ctx=canvas.getContext('2d');
 if(!ctx)return;
 const panels=[...document.querySelectorAll('.product-panel')];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -13,7 +13,7 @@ const tracks=[
  {r:.73,tilt:.86,rot:1.13,color:'198,102,255',speed:.48,phase:4.4}
 ];
 let width=0,height=0,frame=0,start=0,last=0,visible=true,dirty=true,played=false;
-let x=0,y=0,targetX=0,targetY=0,scroll=0,targetScroll=0,settle=0;
+let x=0,y=0,targetX=0,targetY=0,scroll=0,targetScroll=0,measurePending=true;
 function reset(){
  cancelAnimationFrame(frame);frame=0;last=0;
  stage.classList.remove('spatial-ready');
@@ -73,7 +73,8 @@ function measure(){
 }
 function tick(now){
  frame=0;if(reduced.matches||document.hidden)return;
- if(dirty&&!size())return;
+ if(measurePending){measurePending=false;measure()}
+ if(visible&&dirty&&!size())return;
  if(!start)start=now;
  const dt=last?Math.min(50,now-last):16;last=now;
  const a=1-Math.exp(-dt/105);
@@ -85,18 +86,19 @@ function tick(now){
   stage.style.setProperty('--brand-scale',(1-scroll*.055).toFixed(4));
  }
  const moving=Math.abs(targetX-x)+Math.abs(targetY-y)+Math.abs(targetScroll-scroll)>.004;
- if(visible&&(!played||moving||now<settle))frame=requestAnimationFrame(tick);
+ if(visible&&(!played||moving))frame=requestAnimationFrame(tick);
 }
 function wake(){if(reduced.matches||document.hidden||frame)return;last=0;frame=requestAnimationFrame(tick)}
-function onScroll(){if(reduced.matches)return;measure();wake()}
-function onResize(){dirty=true;if(reduced.matches)return;measure();wake()}
+function onScroll(){if(reduced.matches)return;measurePending=true;wake()}
+function onResize(){dirty=true;if(reduced.matches)return;measurePending=true;wake()}
 stage.addEventListener('pointermove',ev=>{
- if(reduced.matches||ev.pointerType==='touch'||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ if(reduced.matches||ev.pointerType==='touch'||!fine.matches)return;
  const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
  targetX=clamp((ev.clientX-r.left)/r.width*2-1,-1,1);targetY=clamp((ev.clientY-r.top)/r.height*2-1,-1,1);wake();
 });
 function leave(){targetX=targetY=0;wake()}
 stage.addEventListener('pointerleave',leave);stage.addEventListener('pointercancel',leave);
+ fine.addEventListener?.('change',leave);
 window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onResize,{passive:true});
 if('ResizeObserver'in window)new ResizeObserver(onResize).observe(stage);
 if('IntersectionObserver'in window)new IntersectionObserver(entries=>{
