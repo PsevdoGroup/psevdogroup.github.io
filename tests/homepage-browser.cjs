@@ -167,6 +167,38 @@ const server=http.createServer(async(req,res)=>{
     await fallback.close();
    }
   }
+
+  // Shared shell: catalogue routes, product page, navigation and native deep links.
+  for(const lang of ['ru','en']){
+   for(const kind of ['mods','apps','news','about','neposeda']){
+    for(const width of [320,375,721,1440]){
+     const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+     const errors=[];page.on('pageerror',e=>errors.push(e.message));
+     const route=kind==='neposeda'?'/neposeda/'+(lang==='en'?'en/':''):(lang==='en'?'/en/':'/')+kind+'/';
+     await page.goto('http://127.0.0.1:'+server.address().port+route);
+     const label='shell '+lang+' '+kind+' '+width;
+     const geometry=await page.evaluate(()=>{
+      const root=document.documentElement,f=document.querySelector('.bd-footer'),fr=f.getBoundingClientRect();
+      return {viewport:root.clientWidth,scroll:root.scrollWidth,footer:[...f.querySelectorAll('a')].every(e=>{const r=e.getBoundingClientRect();return r.left>=fr.left-1&&r.right<=fr.right+1&&r.height>=30}),index:!!document.querySelector('.bd-page-index')};
+     });
+     assert.ok(geometry.scroll<=geometry.viewport+1,label+' horizontal overflow '+JSON.stringify(geometry));checks++;
+     assert.ok(geometry.footer,label+' footer geometry');checks++;
+     if(kind!=='neposeda'){assert.ok(geometry.index,label+' missing section index');checks++;}
+     if(kind==='mods'){
+      await page.locator('#tab-development').click();
+      assert.equal(await page.locator('#tab-development').getAttribute('aria-selected'),'true');checks++;
+      assert.equal(await page.locator('#development .bd-catalog-art:visible').count(),2);checks++;
+      await page.locator('#tab-development').focus();await page.keyboard.press('ArrowLeft');
+      assert.equal(await page.locator('#tab-published').getAttribute('aria-selected'),'true');checks++;
+      await page.goto('http://127.0.0.1:'+server.address().port+route+'#forest-navigator');
+      assert.ok(await page.locator('#forest-navigator').isVisible(),label+' deep link');checks++;
+     }
+     assert.deepEqual(errors,[],label+' runtime errors');checks++;
+     if([320,1440].includes(width))await page.screenshot({path:'browser-check-output/shell-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
+     await page.close();
+    }
+   }
+  }
   // Ensure the introductory canvas does not keep drawing while the page is idle.
   {
    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});

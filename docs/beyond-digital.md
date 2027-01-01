@@ -18,3 +18,14 @@ Verification: existing three-browser workflow; visual checks are still required.
 - Footer: custom folded mark, readable links, and native back-to-top anchor.
 - New responsive assertions cover both languages, product stories, art label bounds, footer link bounds, and the brand assets.
 - No new third-party dependencies. No changes to product destinations or other pages.
+
+## Concept 04 — shared studio shell
+
+- Concept 03 browser tests passed Chromium and Firefox, but WebKit reported an art-label overflow at 320px. Captions are now in-flow, explicitly aligned in their visual grid cell; the image and overlay share that cell.
+- Consistent header, footer, editorial section markers and catalogue typography in RU/EN.
+- Game mods catalogue retains the native tabs, keyboard behavior and deep links; both development products reuse their visual motifs.
+- App and news catalogues and About/support receive the shared visual identity. Neposeda retains its separate green product language while receiving the studio shell.
+- Legacy redirects and privacy pages are untouched.
+- Added responsive cross-browser assertions for five inner page families in both languages and four viewport widths (40 cases per engine), including catalogue keyboard and hash navigation.
+- All existing href sequences checked; only native back-to-top anchors and stylesheet references added.
+- No live deployment; new browser runs required.

@@ -375,3 +375,20 @@
 @media(prefers-reduced-motion:reduce){
  .digital-future.home-page .bd-backtop span{transform:none;transition:none}
 }
+
+/* Concept 04: avoid WebKit's absolute grid-child positioning ambiguity.
+   Artwork captions share the visual grid cell and align to its lower edge. */
+.digital-future.home-page .world-panel .panel-visual{
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+}
+.digital-future.home-page .world-panel .panel-visual .bd-art-band{
+ position:relative;inset:auto;grid-area:1/1;align-self:end;justify-self:stretch;
+ width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+}
+.digital-future.home-page .world-panel .bd-art-band span{min-width:0;overflow-wrap:anywhere}
+.digital-future.home-page .app-panel.world-panel .panel-visual>img{grid-area:1/1}
+.digital-future.home-page .world-panel .panel-visual>.bd-diagram,
+.digital-future.home-page .forest-panel .panel-visual>.world-landscape{grid-area:1/1}
+@media(max-width:360px){
+ .digital-future.home-page .world-panel .bd-art-band{gap:5px;padding-inline:8px;letter-spacing:0}
+}
