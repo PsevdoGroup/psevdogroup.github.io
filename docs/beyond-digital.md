@@ -56,3 +56,12 @@ Verification: existing three-browser workflow; visual checks are still required.
 - Applied only to short editorial headings and technical labels, with Unicode fallback for uncovered characters. Body copy and product text stay in their existing readable faces. Not a complete type family: no lowercase, italics or additional weights yet.
 - Added real FontFaceSet load and narrow viewport heading checks for both languages. Font loading and actual rendering remain subject to browser CI and visual review.
 - Refined button highlight and footer microinteraction; reduced motion retains static controls.
+
+## Concept 08 — catalogue polish and reliability
+
+- Reviewed Concept 06 Chromium contact sheet across home and five inner-page families; the corrected Concept 07 font passed Chromium, Firefox and WebKit CI.
+- Asymmetric editorial layout for development projects, distinct topographic and diagonal surface patterns, catalogue indexes, and larger original graphics.
+- News timeline edge and numbered Neposeda feature sections reuse existing information. No new release or project claims.
+- Consistent keyboard focus outlines and heading bounds. Body copy remains in the existing system face.
+- Added real WebGL context loss/restore regression for Chromium where the extension is available. If unavailable, logs identify the skipped branch. Unexpected draw exceptions degrade to SVG.
+- New results and visual captures remain to be checked. No live deployment.

@@ -183,6 +183,13 @@ const server=http.createServer(async(req,res)=>{
      });
      assert.ok(geometry.scroll<=geometry.viewport+1,label+' horizontal overflow '+JSON.stringify(geometry));checks++;
      assert.ok(geometry.footer,label+' footer geometry');checks++;
+     const headingFits=await page.evaluate(()=>{
+      const h=document.querySelector('main h1'),r=h.getBoundingClientRect(),range=document.createRange();
+      range.selectNodeContents(h);const b=range.getBoundingClientRect();
+      return b.left>=r.left-2&&b.right<=r.right+2;
+     });
+     assert.ok(headingFits,label+' heading fits');checks++;
+
      if(kind!=='neposeda'){assert.ok(geometry.index,label+' missing section index');checks++;}
      if(kind==='mods'){
       await page.locator('#tab-development').click();
@@ -288,6 +295,23 @@ const server=http.createServer(async(req,res)=>{
     await page.waitForTimeout(350);
     assert.equal(await page.evaluate(()=>window.__pgDraws),idle,lang+' idle GPU must stop');checks++;
     await page.screenshot({path:'browser-check-output/optics-'+lang+'.png'});
+    // Exercise genuine context-loss and restore where the extension is exposed.
+    if(lang==='ru'&&engine==='chromium'){
+     const canLose=await page.evaluate(()=>{
+      const gl=document.querySelector('.bd-optics-canvas').getContext('webgl');
+      window.__pgLossExtension=gl&&gl.getExtension('WEBGL_lose_context');
+      if(!window.__pgLossExtension)return false;
+      window.__pgLossExtension.loseContext();return true;
+     });
+     if(canLose){
+      await page.waitForFunction(()=>document.querySelector('.bd-optics-canvas').dataset.optics==='fallback');
+      assert.ok(await page.locator('.bd-fold-svg').isVisible(),'SVG remains after context loss');checks++;
+      await page.evaluate(()=>window.__pgLossExtension.restoreContext());
+      await page.waitForFunction(()=>document.querySelector('.bd-optics-canvas').dataset.optics==='ready',{},{timeout:15000});
+      assert.ok(await page.locator('.bd-optics-canvas').isVisible(),'GPU restored');checks++;
+      console.log('Optics real context loss/restore: passed');
+     }else console.log('Optics context loss extension unavailable');
+    }
    }
    await page.emulateMedia({reducedMotion:'reduce'});
    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.bd-optics-canvas')).display==='none');

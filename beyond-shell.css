@@ -200,3 +200,60 @@
 @media(forced-colors:active){
  .bd-shell .button.primary:hover{box-shadow:none}
 }
+
+/* Concept 08: individual editorial compositions and legible utility states. */
+.bd-inner .development-grid{
+ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+ gap:clamp(12px,2.4vw,32px);
+}
+.bd-inner .development-entry{isolation:isolate;min-height:250px;padding:clamp(20px,3vw,34px)}
+.bd-inner .development-entry::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;
+ background:repeating-linear-gradient(0deg,transparent 0 23px,#80ff001d 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#80ff001d 23px 24px);
+ mask-image:linear-gradient(125deg,transparent 30%,#000);
+}
+.bd-inner .development-entry:last-child::before{
+ background:repeating-linear-gradient(35deg,transparent 0 22px,#c866ff24 22px 23px);
+}
+.bd-inner .bd-project-index{
+ display:block;color:#c7e9b5;font-family:"PG Aperture Display",ui-monospace,monospace;
+ font-size:.72rem;letter-spacing:.1em;line-height:1.55;margin-bottom:12px;
+}
+.bd-inner .development-entry:last-child .bd-project-index{color:#e0b7f5}
+.bd-inner .development-entry .bd-catalog-art{width:clamp(70px,8vw,108px);height:auto;aspect-ratio:1}
+.bd-inner .development-entry h3{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.2}
+.bd-inner .development-entry p{max-width:45ch}
+.bd-inner .news-feed{position:relative}
+.bd-inner .news-item{position:relative;border-left:1px solid #c866ff45;padding-left:clamp(18px,3vw,38px)}
+.bd-inner .news-item::before{
+ content:"";position:absolute;left:-4px;top:clamp(24px,4vw,48px);
+ width:7px;height:7px;background:#80ff00;transform:rotate(45deg);
+ box-shadow:0 0 12px #80ff0060;
+}
+.bd-inner.neposeda-page .neposeda-features{counter-reset:bd-feature;gap:12px}
+.bd-inner.neposeda-page .neposeda-feature{
+ counter-increment:bd-feature;position:relative;padding-top:clamp(24px,4vw,38px);
+ background:linear-gradient(130deg,#172e24,#122019);
+ border-top-color:#80ff0055;
+}
+.bd-inner.neposeda-page .neposeda-feature::before{
+ content:"0" counter(bd-feature);display:block;margin-bottom:12px;
+ font:500 .85rem/1.2 "PG Aperture Display",ui-monospace,monospace;
+ color:#b6e99a;letter-spacing:.08em;
+}
+.bd-shell a:focus-visible,.bd-shell button:focus-visible,.bd-shell summary:focus-visible{
+ outline:2px solid #fcfaff;outline-offset:3px;
+}
+.bd-shell .project:focus-within,.bd-shell .development-entry:focus-within{overflow:visible}
+.bd-inner .section-intro h1{overflow-wrap:normal;word-break:normal}
+@media(max-width:720px){
+ .bd-inner .development-grid{grid-template-columns:minmax(0,1fr)}
+ .bd-inner .development-entry{min-height:0}
+ .bd-inner .development-entry .bd-catalog-art{width:64px}
+ .bd-inner .section-intro h1{font-size:clamp(1.45rem,6.3vw,2.65rem)}
+ .bd-inner .news-item{padding-left:16px}
+}
+@media(forced-colors:active){
+ .bd-inner .development-entry::before,.bd-inner .news-item::before{display:none}
+ .bd-shell a:focus-visible,.bd-shell button:focus-visible,.bd-shell summary:focus-visible{outline-color:Highlight}
+}

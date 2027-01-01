@@ -112,7 +112,7 @@ function tick(now){
  const dt=last?Math.min(50,now-last):16;last=now;
  elapsed=Math.min(1750,elapsed+dt);phase=elapsed/1000;
  const k=1-Math.exp(-dt/110);x+=(tx-x)*k;y+=(ty-y)*k;
- draw();
+ try{draw();}catch(e){stop();release();unsupported=true;status('fallback');return;}
  if(elapsed<1750||Math.abs(tx-x)+Math.abs(ty-y)>.004)raf=requestAnimationFrame(tick);
  else last=0;
 }
