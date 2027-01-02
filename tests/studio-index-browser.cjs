@@ -41,6 +41,13 @@ const server=http.createServer(async(req,res)=>{try{
 }catch{res.writeHead(404);res.end('Not found')}});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;let browser,checks=0;
  try{browser=await ({chromium,firefox,webkit}[engine]).launch();await fs.mkdir('browser-check-output',{recursive:true});
+ const [staticForest,interactiveForest]=await Promise.all(['landscape','interactive'].map(name=>fs.readFile(path.join(root,'assets','index-freeride-'+name+'.svg'),'utf8')));
+ const cable='<path d="M-30 440Q480 271 952 99"';
+ assert.ok(staticForest.includes(cable)&&interactiveForest.includes(cable));checks++;
+ assert.equal(staticForest.split(cable)[0],interactiveForest.split(cable)[0]);checks++;
+ assert.equal((staticForest.match(/<use href="#fir[012]"/g)||[]).length,145);checks++;
+ assert.ok(['distant-firs','middle-firs','near-firs','foreground-firs'].every(id=>staticForest.includes('id="'+id+'"')));checks++;
+
  for(const lang of ['ru','en']){
   const route=lang==='ru'?'/':'/en/';
   for(const width of [320,375,720,761,850,1024,1440,1920,2560]){
@@ -411,7 +418,7 @@ const server=http.createServer(async(req,res)=>{try{
   await deferred.locator('[data-project="project-freeride"]').click();
   await deferred.locator('[data-ix-ride-control]').waitFor({state:'visible'});
   assert.ok(rideRequests.length>0,lang+' asset fetched on demand');checks++;
-  assert.equal(await deferred.locator('[data-ix-ride-scene] image').getAttribute('href'),'/assets/index-freeride-interactive.svg');checks++;
+  assert.equal(await deferred.locator('[data-ix-ride-scene] image').getAttribute('href'),'/assets/index-freeride-interactive.svg?v=2');checks++;
   const requestCount=rideRequests.length;
   await deferred.locator('[data-project="project-neposeda"]').click();
   await deferred.locator('[data-project="project-freeride"]').click();
@@ -419,7 +426,7 @@ const server=http.createServer(async(req,res)=>{try{
   assert.equal(rideRequests.length,requestCount,lang+' retained interactive asset');checks++;
   await deferred.close();
   const missing=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
-  await missing.route('**/assets/index-freeride-interactive.svg',r=>r.abort());
+  await missing.route(url=>url.pathname==='/assets/index-freeride-interactive.svg',r=>r.abort());
   await missing.goto(base+route);
   assert.ok(await missing.locator('[data-ix-ride-control]').isHidden());checks++;
   assert.ok(await missing.locator('.ix-forest-art').isVisible());checks++;
