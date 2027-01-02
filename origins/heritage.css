@@ -95,3 +95,28 @@ body.heritage{
 @media(max-width:360px){body.heritage{--heritage-width:calc(100% - 24px)}.heritage .brand{font-size:.9rem;gap:5px}.heritage .language{gap:4px}.heritage .project-actions{display:flex}}
 @media(prefers-reduced-motion:reduce){.heritage .project{transition:none}}
 @media(forced-colors:active){body.heritage,.heritage .hero,.heritage .project,.heritage .heritage-github{background:Canvas;color:CanvasText;border:1px solid CanvasText}.heritage .forest-art,.heritage .map-art{background:Canvas}.heritage .forest-art::after{display:none}.heritage .emblem img{mask-image:none;mix-blend-mode:normal}.heritage .project h3{color:CanvasText;text-shadow:none;background:Canvas}.heritage .project-actions .primary,.heritage .description,.heritage .hero-description{color:LinkText}}
+
+/* Heritage 03: preserve reference composition; tighten hierarchy and interaction. */
+@media(min-width:1101px){
+ .heritage .hero{padding-block:26px;margin-block:20px 16px}
+ .heritage .hero h1{font-size:clamp(2.4rem,5vw,4.35rem)}
+ .heritage .emblem img{width:min(100%,216px)}
+ .heritage .spread-heading{margin-bottom:8px}
+}
+.heritage .project h3{font-weight:750;letter-spacing:-.035em}
+.heritage .map-art .app-icon{border-radius:22%;mask-image:radial-gradient(ellipse at center,#000 52%,#000d 68%,transparent 99%)}
+.heritage .project-actions .primary:is(:hover,:focus-visible,:active){background:transparent;color:#eaffd7;text-decoration:underline}
+.heritage .neposeda .project-actions .primary:is(:hover,:focus-visible,:active){background:transparent;color:#f2dfff}
+.heritage .project-actions .primary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.heritage .spread-heading nav{font-size:.8rem}
+@media(max-width:760px){
+ .heritage .site-nav a{min-height:44px;padding-block:2px}
+ .heritage .hero{padding-block:10px}
+ .heritage .emblem img{width:clamp(78px,24vw,140px)}
+ .heritage .hero-description{line-height:1.4}
+ .heritage .spread-heading nav{gap:8px}
+}
+@media(forced-colors:active){
+ .heritage .map-art .app-icon{mask-image:none}
+ .heritage .project-actions .primary:is(:hover,:focus-visible,:active){color:LinkText;background:Canvas}
+}
