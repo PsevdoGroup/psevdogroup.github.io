@@ -37,6 +37,7 @@
     select(index);
     const hash='#'+panels[index].id;
     if(location.hash!==hash)history.pushState(null,'',hash);
+    syncLanguage();
     if(focus)tabs[index].focus();
   }
   tabs.forEach((tab,i)=>{
@@ -51,12 +52,16 @@
       else if(event.key===' '){event.preventDefault();activate(i,true);}
     });
   });
-  function sync(){select(fromHash());}
+  function syncLanguage(){
+    let id=location.hash.slice(1);
+    try{id=decodeURIComponent(id)}catch{}
+    const target=document.getElementById(id);
+    const hash=target&&panels.some(p=>p===target||p.contains(target))?location.hash:'#'+panels[Math.max(0,selected)].id;
+    document.querySelectorAll('.language-switch a[hreflang]').forEach(a=>{a.hash=hash;});
+  }
+  function sync(){select(fromHash());syncLanguage();}
   window.addEventListener('hashchange',sync);
   window.addEventListener('popstate',sync);
-  document.querySelectorAll('.language-switch a[hreflang]').forEach(a=>a.addEventListener('click',()=>{
-    a.hash=location.hash||'#published';
-  }));
   sync();
   const target=document.getElementById(location.hash.slice(1));
   if(target&&panels.some(p=>p!==target&&p.contains(target)))requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));

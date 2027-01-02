@@ -17,7 +17,7 @@ paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode("utf
 manifest = []
 for name in sorted(p for p in paths if p):
     rel = Path(name)
-    if rel.parts[0] in {".github", "tools", "tests", "docs"} or name == "README.md" or rel.suffix.lower() in {".ttf", ".otf", ".woff", ".woff2"}:
+    if rel.parts[0] in {".github", "tools", "tests", "docs"} or name == "README.md" or (rel.suffix.lower() in {".ttf", ".otf", ".woff", ".woff2"} and name not in {"assets/type/golos-text.ttf", "assets/type/lora.ttf", "assets/type/golos-text.woff2", "assets/type/lora.woff2"}):
         continue
     source = root / rel
     if not source.is_file() or source.is_symlink():
@@ -46,7 +46,7 @@ pause
 """
 (out / "Start-preview.cmd").write_bytes(cmd.replace("\n","\r\n").encode("ascii"))
 (out / "README-RU.txt").write_text(
-    "PsevdoGroup — Open Studio\n\n"
+    "PsevdoGroup — Studio Index\n\n"
     "1. Распакуйте весь архив в отдельную папку.\n"
     "2. Для запуска требуется Python 3.8 или новее.\n"
     "3. Windows: дважды нажмите Start-preview.cmd.\n"

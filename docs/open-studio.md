@@ -102,3 +102,57 @@ Owner feedback: no speculative statements about future directions; no recurring 
 - Improved the news typography and support layout. Neposeda support uses its existing product palette; native details now has a plus/minus indicator instead of a disclosure triangle.
 - The original raster brand file is unmodified. Feathered only its presentation edges in the large hero and About placements to soften the square background.
 - Removed unused hidden decorative support markup. All links preserved. Added browser checks for editorial bounds and keyboard disclosure. New CI and visual assessment still required. No deployment.
+
+## Independent design alternative — Index
+Owner feedback after Concept 13: previous redesign still feels like the old site. Separate branch, not an incremental home CSS layer. Replaced both home documents and the home stylesheet completely. Compact original brand rail, paper-colored editorial project index, selectable individual product exhibition, development and news in a shared lower composition. Removed duplicated chapter menu, oversized brand hero, continuous project strips. The previous FreeRide explainer is now in the published mods catalogue, not deleted. All external destinations and current project facts retained. Home prototype only: inner pages remain Concept 13 for comparison; they are not yet a unified Index design. The new browser suite tests the new structure and inner route smoke checks. No deployment.
+
+## Index 02 — common editorial shell
+- Index 01 passed 1,038 assertions across three engines.
+- Replaced all ten inner-page shells and presentation styles with the same original-logo rail and light paper canvas. No Open Studio CSS loaded on the 12 principal pages.
+- Individual layouts for the mod catalogue, development list, app catalogue, product detail, news and support. Existing feature explainer, catalog tabs, gallery loader and links preserved. Removed redundant large About logo; the original mark remains in the persistent rail.
+- Expanded inner browser coverage to six widths per language, shell and keyboard checks, and actual screenshot capture. Local preview includes the new stylesheet. New CI and visual assessment still required. No deployment.
+
+## Index 03 — immersive product exhibition
+- Index 02 passed 1,998 assertions. Actual Russian desktop screenshots showed a coherent but overly plain editorial catalogue.
+- The whole home exhibition now changes atmosphere with the selected project: deep forest green for FreeRide, pale meadow for Neposeda. The titles are integrated into their visual scenes, without the previous arch frame. The original brand colors form a restrained rail edge, not another symbol. No new claims or artificial catalogue counts.
+- Native no-JS anchors still show both projects, and history preserves selection. Reduced motion retains static scenes.
+- Added assertions for actual selected background, title bounds, and selection state. Screenshot captures now start at the clean route, rather than after a tab/keyboard test, and include development separately.
+- New CI and visual review pending. No deployment.
+
+## Index 04 — project as an editorial stage
+- Index 03 passed 2,268 assertions. Actual Chromium captures show that the directory repeats the product name at large scale and the right-hand image still resembles an ordinary thumbnail.
+- Rebuilt both home compositions: compact horizontal project selector, one spacious integrated scene with title, explanation and actions, no separate framed image column. The original logo remains the only studio mark.
+- Created an original screenprint-inspired vector landscape for the FreeRide exhibition, with an explicit conceptual illustration label. Neposeda retains its real app icon and earlier decorative landscape. Neither illustration represents actual gameplay/app screenshots. No new claims or counts.
+- Added layout checks for the integrated stage and new asset. Existing inner-page layouts stay unchanged in this iteration. New browser and visual review required. No deployment.
+
+## Index 05 — editorial studies and product continuity
+- Index 04 passed all three browser engines. Downloaded and inspected actual Russian home screenshots. Local Chromium preview was blocked by the container browser policy; used the CI screenshots instead.
+- Added two original abstract editorial studies for the existing development projects: contour/path artwork for Navigator and layered geometry for Unlimited Inventory. They are decorative illustrations, not screenshots, map data, features or new project logos. Applied consistently on home and development catalogue; no fictitious claims or fixed counts.
+- Integrated the FreeRide catalogue presentation with the new home landscape, removed the duplicated decorative title and joined its explainer to the same visual surface.
+- Refined news typography using contrasting serif article titles and increased desktop navigation legibility. Original logo file and palette preserved.
+- New browser assertions for both studies and development geometry. No deployment; Index 05 still needs CI and visual assessment.
+
+## Index 06 — responsive integrity and native continuity
+- Index 05 local package built successfully, but the browser suite detected horizontal overflow after switching to the development catalogue in Chromium and Firefox. Do not treat Index 05 as fully verified.
+- Constrained the decorative studies to their grid track and removed the 180px minimum height that can transfer an oversized minimum width via aspect ratio. Added detailed per-width diagnostics for actual development bounds. This is a proposed fix until CI confirms it.
+- Replaced the remaining arch-style study cropping with open fades; refined the exhibition typography and selected state. Native cross-document content transitions are progressive enhancement only, with static reduced-motion fallback and ordinary browser history.
+- Preserved the selected home project across RU/EN language changes. Added language-switch regression checks.
+- No new offerings, fixed counts, replacement brand mark or external runtime. No deployment.
+
+## Index 07 — studio identity instead of a product-dominated homepage
+- Index 06 passed 2,544 assertions, with 18 fact bindings synchronized. Actual Russian desktop capture reviewed; PsevdoGroup visually receded behind the selected product.
+- Replaced the generic Projects header with a compact brand masthead, using the existing lime/violet text colors, not an invented logo or full-height welcome screen. Project heading and real descriptor remain. The original logo remains in the rail; narrow layouts avoid a duplicate wordmark.
+- Rebuilt the About introduction as a dark brand portrait beside the factual description, with the original unmodified brand.webp. Added a consistent lime/violet divider. No future offerings, speculative slogans, numbers or decorative arrows.
+- Browser assertions cover wordmark color and bounds, narrow fallback, original asset and About portrait. New CI and visual assessment required. No deployment.
+
+## Index 08 — open editorial studies
+- Reviewed the actual Index 07 Chromium Russian desktop home capture; the masthead restores the brand, but the development area still appears as a thumbnail list. Chromium passed 896 assertions; remaining Index 07 engine results were pending at the initial review.
+- Replaced the lower two-column thumbnail list with full-width illustrated development spreads and a separate editorial news composition. Existing illustrations, titles, facts and destinations retained. No new artwork claim, arrows, fixed counts or substitute logo.
+- Added keyboard project selection using Left/Right/Home/End while keeping native links, browser history and no-JS fallback.
+- Added checks for editorial bounds and keyboard focus. New CI and visual assessment required. No deployment.
+
+## Index 09 — typographic rhythm and asymmetric editorial spread
+- Index 08 passed 2,760 assertions, 920 in each engine. Actual Chromium RU desktop capture reviewed: the development area remained two nearly identical horizontal strips.
+- Changed development presentation to an open staggered editorial spread, with distinct image/title order for the actual two projects. Organic image masks remove the rectangular thumbnail appearance. Additional projects flow through the grid rather than depending on a fixed item count.
+- Introduced a consistent serif hierarchy for editorial section headings and inner-page introductions, leaving the original logo and colored brand name unchanged. Uses local system typefaces, not a bespoke font or a new identity mark.
+- Added layout and synthetic additional-project regression checks. New CI and visual assessment still required. No deployment.

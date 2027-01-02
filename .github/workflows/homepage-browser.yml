@@ -3,6 +3,18 @@ on:
   pull_request:
     paths:
       - 'open-studio.css'
+      - 'studio-index.css'
+      - 'studio-index-atmosphere.css'
+      - 'studio-index-poster.css'
+      - 'studio-index-inner.css'
+      - 'studio-index.js'
+      - 'studio-index-context.js'
+      - 'studio-index-language.js'
+      - 'catalog-tabs.js'
+      - 'assets/type/**'
+      - 'assets/index-*.svg'
+      - 'tests/studio-index-browser.cjs'
+      - 'AGENTS.md'
       - 'open-studio-feature.js'
       - 'open-studio-chapters.js'
       - 'data/project-info.json'
@@ -54,7 +66,12 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: node tools/sync-project-info.cjs --check
-      - run: node tests/open-studio-browser.cjs
+      - run: node tests/studio-index-browser.cjs
+      - name: Record visual audit provenance
+        if: always()
+        run: |
+          mkdir -p browser-check-output
+          node -e "const fs=require('node:fs');const cp=require('node:child_process');const path='browser-check-output';fs.writeFileSync(path+'/visual-audit-manifest.json',JSON.stringify({commit:cp.execSync('git rev-parse HEAD',{encoding:'utf8'}).trim(),runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,browser:process.env.BROWSER,event:process.env.GITHUB_EVENT_NAME,screenshots:fs.readdirSync(path).filter(x=>x.endsWith('.png')).sort()},null,2))"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
