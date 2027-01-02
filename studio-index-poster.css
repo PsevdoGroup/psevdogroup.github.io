@@ -245,3 +245,8 @@
 .ix-home .ix-app .ix-route-details{min-height:calc(4.6em + 30px)}
 @media(max-width:760px){.ix-home .ix-app .ix-route-details{min-height:0}}
 @media(forced-colors:active){.ix-home .ix-app .ix-route-details .ix-route-more{color:LinkText}}
+
+/* Index 44 — inline feature destinations: no extra navigation block. */
+.ix-home .ix-forest .ix-freeride-feature-links a{text-decoration:underline;text-decoration-color:#c5dbb9;text-underline-offset:.2em;text-decoration-thickness:1px;color:inherit}
+@media(forced-colors:none){.ix-home .ix-forest .ix-freeride-feature-links a:hover,.ix-home .ix-forest .ix-freeride-feature-links a:focus-visible{color:#80ff00;text-decoration-color:currentColor}}
+@media(forced-colors:active){.ix-home .ix-forest .ix-freeride-feature-links a{color:LinkText;text-decoration-color:LinkText}}

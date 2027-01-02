@@ -233,6 +233,7 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(first!==end&&await ride.inputValue()==='0',label+' reverse movement');checks++;
    await ride.evaluate(e=>{e.value='65';e.dispatchEvent(new Event('input',{bubbles:true}));e.blur()});
    assert.equal(await rider.getAttribute('transform'),start);checks++;
+   assert.deepEqual(await page.locator('.ix-freeride-feature-links a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),['long','up','logs'].map(key=>route+'mods/#freeride-feature-'+key));checks++;
 
 
    assert.equal(await page.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
@@ -329,6 +330,11 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(await journey.locator('.ix-next-step a[href^="https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/"]').count()===1);checks++;
    await go(journey.locator('.ix-next-step a[href$="#support-freeride"]'),route+'about/#support-freeride');
    await go(journey.locator('#support-freeride a[href$="mods/#freeride"]'),route+'mods/#freeride');
+   await go(journey.locator('.ix-location a').first(),route);
+   await go(journey.locator('.ix-freeride-feature-links a[href$="#freeride-feature-up"]'),route+'mods/#freeride-feature-up');
+   await journey.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');checks++;
+   assert.ok(await journey.locator('#freeride-feature-up').isVisible());checks++;
+   assert.ok(await journey.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#freeride-feature-up')));checks++;
    await go(journey.locator('.ix-location a').first(),route);
    await journey.locator('[data-project="project-neposeda"]').click();
    const appPath=lang==='ru'?'/neposeda/':'/neposeda/en/';
@@ -484,6 +490,10 @@ const server=http.createServer(async(req,res)=>{try{
      await demo.locator('button[data-feature="logs"]').click();
      assert.equal(await demo.getAttribute('data-mode'),'logs');checks++;
      assert.ok(await demo.locator('.os-route-logs').isVisible());checks++;
+     assert.ok(p.url().endsWith('#freeride-feature-logs'));checks++;
+     assert.ok(await p.locator('.ix-language a[hreflang]').evaluateAll(nodes=>nodes.every(a=>a.hash==='#freeride-feature-logs')));checks++;
+     await p.goBack();await p.waitForURL(base+dest+'#freeride-feature-up');
+     await p.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');checks++;
 
      await p.locator('#tab-development').click();assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
      assert.ok(await p.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#development')),dest+' language URLs updated before click');checks++;

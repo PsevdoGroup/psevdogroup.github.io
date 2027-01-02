@@ -49,7 +49,31 @@
    }
    frame=requestAnimationFrame(step);
   }
-  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.feature,true)));
+  // Stable feature URLs preserve the selected illustration through language
+  // changes and browser history, without forcing a scroll on button clicks.
+  const defaultMode=section.dataset.mode;
+  const deepLinks=captions.every(c=>c.id);
+  function modeFromHash(){
+   return deepLinks&&captions.find(c=>'#'+c.id===location.hash)?.dataset.modeCaption;
+  }
+  function syncMode(){
+   const mode=modeFromHash();
+   if(mode&&section.dataset.mode!==mode)select(mode,false);
+   else if(!mode&&(!location.hash||['#freeride','#published','#freeride-features-title'].includes(location.hash))&&section.dataset.mode!==defaultMode)select(defaultMode,false);
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+   select(b.dataset.feature,true);
+   const target=captions.find(c=>c.dataset.modeCaption===b.dataset.feature);
+   if(deepLinks&&target&&location.hash!=='#'+target.id){
+    history.pushState(null,'','#'+target.id);
+    // Keep the catalog's language links synchronized with pushState.
+    window.dispatchEvent(new Event('hashchange'));
+   }
+  }));
+  if(deepLinks){
+   window.addEventListener('hashchange',syncMode);
+   window.addEventListener('popstate',syncMode);
+  }
   const onPreference=()=>{if(reduced.matches)finish()};
   if(reduced.addEventListener)reduced.addEventListener('change',onPreference);else reduced.addListener(onPreference);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
@@ -59,6 +83,6 @@
    });
    observer.observe(section);
   }
-  select(section.dataset.mode,false);options.hidden=false;
+  select(modeFromHash()||defaultMode,false);options.hidden=false;
  }
 })();
