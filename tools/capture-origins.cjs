@@ -1,6 +1,9 @@
 'use strict';
 const fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const {execFileSync}=require('node:child_process'),{chromium}=require('playwright');
+const {execFileSync}=require('node:child_process'),playwright=require('playwright');
+const engine=process.env.ORIGINS_BROWSER||'chromium';
+assert.ok(['chromium','firefox','webkit'].includes(engine),'Unsupported browser: '+engine);
+const concepts=engine==='chromium'?['identity','worlds','signal','continuum']:['continuum'];
 const root=path.resolve(__dirname,'..'),out=path.join(root,'design-concept-output');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.json':'application/json','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{try{
@@ -9,10 +12,10 @@ const server=http.createServer(async(req,res)=>{try{
  if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');
  res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});res.end(await fs.readFile(p));
 }catch{res.writeHead(404);res.end('Not found')}});
-(async()=>{await fs.mkdir(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch();
-const manifest={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runId:process.env.GITHUB_RUN_ID||null,browser:'chromium',pages:[]};
+(async()=>{await fs.mkdir(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await playwright[engine].launch();
+const manifest={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runId:process.env.GITHUB_RUN_ID||null,browser:engine,pages:[]};
 try{
- for(const lang of ['ru','en'])for(const concept of ['identity','worlds','signal','continuum'])for(const width of [320,375,761,1024,1440,1920]){
+ for(const lang of ['ru','en'])for(const concept of concepts)for(const width of [320,375,761,1024,1440,1920]){
   const route='/origins/'+(lang==='en'?'en/':'')+concept+'/',page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.status()+' '+r.url())});
@@ -156,6 +159,6 @@ try{
    await go(p.locator('#support-neposeda a[href="'+other+'neposeda/"]'),other+'neposeda/');
   }finally{await p.close()}
  }
- console.log('Verified '+manifest.pages.length+' concept viewports');
+ console.log('Verified '+manifest.pages.length+' concept viewports in '+engine);
 }finally{await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
