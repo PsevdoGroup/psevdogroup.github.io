@@ -463,3 +463,36 @@ body.index-studio.ix-inner.neposeda-page .ix-colophon{margin-top:clamp(16px,2.2v
  }
  body.index-studio.ix-inner #neposeda .actions .button.secondary{font-size:.75rem}
 }
+
+/* Index 46 — audit-led app catalogue composition.
+   Bring the product's illustration into the opening, remove the duplicated
+   art caption, and preserve the primary action on narrow screens. */
+@media(max-width:480px){
+ body.index-studio.ix-inner.ix-app-catalog .ix-location{margin-bottom:4px}
+ body.index-studio.ix-inner.ix-app-catalog .section-intro{padding-block:8px 14px;gap:8px}
+ body.index-studio.ix-inner.ix-app-catalog .section-intro h1{font-size:clamp(2rem,8.5vw,2.7rem)}
+ body.index-studio.ix-inner.ix-app-catalog .section-intro p{font-size:.9rem;line-height:1.4}
+ body.index-studio.ix-inner.ix-app-catalog #neposeda{padding-block:8px 20px;gap:12px}
+ body.index-studio.ix-inner.ix-app-catalog #neposeda .neposeda-art{
+  grid-row:1;aspect-ratio:auto;height:clamp(132px,40vw,192px);max-height:none;min-height:0
+ }
+ body.index-studio.ix-inner.ix-app-catalog #neposeda .neposeda-art img{width:clamp(64px,21vw,100px)}
+ body.index-studio.ix-inner.ix-app-catalog #neposeda .project-copy{grid-row:2}
+ body.index-studio.ix-inner.ix-app-catalog #neposeda h2{margin-block:10px 12px}
+ body.index-studio.ix-inner.ix-app-catalog #neposeda .freeride-release-info{margin-top:14px;padding-top:10px}
+ body.index-studio.ix-inner.ix-app-catalog main{padding-bottom:12px}
+ body.index-studio.ix-inner.ix-app-catalog .ix-colophon{margin-top:20px}
+}
+/* Secondary actions belong together rather than wrapping Support alone. */
+@media(min-width:1101px){
+ body.index-studio.ix-home .ix-forest .ix-panel-copy .ix-actions{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 14px
+ }
+ body.index-studio.ix-home .ix-forest .ix-actions .ix-primary{grid-column:1/-1;justify-self:start}
+ body.index-studio.ix-home .ix-forest .ix-actions a:not(.ix-primary){min-width:0;line-height:1.35}
+ body.index-studio.ix-inner.ix-app-catalog #neposeda .actions{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px
+ }
+ body.index-studio.ix-inner.ix-app-catalog #neposeda .actions .button.primary{grid-column:1/-1;justify-self:start}
+ body.index-studio.ix-inner.ix-app-catalog #neposeda .actions .button.secondary{min-width:0;line-height:1.3}
+}

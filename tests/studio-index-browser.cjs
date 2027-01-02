@@ -57,7 +57,7 @@ const server=http.createServer(async(req,res)=>{try{
    page.on('response',r=>{if(/\/assets\/type\/[^?]+\.(?:woff2|ttf)(?:\?|$)/.test(r.url()))fontResponses.push({url:new URL(r.url()).pathname,status:r.status()})});
    await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const label=lang+' '+width;
-   assert.equal(await page.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=10');checks++;
+   assert.equal(await page.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=11');checks++;
 
    const atmosphere=await page.evaluate(()=>{
     const body=getComputedStyle(document.body),art=getComputedStyle(document.querySelector('.ix-dev-art')),foot=getComputedStyle(document.querySelector('.ix-colophon'));
@@ -147,6 +147,10 @@ const server=http.createServer(async(req,res)=>{try{
     return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
    });
    assert.ok(actionOrder,label+' primary actions before optional ride demo');checks++;
+   if(width>=1101){
+    const rows=await page.locator('#project-freeride .ix-actions a').evaluateAll(nodes=>{const r=nodes.map(e=>e.getBoundingClientRect());return r[0].bottom<=r[1].top+1&&Math.abs(r[1].top-r[2].top)<2&&r.every(a=>a.height>=44)});
+    assert.ok(rows,label+' balanced FreeRide action group');checks++;
+   }
    const selector=await page.locator('.ix-project-index').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('.ix-exhibition').getBoundingClientRect();return {width:a.width,exhibition:b.width}});
    assert.ok(selector.width>=selector.exhibition*.7,label+' full-width project selector '+JSON.stringify(selector));checks++;
    const choices=await page.locator('.ix-project-index a').evaluateAll(nodes=>nodes.map(a=>{
@@ -473,7 +477,7 @@ const server=http.createServer(async(req,res)=>{try{
     });
     assert.ok(locationNav.current===1&&locationNav.home===route&&locationNav.fit&&locationNav.touch,dest+' location trail '+JSON.stringify(locationNav));checks++;
 
-    assert.equal(await p.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=10');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=11');checks++;
     const atmosphere=await p.evaluate(()=>{const s=getComputedStyle(document.body);return {background:s.backgroundColor,color:s.color,footer:getComputedStyle(document.querySelector('.ix-colophon')).borderTopLeftRadius}});
     assert.ok(atmosphere.background==='rgb(32, 27, 42)'&&atmosphere.color==='rgb(252, 250, 255)'&&atmosphere.footer!=='0px',dest+' dark editorial shell '+JSON.stringify(atmosphere));checks++;
 
@@ -542,11 +546,17 @@ const server=http.createServer(async(req,res)=>{try{
     if(kind==='apps'){
      const art=await p.locator('.neposeda-card').evaluate(e=>{
       const a=e.querySelector('.neposeda-art').getBoundingClientRect(),c=e.querySelector('.project-copy').getBoundingClientRect(),b=e.getBoundingClientRect(),i=e.querySelector('img');
-      return {left:a.right<=c.left+1,below:c.bottom<=a.top+1,fit:[a,c].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),icon:i.getAttribute('src')==='/neposeda/assets/icon.svg'&&i.complete&&i.naturalWidth>0,route:e.querySelectorAll('.ix-catalog-route').length};
+      return {left:a.right<=c.left+1,below:c.bottom<=a.top+1,above:a.bottom<=c.top+1,artBottom:a.bottom+scrollY,caption:e.querySelectorAll('.neposeda-art small').length,fit:[a,c].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),icon:i.getAttribute('src')==='/neposeda/assets/icon.svg'&&i.complete&&i.naturalWidth>0,route:e.querySelectorAll('.ix-catalog-route').length};
      });
-     assert.ok(art.fit&&art.icon&&art.route===1&&(width>760?art.left:art.below),dest+' '+width+' app catalog spread '+JSON.stringify(art));checks++;
+     assert.ok(art.fit&&art.icon&&art.route===1&&art.caption===0&&(width>760?art.left:width<=480?art.above&&art.artBottom<=900:art.below),dest+' '+width+' app catalog spread '+JSON.stringify(art));checks++;
      assert.equal(await p.locator('#neposeda').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');checks++;
      assert.equal(await p.locator('.neposeda-art').evaluate(e=>getComputedStyle(e,'::before').display),'none');checks++;
+     if(width<=480||width>=1101){
+      const actions=await p.locator('#neposeda .actions a').evaluateAll(nodes=>{
+       const r=nodes.map(e=>e.getBoundingClientRect());return {rows:r[0].bottom<=r[1].top+1&&r.slice(1).every(a=>Math.abs(a.top-r[1].top)<2),touch:r.every(a=>a.height>=44),primaryBottom:r[0].bottom+scrollY};
+      });
+      assert.ok(actions.rows&&actions.touch&&(width>480||actions.primaryBottom<=900),dest+' balanced catalog actions '+JSON.stringify(actions));checks++;
+     }
     }
     if(kind==='mods'||kind==='apps'){
      const intro=await p.locator('.section-intro').evaluate(e=>{
