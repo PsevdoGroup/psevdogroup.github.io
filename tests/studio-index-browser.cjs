@@ -444,6 +444,14 @@ const server=http.createServer(async(req,res)=>{try{
      assert.equal(await p.locator('.ix-adventure-story .ix-adventure-glyph').count(),4);checks++;
      const story=await p.locator('.ix-adventure-story').evaluate(e=>{const b=e.getBoundingClientRect();return [...e.querySelectorAll('h3,.ix-adventure-glyph')].every(x=>{const a=x.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1})});
      assert.ok(story,dest+' adventure story fit');checks++;
+     const journeyLayout=await p.locator('.ix-journey').evaluate(e=>{
+      const nodes=[...e.querySelectorAll('article')].map(a=>{const r=a.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
+      return {nodes,route:getComputedStyle(e.querySelector('.ix-journey-line')).display,background:[...e.querySelectorAll('article')].every(a=>getComputedStyle(a).backgroundColor==='rgba(0, 0, 0, 0)')};
+     });
+     const n=journeyLayout.nodes;
+     assert.ok(n.length===4&&journeyLayout.background&&(width>=1250?n.every((v,i)=>!i||v.x>=n[i-1].right-1)&&journeyLayout.route!=='none':width<=760?n.every((v,i)=>!i||v.y>=n[i-1].bottom-1)&&journeyLayout.route==='none':n[1].x>n[0].x&&n[2].y>=n[0].bottom-1),dest+' sequential adventure route '+JSON.stringify(journeyLayout));checks++;
+     assert.equal(await p.locator('.ix-journey-finish .button.primary').getAttribute('href'),'https://www.rustore.ru/catalog/app/ru.neposeda.app');checks++;
+
      await p.locator('.hero a[href="#features"]').click();assert.ok(p.url().endsWith('#features'));checks++;
      assert.ok(await p.locator('.os-app-privacy').isVisible());checks++;
     }
