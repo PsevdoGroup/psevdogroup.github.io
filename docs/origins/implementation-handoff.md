@@ -1,2 +1,4 @@
 # Prototype handoff
 Read AGENTS.md, DESIGN.md, design-contract.md and docs/design-origins.md. Open /origins/ in the local preview. The six static pages are isolated from the unchanged Index 46 entry points. Shared CSS and extracted original map at /origins/. Links navigate to real catalog, feature, news and support pages. No replacement of production, no new dependencies. After visual review select one design before porting it consistently through inner pages and restoring interactive demos within the new layout. Run existing baseline CI plus Design concept comparison, verify fresh screenshot artifacts, then assess desktop/mobile. Do not claim this is the completed redesign.
+
+Continuum adds /origins/continuum/ and /origins/en/continuum/. The previous three pages remain available. CI now covers four directions. Inspect the new version against the old screenshots before deciding whether to adopt it; prototypes still link to the proven Index 46 inner pages.

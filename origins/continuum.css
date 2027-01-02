@@ -1,0 +1,101 @@
+/* Continuum — a studio introduction flowing into a single two-world panorama.
+   Keep the supplied brand.webp unchanged. Fade only its outer background. */
+.continuum{
+ --night:#090910;
+ --forest:#10181a;
+ --map:#152b24;
+ --hero-violet:#c866ff10;
+ --hero-lime:#80ff000b;
+ background:var(--night)
+}
+.continuum .site-header{border-bottom-color:var(--rule)}
+.continuum .hero{
+ grid-template-columns:minmax(0,1.58fr) minmax(0,.82fr);
+ gap:clamp(16px,3vw,52px);
+ min-height:clamp(280px,26vw,420px);
+ padding-block:clamp(18px,2.4vw,36px);
+ position:relative;isolation:isolate
+}
+.continuum .hero::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(ellipse at 18% 44%,var(--hero-violet),transparent 58%),radial-gradient(ellipse at 82% 45%,var(--hero-lime),transparent 55%);
+ pointer-events:none
+}
+.continuum .hero h1{font-size:clamp(3rem,7.3vw,8.3rem);line-height:1.04}
+.continuum .hero h1 .brand-word{display:flex;flex-wrap:wrap}
+.continuum .intro{font-size:clamp(1.05rem,2.05vw,1.85rem);max-width:29ch;margin-top:18px}
+.continuum .intro-actions{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;margin-top:20px}
+.continuum .intro-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;color:var(--muted)}
+.continuum .intro-actions .explore{margin:0;border-bottom:1px solid var(--lime);text-decoration:none;color:var(--lime)}
+.continuum .intro-actions .explore:hover{color:var(--paper)}
+.continuum .emblem{position:relative;isolation:isolate}
+.continuum .emblem img{width:min(100%,360px);filter:none;mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.continuum .projects{width:100%;max-width:1600px;padding-inline:0;position:relative;isolation:isolate}
+.continuum .spread-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-inline:var(--gutter);padding-block:10px;border-bottom:1px solid var(--rule)}
+.continuum .spread-heading h2{font-size:clamp(1.35rem,2.3vw,2.3rem);font-weight:550;letter-spacing:-.04em}
+.continuum .spread-heading nav{display:flex;gap:clamp(16px,2.6vw,36px);flex-wrap:wrap}
+.continuum .spread-heading a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.88rem}
+.continuum .spread-heading a:hover{color:var(--paper)}
+/* One continuous surface, two deliberately unequal regions; no card borders. */
+.continuum .project-spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);position:relative;isolation:isolate;align-items:stretch}
+.continuum .project-spread::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 18% 26%,var(--forest),transparent 67%),radial-gradient(ellipse at 83% 30%,var(--map),transparent 68%)}
+.continuum .project{display:flex;align-items:flex-end;min-height:clamp(365px,31vw,510px);padding:clamp(24px,3vw,48px) var(--gutter) clamp(28px,3vw,44px);isolation:isolate}
+.continuum .freeride{padding-right:clamp(20px,3vw,48px)}
+.continuum .neposeda{padding-left:clamp(20px,3vw,48px)}
+.continuum .product-art{position:absolute;inset:0;margin:0;z-index:-1;pointer-events:none}
+.continuum .forest-art img{
+ width:100%;height:100%;object-fit:cover;object-position:55% 30%;
+ mask-image:linear-gradient(90deg,#000 0%,#000 68%,transparent 100%),linear-gradient(180deg,#000 0%,#000 18%,#0009 39%,transparent 76%);mask-composite:intersect
+}
+.continuum .forest-art .art-caption{top:12px;bottom:auto;left:var(--gutter);right:auto;text-shadow:0 1px 5px var(--night)}
+.continuum .map-art{inset:0 0 34%;align-items:center}
+.continuum .map-art .map{mask-image:linear-gradient(#000 0%,#000 62%,transparent 100%)}
+.continuum .map-art .app-icon{width:clamp(84px,10.5vw,160px);transform:translateY(-8%)}
+.continuum .product-copy{width:100%;max-width:540px}
+.continuum .product-type{margin-bottom:8px;color:var(--muted)}
+.continuum .project h3{font-size:clamp(2.6rem,5.1vw,6.3rem);line-height:1.06}
+.continuum .description{margin-top:10px;max-width:43ch;font-size:clamp(.95rem,1.25vw,1.13rem)}
+.continuum .project-actions{margin-top:14px;gap:4px 20px}
+.continuum .project-actions a:not(.primary){color:var(--paper)}
+.continuum .neposeda .project-actions .primary{background:var(--green)}
+.continuum .lower{padding-block:clamp(32px,5vw,72px);border-top:1px solid var(--rule)}
+.continuum .study-list a{grid-template-columns:minmax(72px,110px) minmax(0,1fr);padding-block:8px}
+.continuum .news{border-top:0;padding-top:0}
+.continuum footer nav a:last-child{color:var(--muted)}
+.chooser:has(link[href^="/origins/continuum.css"]) .chooser-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:761px) and (max-width:1024px){
+ .continuum .hero{grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);min-height:260px}
+ .continuum .hero h1{font-size:clamp(3rem,7.2vw,5.4rem)}
+ .continuum .project{min-height:420px;padding-inline:28px}
+ .continuum .forest-art .art-caption{left:28px}
+ .continuum .project h3{font-size:clamp(2.6rem,5vw,4.2rem)}
+}
+@media(max-width:760px){
+ .continuum .hero{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding-block:12px 20px}
+ .continuum .emblem img{width:clamp(124px,38vw,228px)}
+ .continuum .hero h1{font-size:clamp(2.15rem,8.9vw,4.8rem)}
+ .continuum .intro{font-size:1.03rem;margin-top:10px}
+ .continuum .intro-actions{gap:4px 18px;margin-top:6px}
+ .continuum .spread-heading{padding-block:4px;gap:0 16px}
+ .continuum .spread-heading nav{gap:14px}
+ .continuum .spread-heading a{font-size:.8rem}
+ .continuum .project-spread{grid-template-columns:minmax(0,1fr)}
+ .continuum .project{min-height:360px;padding:24px var(--gutter) 26px}
+ .continuum .project-spread::before{background:radial-gradient(ellipse at 44% 15%,var(--forest),transparent 55%),radial-gradient(ellipse at 50% 77%,var(--map),transparent 59%)}
+ .continuum .forest-art img{mask-image:linear-gradient(180deg,#000 0%,#000 22%,#0008 40%,transparent 78%);mask-composite:add}
+ .continuum .map-art{inset:0 0 38%}
+ .continuum .map-art .app-icon{width:clamp(82px,24vw,140px)}
+ .continuum .project h3{font-size:clamp(2.65rem,10vw,4.8rem)}
+ .continuum .project-actions{gap:4px 16px}
+ .continuum .news{border-top:1px solid var(--rule);padding-top:16px}
+ .chooser:has(link[href^="/origins/continuum.css"]) .chooser-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){.continuum .project{min-height:370px}.continuum .intro-actions{gap:2px 14px}.continuum .intro-actions a{font-size:.81rem}}
+@media(forced-colors:active){
+ .continuum{background:Canvas;color:CanvasText}
+ .continuum .hero::before,.continuum .project-spread::before{display:none}
+ .continuum .emblem img,.continuum .forest-art img,.continuum .map-art .map{mask-image:none}
+ .continuum .product-copy{background:Canvas;padding:8px}
+ .continuum .project-type,.continuum .description,.continuum .intro-actions a,.continuum .spread-heading a,.continuum .project-actions a:not(.primary){color:LinkText}
+ .continuum .neposeda .project-actions .primary{background:ButtonFace;color:ButtonText}
+}

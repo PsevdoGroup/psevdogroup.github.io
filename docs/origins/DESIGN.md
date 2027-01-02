@@ -17,3 +17,6 @@ No compulsory animation in prototypes; 150ms link feedback, reduced motion respe
 Only existing actual projects, description, date and destinations. RU/EN parity. No marketing claims or speculative releases.
 ## 9. Anti-patterns
 No admin rail, project-hiding switcher, identical rectangular cards, large white panels, arbitrary counts, third-party imagery, or replacement brand.
+
+## 10. Continuum experiment
+Identity + Worlds, not a fourth palette. Restore the original mark as an expressive introduction and continue directly into a single asymmetric landscape, with two distinct products, native navigation and no fixed sidebar. Use the existing artwork and CSS edge blending, no image replacement. Both project introductions and actions should fit the first desktop viewport at 1440×900. Mobile preserves normal scroll, with the project heading and first primary action early in the flow. Keep the older prototypes unchanged for comparison.

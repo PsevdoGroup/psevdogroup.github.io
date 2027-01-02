@@ -12,7 +12,7 @@ const server=http.createServer(async(req,res)=>{try{
 (async()=>{await fs.mkdir(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch();
 const manifest={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runId:process.env.GITHUB_RUN_ID||null,browser:'chromium',pages:[]};
 try{
- for(const lang of ['ru','en'])for(const concept of ['identity','worlds','signal'])for(const width of [320,375,761,1024,1440,1920]){
+ for(const lang of ['ru','en'])for(const concept of ['identity','worlds','signal','continuum'])for(const width of [320,375,761,1024,1440,1920]){
   const route='/origins/'+(lang==='en'?'en/':'')+concept+'/',page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.status()+' '+r.url())});
@@ -24,6 +24,17 @@ try{
    const entry={route,width,result,errors,files:[]};manifest.pages.push(entry);
    for(const fullPage of [false,true]){const n=lang+'-'+concept+'-'+width+(fullPage?'-full':'-viewport')+'.png';await page.screenshot({path:path.join(out,n),fullPage,animations:'disabled'});entry.files.push(n)}
    assert.ok(result.lang===lang&&result.overflow<=1&&result.projects.length===2&&result.projects.every(p=>p.visible)&&result.images&&result.logo==='/brand.webp'&&result.touch&&!result.arrows&&errors.length===0,JSON.stringify(entry));
+   if(concept==='continuum'){
+    const layout=await page.evaluate(()=>{
+     const hero=document.querySelector('.hero'),logo=hero.querySelector('.emblem img'),projects=document.querySelector('.project-spread'),a=projects.children[0],b=projects.children[1],rect=e=>e.getBoundingClientRect();
+     const ar=rect(a),br=rect(b),heading=rect(document.querySelector('.spread-heading')),links=[...projects.querySelectorAll('.project-actions .primary')].map(rect),mask=getComputedStyle(logo).maskImage;
+     return {logoSrc:logo.getAttribute('src'),mask:mask!=='none',sideBySide:ar.right<=br.left+1&&Math.abs(ar.top-br.top)<2,stacked:ar.bottom<=br.top+1,headingBottom:heading.bottom,firstActions:links.map(x=>x.bottom),fit:[...projects.querySelectorAll('.product-copy')].every(e=>{const r=rect(e),p=rect(e.closest('.project'));return r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1})};
+    });
+    entry.layout=layout;
+    assert.ok(layout.logoSrc==='/brand.webp'&&layout.mask&&layout.fit&&(width>760?layout.sideBySide:layout.stacked),JSON.stringify(entry));
+    if(width===1440)assert.ok(layout.firstActions.every(y=>y<=900),JSON.stringify(entry));
+    if(width<=375)assert.ok(layout.headingBottom<=650&&layout.firstActions[0]<=920,JSON.stringify(entry));
+   }
    if(width===1440){
     const links=await page.locator('a[href^="/"]').evaluateAll(nodes=>[...new Set(nodes.map(a=>a.getAttribute('href')))]);
     for(const url of links){
