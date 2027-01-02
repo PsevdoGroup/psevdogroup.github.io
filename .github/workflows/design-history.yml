@@ -1,0 +1,33 @@
+name: Design history comparison
+on:
+  push:
+    branches: [editorial-studio-origins]
+    paths:
+      - '.github/workflows/design-history.yml'
+      - 'tools/capture-design-history.cjs'
+      - 'docs/design-origins.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/capture-design-history.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-origins-history
+          path: design-history-output/
+          if-no-files-found: error
+          retention-days: 30
