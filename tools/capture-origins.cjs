@@ -49,6 +49,21 @@ try{
     assert.deepEqual(jumps.map(a=>a.href),['#project-freeride','#project-neposeda']);
     assert.ok(jumps.every(a=>a.height>=44),JSON.stringify(jumps));
     if(width<=375)assert.ok(layout.headingBottom<=480&&layout.firstActions[0]<=850&&jumps.every(a=>a.bottom<=480),JSON.stringify(entry));
+    if([320,1440].includes(width)){
+     for(const [id,color] of [['project-freeride','rgb(128, 255, 0)'],['project-neposeda','rgb(200, 102, 255)']]){
+      await page.goto(base+route);
+      const jump=page.locator('.heritage-jump[href="#'+id+'"]');
+      await jump.focus();
+      await Promise.all([page.waitForURL(base+route+'#'+id),jump.press('Enter')]);
+      const target=page.locator('#'+id+':target');
+      assert.ok(await target.isVisible());
+      await page.waitForFunction(({id,color})=>getComputedStyle(document.getElementById(id)).borderTopColor===color,{id,color});
+      assert.equal(await target.evaluate(e=>document.activeElement===e),true,'Keyboard navigation must focus the selected project');
+      const n=lang+'-heritage-'+width+'-selected-'+id+'.png';
+      await page.screenshot({path:path.join(out,n),animations:'disabled'});entry.files.push(n);
+     }
+     await page.goto(base+route);
+    }
    }
    if(width===1440){
     const links=await page.locator('a[href^="/"]').evaluateAll(nodes=>[...new Set(nodes.map(a=>a.getAttribute('href')))]);

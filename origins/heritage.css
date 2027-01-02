@@ -165,3 +165,16 @@ body.heritage{
  .heritage .project-actions .primary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 @media(forced-colors:active){.heritage .project:target{outline:2px solid Highlight;outline-offset:-3px}}
+
+/* Heritage 09 — soften the illustration-to-copy seam without cropping
+   either title or changing the approved two-project composition. */
+@media(forced-colors:none){
+ .heritage .forest-art::after{background:linear-gradient(0deg,var(--heritage-surface) 0%,#090912c9 20%,#09091240 52%,transparent 84%)}
+ .heritage .map-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#191423 0%,#191423bd 15%,#19142328 40%,transparent 65%);pointer-events:none}
+ .heritage .map-art .art-caption{z-index:1}
+ .heritage .project h3{text-shadow:0 2px 12px #090910da}
+ .heritage .project:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ .heritage .freeride:focus-visible{outline-color:#80ff00}
+ .heritage .neposeda:focus-visible{outline-color:#c866ff}
+}
+@media(forced-colors:active){.heritage .project:focus-visible{outline:2px solid Highlight;outline-offset:3px}}
