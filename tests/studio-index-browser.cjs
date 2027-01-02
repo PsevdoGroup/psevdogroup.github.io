@@ -125,6 +125,13 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(actionOrder,label+' primary actions before optional ride demo');checks++;
    const selector=await page.locator('.ix-project-index').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('.ix-exhibition').getBoundingClientRect();return {width:a.width,exhibition:b.width}});
    assert.ok(selector.width>=selector.exhibition*.7,label+' full-width project selector '+JSON.stringify(selector));checks++;
+   const choices=await page.locator('.ix-project-index a').evaluateAll(nodes=>nodes.map(a=>{
+    const b=a.getBoundingClientRect(),purpose=a.querySelector('.ix-project-purpose'),r=purpose.getBoundingClientRect(),glyph=a.querySelector('.ix-choice-glyph');
+    return {project:a.dataset.project,purpose:purpose.textContent.trim(),fit:r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1,touch:b.height>=44,glyph:getComputedStyle(glyph).display!=='none',decorative:glyph.getAttribute('aria-hidden')==='true'};
+   }));
+   assert.ok(choices.length===2&&choices.every(x=>x.purpose.length>5&&x.fit&&x.touch&&x.decorative&&x.glyph===(width>1100)),label+' purpose-led choices '+JSON.stringify(choices));checks++;
+   assert.deepEqual(choices.map(x=>x.project),['project-freeride','project-neposeda']);checks++;
+
    const imprint=await page.locator('.ix-colophon').evaluate(e=>{
     const b=e.getBoundingClientRect(),brand=e.querySelector('.ix-colophon-brand a'),links=[...e.querySelectorAll('.ix-colophon-links a')];
     return {fit:[brand,...links].every(n=>{const r=n.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1}),links:links.length,colors:[...brand.children].map(n=>getComputedStyle(n).color),touch:links.every(n=>n.getBoundingClientRect().height>=44)};

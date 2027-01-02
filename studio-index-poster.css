@@ -156,3 +156,35 @@
  background-color:transparent;border-radius:0;background-size:contain;background-position:center;
 }
 .ix-home .ix-dev-entry:hover .ix-dev-art,.ix-home .ix-dev-entry:focus-within .ix-dev-art{background-position:center}
+
+/* Index 39 — choose a project by its purpose, not only its title.
+   The two line illustrations belong to their actual product concepts. */
+.ix-home .ix-project-index a{
+ grid-template-columns:minmax(0,1fr);align-content:center;
+ gap:0;padding:14px 0;min-height:84px;
+}
+.ix-home .ix-choice-copy{display:grid;min-width:0;gap:4px}
+.ix-home .ix-choice-copy strong{display:block;grid-column:auto}
+.ix-home .ix-project-purpose{font-size:clamp(.8rem,1.05vw,1.04rem);line-height:1.35;color:var(--ex-text);overflow-wrap:break-word}
+.ix-home .ix-choice-meta{display:flex;flex-wrap:wrap;gap:2px 12px;min-width:0;align-items:baseline}
+.ix-home .ix-choice-meta .ix-type,.ix-home .ix-choice-meta .ix-index-detail{margin:0;justify-self:auto}
+.ix-home .ix-choice-glyph{display:none;width:100%;height:auto;color:var(--ex-muted)}
+.ix-home .ix-project-index a[aria-current="true"] .ix-choice-glyph{color:var(--ex-accent)}
+.ix-home .ix-project-index a[aria-current="true"] .ix-project-purpose{font-weight:550}
+@media(min-width:1101px){
+ .ix-home .ix-project-index a{grid-template-columns:minmax(0,1fr) clamp(58px,6.8vw,108px);align-items:center;gap:16px;min-height:96px}
+ .ix-home .ix-choice-glyph{display:block}
+}
+@media(max-width:760px){
+ .ix-home .ix-project-index a{min-height:86px;padding:12px 0}
+ .ix-home .ix-choice-copy{gap:4px}
+ .ix-home .ix-project-purpose{font-size:.77rem}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .ix-home .ix-choice-glyph{transition:color .25s ease,transform .28s var(--ease)}
+ .ix-home .ix-project-index a:hover .ix-choice-glyph,.ix-home .ix-project-index a:focus-visible .ix-choice-glyph{color:var(--ex-accent);transform:translateY(-3px)}
+}
+@media(forced-colors:active){
+ .ix-home .ix-project-purpose,.ix-home .ix-choice-glyph{color:LinkText}
+ .ix-home .ix-project-index a[aria-current="true"] .ix-choice-glyph{color:Highlight}
+}
