@@ -31,6 +31,8 @@ try{
      return {logoSrc:logo.getAttribute('src'),mask:mask!=='none',sideBySide:ar.right<=br.left+1&&Math.abs(ar.top-br.top)<2,stacked:ar.bottom<=br.top+1,headingBottom:heading.bottom,firstActions:links.map(x=>x.bottom),artFit:[...projects.querySelectorAll('.project')].every(p=>{const art=p.querySelector('.product-art'),copy=p.querySelector('.product-copy'),img=art.querySelector('img');return rect(art).bottom<=rect(copy).top+1&&getComputedStyle(img).objectFit==='contain'&&getComputedStyle(img).maskImage==='none'}),artSources:[...projects.querySelectorAll('.product-art > img,.map-plate > img.map')].map(img=>img.getAttribute('src')),wordLine:Math.abs(rect(hero.querySelector('.brand-word span:first-child')).top-rect(hero.querySelector('.brand-word span:last-child')).top)<2,fit:[...projects.querySelectorAll('.product-copy')].every(e=>{const r=rect(e),p=rect(e.closest('.project'));return r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1})};
     });
     entry.layout=layout;
+    const featureLinks=await page.locator('.project-copy .description a').evaluateAll(nodes=>nodes.map(a=>a.hash));
+    assert.deepEqual(featureLinks,['#freeride-feature-long','#freeride-feature-up','#freeride-feature-logs','#feature-discover','#feature-save','#feature-plan']);
     assert.ok(layout.logoSrc==='/brand.webp'&&layout.mask&&layout.fit&&layout.artFit&&layout.artSources.join()==='/origins/continuum-forest.svg,/origins/continuum-map.svg'&&(width>760?layout.sideBySide:layout.stacked),JSON.stringify(entry));
     if(width>=1440)assert.ok(layout.wordLine&&layout.firstActions.every(y=>y<=900),JSON.stringify(entry));
     if(width<=375)assert.ok(layout.headingBottom<=650&&layout.firstActions[0]<=920,JSON.stringify(entry));
@@ -57,6 +59,12 @@ try{
    const entry={route,width,result,errors,files:[]};manifest.pages.push(entry);
    if([320,1440].includes(width))for(const fullPage of [false,true]){const n=lang+'-continuum-'+kind+'-'+width+(fullPage?'-full':'-viewport')+'.png';await page.screenshot({path:path.join(out,n),fullPage,animations:'disabled'});entry.files.push(n)}
    assert.ok(result.lang===lang&&result.overflow<=1&&result.header&&!result.rail&&result.touch&&result.home===home&&!result.broken.length&&!errors.length,JSON.stringify(entry));
+   if(kind==='mods'){
+    const opening=await page.evaluate(()=>{const h=document.querySelector('#freeride .continuum-product-title'),primary=document.querySelector('#freeride .actions .primary'),specs=document.querySelector('#freeride .specs'),tabs=[...document.querySelectorAll('.catalog-tabs a')];return {title:h?.firstChild?.textContent,subtitle:!!h?.querySelector('small'),primaryBottom:primary.getBoundingClientRect().bottom+scrollY,actionsFirst:!!(primary.compareDocumentPosition(specs)&Node.DOCUMENT_POSITION_FOLLOWING),tabs:tabs.every(a=>getComputedStyle(a).backgroundColor==='rgba(0, 0, 0, 0)')}});
+    entry.opening=opening;
+    assert.ok(opening.title==='Free'&&opening.subtitle&&opening.actionsFirst&&opening.tabs,JSON.stringify(entry));
+    if(width<=375)assert.ok(opening.primaryBottom<=900,JSON.stringify(entry));
+   }
    if(['mods','apps','neposeda'].includes(kind)){
     const art=await page.evaluate(k=>{
      const root=document.querySelector(k==='mods'?'#freeride':k==='apps'?'#neposeda':'.hero');
@@ -95,13 +103,13 @@ try{
   const go=async(locator,url)=>{await Promise.all([p.waitForURL(base+url),locator.click()])};
   try{
    await p.goto(base+home);
-   await go(p.locator('#project-freeride .primary'),home+'mods/#freeride');
-   await p.locator('[data-feature="up"]').click();await p.waitForURL(base+home+'mods/#freeride-feature-up');
+   await go(p.locator('#project-freeride .description a[href$="#freeride-feature-up"]'),home+'mods/#freeride-feature-up');
+   await p.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');
    await go(p.locator('.language a[hreflang="'+(lang==='en'?'ru':'en')+'"]'),other+'mods/#freeride-feature-up');
    await p.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');
    await go(p.locator('.brand'),other);
-   await go(p.locator('#project-neposeda .primary'),other+'neposeda/');
-   await go(p.locator('.hero .actions a[href="#features"]'),other+'neposeda/#features');
+   await go(p.locator('#project-neposeda .description a[href$="#feature-plan"]'),other+'neposeda/#feature-plan');
+   assert.ok(await p.locator('#feature-plan:target').isVisible());
    await go(p.locator('.hero .actions a[href$="#support-neposeda"]'),other+'about/#support-neposeda');
    await go(p.locator('#support-neposeda a[href="'+other+'neposeda/"]'),other+'neposeda/');
   }finally{await p.close()}

@@ -187,3 +187,8 @@
 
 /* Continuum 04 — preserve breathing room at 1920px. */
 @media(min-width:1440px){.continuum .hero{padding-block:10px}.continuum .emblem img{width:min(100%,242px)}.continuum .spread-heading{padding-block:2px}.continuum .project{padding-bottom:18px}}
+
+/* Contextual feature links retain the paragraph rhythm and its exact meaning. */
+.continuum .description a{text-decoration:underline;text-decoration-color:#c5dbb980;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media(forced-colors:none){.continuum .description a:hover,.continuum .description a:focus-visible{color:var(--lime);text-decoration-color:currentColor}.continuum .neposeda .description a:hover,.continuum .neposeda .description a:focus-visible{color:var(--green)}}
+@media(forced-colors:active){.continuum .description a{color:LinkText;text-decoration-color:LinkText}}
