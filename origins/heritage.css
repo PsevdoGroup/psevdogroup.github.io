@@ -25,7 +25,7 @@ body.heritage{
 .heritage .hero-description{font-size:.95rem;line-height:1.5;color:var(--muted);max-width:49ch;margin-top:8px}
 .heritage .intro-actions{gap:6px 18px;margin-top:6px}
 .heritage .intro-actions a{font-size:.82rem}
-.heritage .emblem img{width:min(100%,240px);mix-blend-mode:screen;mask-image:none;filter:none}
+.heritage .emblem img{width:min(100%,240px);mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 0%,#000 17%,#000 83%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 17%,#000 83%,transparent 100%);mask-composite:intersect;filter:none}
 .heritage .projects{width:var(--heritage-width);max-width:none;padding:0;margin-inline:auto}
 .heritage .spread-heading{margin:0 0 10px;padding:0;border:0}
 .heritage .spread-heading h2{font-size:1.2rem;font-weight:700}
@@ -37,12 +37,15 @@ body.heritage{
 .heritage .project:focus-within,.heritage .freeride:hover{border-color:#80ff00a0}
 .heritage .neposeda:focus-within,.heritage .neposeda:hover{border-color:#c866ffbd}
 .heritage .project .product-art{margin:0;width:100%;height:100%;grid-row:1;overflow:hidden;align-self:stretch}
-.heritage .forest-art{background:linear-gradient(0deg,#090912df,transparent 85%),url('/forest-hero.svg') center 48%/cover no-repeat}
-.heritage .forest-art img{visibility:hidden}
+.heritage .emblem{isolation:auto}
+.heritage .forest-art{background:#10181a}
+.heritage .forest-art img{width:100%;height:100%;object-fit:cover;object-position:center 48%;mask-image:none}
+.heritage .forest-art::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#090912df,transparent 85%);pointer-events:none}
+.heritage .forest-art .art-caption{z-index:1}
 .heritage .forest-art .art-caption,.heritage .map-art .art-caption{top:12px;right:12px;left:auto;bottom:auto;padding:4px 8px;color:#f2ecf8;background:#090911c0;border-radius:5px;text-shadow:none}
 .heritage .map-art{background:radial-gradient(ellipse at 70% 40%,#245e3d,#052d25 75%)}
 .heritage .map-art .map-plate{width:100%;height:100%;aspect-ratio:auto}
-.heritage .map-art .map{object-fit:cover;opacity:.26;mask-image:linear-gradient(90deg,transparent 15%,#000 75%)}
+.heritage .map-art .map{object-fit:contain;opacity:.26;mask-image:none}
 .heritage .map-art .app-icon{left:auto;right:6%;top:50%;transform:translateY(-50%);width:clamp(78px,11vw,136px);max-width:34%;filter:drop-shadow(0 8px 18px #0005)}
 .heritage .product-copy{position:static;grid-row:2;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;width:auto;max-width:none;padding:18px 22px 14px;min-width:0}
 .heritage .project h3{position:absolute;top:calc(var(--heritage-art) - 62px);left:22px;right:22px;z-index:1;font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.05;letter-spacing:-.05em;font-weight:850;margin:0;text-shadow:0 2px 10px #090910b0;pointer-events:none}
@@ -73,14 +76,14 @@ body.heritage{
  .heritage .heritage-github{grid-column:3;grid-row:1;font-size:.73rem;padding:0 8px}
  .heritage .site-nav{grid-column:1/-1;grid-row:2;gap:0 4px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
  .heritage .site-nav a{font-size:.76rem;padding:4px 6px}
- .heritage .hero{grid-template-columns:minmax(0,1fr);text-align:center;gap:8px;margin:14px auto 16px;padding:18px 14px;border-radius:16px 16px 22px 16px}
+ .heritage .hero{grid-template-columns:minmax(0,1fr);text-align:center;gap:4px;margin:12px auto 12px;padding:14px 14px;border-radius:16px 16px 22px 16px}
  .heritage .hero h1{font-size:clamp(2rem,8.5vw,3.5rem)}
  .heritage .hero h1 .brand-word{justify-content:center}
- .heritage .emblem img{width:clamp(100px,28vw,170px)}
+ .heritage .emblem img{width:clamp(90px,26vw,160px)}
  .heritage .hero .intro{margin-top:8px;font-size:1rem}
  .heritage .hero-description{margin:6px auto 0;font-size:.87rem}
  .heritage .intro-actions{justify-content:center;margin-top:2px;gap:2px 12px}
- .heritage .spread-heading{gap:0 10px;margin-bottom:8px}
+ .heritage .spread-heading{gap:0 10px;margin-bottom:4px}
  .heritage .spread-heading nav{gap:12px}
  .heritage .project-spread{grid-template-columns:minmax(0,1fr);gap:12px}
  .heritage .project{grid-template-rows:var(--heritage-art) auto}
@@ -91,4 +94,4 @@ body.heritage{
 }
 @media(max-width:360px){body.heritage{--heritage-width:calc(100% - 24px)}.heritage .brand{font-size:.9rem;gap:5px}.heritage .language{gap:4px}.heritage .project-actions{display:flex}}
 @media(prefers-reduced-motion:reduce){.heritage .project{transition:none}}
-@media(forced-colors:active){body.heritage,.heritage .hero,.heritage .project,.heritage .heritage-github{background:Canvas;color:CanvasText;border:1px solid CanvasText}.heritage .forest-art,.heritage .map-art{background:Canvas}.heritage .forest-art img{visibility:visible}.heritage .project h3{color:CanvasText;text-shadow:none;background:Canvas}.heritage .project-actions .primary,.heritage .description,.heritage .hero-description{color:LinkText}}
+@media(forced-colors:active){body.heritage,.heritage .hero,.heritage .project,.heritage .heritage-github{background:Canvas;color:CanvasText;border:1px solid CanvasText}.heritage .forest-art,.heritage .map-art{background:Canvas}.heritage .forest-art::after{display:none}.heritage .emblem img{mask-image:none;mix-blend-mode:normal}.heritage .project h3{color:CanvasText;text-shadow:none;background:Canvas}.heritage .project-actions .primary,.heritage .description,.heritage .hero-description{color:LinkText}}

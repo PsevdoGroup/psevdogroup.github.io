@@ -28,7 +28,7 @@ try{
     const layout=await page.evaluate(()=>{
      const hero=document.querySelector('.hero'),logo=hero.querySelector('.emblem img'),projects=document.querySelector('.project-spread'),a=projects.children[0],b=projects.children[1],rect=e=>e.getBoundingClientRect();
      const ar=rect(a),br=rect(b),heading=rect(document.querySelector('.spread-heading')),links=[...projects.querySelectorAll('.project-actions .primary')].map(rect),mask=getComputedStyle(logo).maskImage;
-     return {logoSrc:logo.getAttribute('src'),mask:mask!=='none',sideBySide:ar.right<=br.left+1&&Math.abs(ar.top-br.top)<2,stacked:ar.bottom<=br.top+1,headingBottom:heading.bottom,firstActions:links.map(x=>x.bottom),artFit:[...projects.querySelectorAll('.project')].every(p=>{const art=p.querySelector('.product-art'),copy=p.querySelector('.product-copy'),img=art.querySelector('img');return rect(art).bottom<=rect(copy).top+1&&getComputedStyle(img).objectFit==='contain'&&getComputedStyle(img).maskImage==='none'}),artSources:[...projects.querySelectorAll('.product-art > img,.map-plate > img.map')].map(img=>img.getAttribute('src')),wordLine:Math.abs(rect(hero.querySelector('.brand-word span:first-child')).top-rect(hero.querySelector('.brand-word span:last-child')).top)<2,fit:[...projects.querySelectorAll('.product-copy')].every(e=>{const r=rect(e),p=rect(e.closest('.project'));return r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1})};
+     return {logoSrc:logo.getAttribute('src'),mask:mask!=='none',sideBySide:ar.right<=br.left+1&&Math.abs(ar.top-br.top)<2,stacked:ar.bottom<=br.top+1,headingBottom:heading.bottom,firstActions:links.map(x=>x.bottom),artFit:[...projects.querySelectorAll('.project')].every(p=>{const art=p.querySelector('.product-art'),copy=p.querySelector('.product-copy'),img=art.querySelector('img');return rect(art).bottom<=rect(copy).top+1&&getComputedStyle(img).objectFit===(p.classList.contains('freeride')?'cover':'contain')&&getComputedStyle(img).maskImage==='none'}),artSources:[...projects.querySelectorAll('.product-art > img,.map-plate > img.map')].map(img=>img.getAttribute('src')),wordLine:Math.abs(rect(hero.querySelector('.brand-word span:first-child')).top-rect(hero.querySelector('.brand-word span:last-child')).top)<2,fit:[...projects.querySelectorAll('.product-copy')].every(e=>{const r=rect(e),p=rect(e.closest('.project'));return r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1})};
     });
     entry.layout=layout;
     const expectedFeatures=['freeride-feature-long','freeride-feature-up','freeride-feature-logs','feature-discover','feature-save','feature-plan'];
@@ -40,7 +40,7 @@ try{
      assert.equal(await link.getAttribute('href'),route+(key.startsWith('freeride-')?'mods/':'neposeda/')+'#'+key);
      assert.ok(await link.isVisible(),key+' not visible');
     }
-    assert.ok(layout.logoSrc==='/brand.webp'&&layout.mask&&layout.fit&&layout.artFit&&layout.artSources.join()==='/origins/continuum-forest.svg,/origins/continuum-map.svg'&&(width>760?layout.sideBySide:layout.stacked),JSON.stringify(entry));
+    assert.ok(layout.logoSrc==='/brand.webp'&&layout.mask&&layout.fit&&layout.artFit&&layout.artSources.join()==='/forest-hero.svg,/origins/continuum-map.svg'&&(width>760?layout.sideBySide:layout.stacked),JSON.stringify(entry));
     if(width>=1440)assert.ok(layout.wordLine&&layout.firstActions.every(y=>y<=900),JSON.stringify(entry));
     if(width<=375)assert.ok(layout.headingBottom<=650&&layout.firstActions[0]<=920,JSON.stringify(entry));
    }
