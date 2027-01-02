@@ -173,6 +173,8 @@ const server=http.createServer(async(req,res)=>{try{
     await page.goBack();
     await page.waitForFunction(()=>!location.hash);
    }
+   const mapArt=await page.locator('.ix-app-route').evaluate(e=>({layers:e.querySelectorAll('.ix-route-land > path').length,glow:!!e.querySelector('#ix-map-glow'),nodes:e.querySelectorAll('[data-route-art]').length,oldPaper:!!e.querySelector('.ix-route-land [fill="#f2f7e9"]')}));
+   assert.ok(mapArt.layers>=4&&mapArt.glow&&mapArt.nodes===3&&!mapArt.oldPaper,label+' dark cartographic app art '+JSON.stringify(mapArt));checks++;
    const studies=await page.locator('.ix-dev-art').evaluateAll(nodes=>nodes.map(e=>({art:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().width,hidden:e.getAttribute('aria-hidden')})));
    assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
    assert.equal(await page.locator('.ix-study-caption').count(),2);checks++;
@@ -442,7 +444,7 @@ const server=http.createServer(async(req,res)=>{try{
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
     assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=16');checks++;
-    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=13');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=14');checks++;
     const locationNav=await p.locator('.ix-location').evaluate(e=>{
      const b=e.getBoundingClientRect();return {current:e.querySelectorAll('[aria-current="page"]').length,home:e.querySelector('a').getAttribute('href'),fit:[...e.children].every(n=>{const r=n.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1}),touch:[...e.querySelectorAll('a')].every(n=>n.getBoundingClientRect().height>=44)};
     });
