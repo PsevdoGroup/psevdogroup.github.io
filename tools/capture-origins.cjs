@@ -35,6 +35,9 @@ try{
     const featureLinks=await page.evaluate(()=>Array.from(document.querySelectorAll('a[data-continuum-feature]'),a=>({key:a.getAttribute('data-continuum-feature'),href:a.getAttribute('href')})));
     entry.featureLinks=featureLinks;
     assert.deepEqual(featureLinks.map(a=>a.key),expectedFeatures,JSON.stringify(entry));
+    const downloadLinks=await page.locator('.project-actions .heritage-download').evaluateAll(nodes=>nodes.map(a=>({href:a.getAttribute('href'),height:a.getBoundingClientRect().height})));
+    assert.deepEqual(downloadLinks.map(a=>a.href),['https://psevdogroup.github.io/FreeRide-The-Forest-Zipline-Mod/'+(lang==='ru'?'ru/':''),'https://www.rustore.ru/catalog/app/ru.neposeda.app']);
+    assert.ok(downloadLinks.every(a=>a.height>=44),JSON.stringify(downloadLinks));
     for(const key of expectedFeatures){
      const link=page.locator('a[data-continuum-feature="'+key+'"]');
      assert.equal(await link.getAttribute('href'),route+(key.startsWith('freeride-')?'mods/':'neposeda/')+'#'+key);

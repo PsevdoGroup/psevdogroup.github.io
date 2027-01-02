@@ -126,3 +126,13 @@ body.heritage{
  .heritage .neposeda .project-actions .primary{background:transparent;color:#e1b4ff}
  .heritage .neposeda .project-actions .primary:is(:hover,:focus-visible,:active){background:transparent;color:#f2dfff}
 }
+
+/* Heritage 06 — compact project index with direct acquisition routes. */
+.heritage .spread-heading h2{line-height:1.35}
+.heritage .spread-heading{min-height:44px;align-items:center}
+.heritage .project-actions a.heritage-download{font-weight:650;text-decoration:underline;text-underline-offset:4px}
+@media(forced-colors:none){
+ .heritage .project-actions a.heritage-download{color:#d8d1df}
+ .heritage .project-actions a.heritage-download:is(:hover,:focus-visible){color:#acff60}
+ .heritage .neposeda .project-actions a.heritage-download:is(:hover,:focus-visible){color:#e1b4ff}
+}

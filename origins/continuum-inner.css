@@ -158,3 +158,17 @@ body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-catalog-ar
  body.index-studio.continuum-inner.ix-about-page .identity-stage .hero-copy{margin-top:12px;padding-top:14px;padding-bottom:22px}
  body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-catalog-art img{aspect-ratio:850/430;object-fit:contain}
 }
+
+/* Heritage 06 — the original emblem, without its dark outer rectangle. */
+@media(forced-colors:none){
+ body.index-studio.continuum-inner.ix-about-page .ix-identity-art{isolation:auto}
+ body.index-studio.continuum-inner.ix-about-page .ix-identity-art img{
+  mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse at center,#000 43%,#000e 55%,#0008 67%,transparent 84%)
+ }
+}
+body.index-studio.continuum-inner.ix-about-page .support-section{margin-top:clamp(20px,3vw,42px)}
+@media(min-width:761px){
+ body.index-studio.continuum-inner.ix-about-page .ix-identity-art{padding-top:12px}
+ body.index-studio.continuum-inner.ix-about-page .identity-stage .hero-copy{padding-bottom:22px}
+}
