@@ -188,3 +188,50 @@
  .ix-home .ix-project-purpose,.ix-home .ix-choice-glyph{color:LinkText}
  .ix-home .ix-project-index a[aria-current="true"] .ix-choice-glyph{color:Highlight}
 }
+
+/* Index 40 — project-first opening.
+   A compact editorial masthead leaves the exhibition, not duplicated branding,
+   as the principal visual focal point. Normal DOM and reading order unchanged. */
+@media(min-width:1101px){
+ .ix-home .ix-intro.ix-masthead{
+  grid-template-columns:minmax(0,1.5fr) minmax(0,.68fr);
+  grid-template-areas:"word chapters" "intro chapters";
+  align-items:start;gap:12px clamp(32px,5vw,90px);
+  padding-top:clamp(24px,2.7vw,46px);
+  padding-bottom:clamp(18px,2vw,34px)
+ }
+ .ix-home .ix-masthead-word{
+  grid-area:word;align-self:start;justify-content:flex-start;
+  font-size:clamp(2rem,4.05vw,6.6rem);line-height:1.04
+ }
+ .ix-home .ix-masthead-info{
+  grid-area:intro;display:flex;align-items:baseline;justify-content:flex-start;
+  gap:8px 18px;border:0;padding:0;min-width:0
+ }
+ .ix-home .ix-masthead-info h1{font-size:clamp(2rem,3.2vw,4.1rem);line-height:1.05}
+ .ix-home .ix-masthead-info p{max-width:29ch;font-size:clamp(.88rem,1.08vw,1.1rem);justify-self:auto}
+ .ix-home .ix-chapter-index{
+  grid-area:chapters;grid-template-columns:minmax(0,1fr);align-self:center;
+  gap:0;padding-inline-start:clamp(18px,2.5vw,38px);
+  border-inline-start:1px solid #fcfaff28
+ }
+ .ix-home .ix-chapter-index a{
+  border-top:0;min-height:44px;padding:4px 0;gap:12px;
+  font-size:clamp(.85rem,1.05vw,1.05rem)
+ }
+ .ix-home .ix-chapter-index a svg{width:26px}
+ .ix-home .ix-chapter-index a[aria-current="location"] span{font-weight:550}
+ .ix-home .ix-project-index a{min-height:84px;padding-block:10px}
+ .ix-home .ix-forest .ix-visual-composition{min-height:clamp(420px,36vw,610px)}
+}
+@media(max-width:480px){
+ .ix-home .ix-intro.ix-masthead{gap:12px;padding-block:18px 10px}
+ .ix-home .ix-masthead-info h1{font-size:clamp(2.4rem,10vw,3rem);margin-bottom:6px}
+ .ix-home .ix-chapter-index a{min-height:44px;gap:0;justify-content:center;line-height:1.35}
+ .ix-home .ix-chapter-index a svg{display:none}
+ .ix-home .ix-colophon-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ix-home .ix-colophon-links a:first-child{grid-column:1/-1}
+}
+@media(forced-colors:active){
+ .ix-home .ix-chapter-index{border-color:CanvasText}
+}

@@ -116,6 +116,23 @@ const server=http.createServer(async(req,res)=>{try{
     return {stacked:word.getBoundingClientRect().bottom<=info.getBoundingClientRect().top+1,infoFit:info.scrollWidth<=info.clientWidth+1};
    });
    assert.ok(identitySpread.infoFit&&(width<=760||identitySpread.stacked),label+' identity spread '+JSON.stringify(identitySpread));checks++;
+   if(width>=1101){
+    const opening=await page.evaluate(()=>{
+     const cover=document.querySelector('.ix-masthead'),word=cover.querySelector('.ix-masthead-word'),chapter=cover.querySelector('.ix-chapter-index'),info=cover.querySelector('.ix-masthead-info'),cta=document.querySelector('#project-freeride .ix-primary');
+     const c=cover.getBoundingClientRect(),w=word.getBoundingClientRect(),n=chapter.getBoundingClientRect(),i=info.getBoundingClientRect(),action=cta.getBoundingClientRect();
+     return {height:c.height,side:n.left>=Math.max(w.right,i.right)-1,fit:n.right<=c.right+1&&n.bottom<=c.bottom+1,rows:[...chapter.querySelectorAll('a')].map(e=>e.getBoundingClientRect().top),ctaBottom:action.bottom};
+    });
+    assert.ok(opening.side&&opening.fit&&opening.rows.every((y,i,a)=>i===0||y>a[i-1]),label+' compact asymmetric opening '+JSON.stringify(opening));checks++;
+    if(width===1440){assert.ok(opening.height<=260&&opening.ctaBottom<=900,label+' project-first viewport '+JSON.stringify(opening));checks++;}
+   }
+   if(width<=480){
+    const narrow=await page.locator('.ix-colophon-links').evaluate(e=>{
+     const a=e.firstElementChild.getBoundingClientRect(),b=e.getBoundingClientRect();
+     return {span:Math.abs(a.width-b.width)<2,wrap:e.scrollWidth<=e.clientWidth+1};
+    });
+    assert.ok(narrow.span&&narrow.wrap,label+' readable narrow footer '+JSON.stringify(narrow));checks++;
+   }
+
 
 
    const actionOrder=await page.locator('#project-freeride .ix-panel-copy').evaluate(e=>{
