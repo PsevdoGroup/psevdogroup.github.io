@@ -57,7 +57,7 @@ const server=http.createServer(async(req,res)=>{try{
    page.on('response',r=>{if(/\/assets\/type\/[^?]+\.(?:woff2|ttf)(?:\?|$)/.test(r.url()))fontResponses.push({url:new URL(r.url()).pathname,status:r.status()})});
    await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const label=lang+' '+width;
-   assert.equal(await page.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=9');checks++;
+   assert.equal(await page.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=10');checks++;
 
    const atmosphere=await page.evaluate(()=>{
     const body=getComputedStyle(document.body),art=getComputedStyle(document.querySelector('.ix-dev-art')),foot=getComputedStyle(document.querySelector('.ix-colophon'));
@@ -252,14 +252,21 @@ const server=http.createServer(async(req,res)=>{try{
    const appCover=await page.locator('#project-neposeda .ix-visual-composition').evaluate(e=>{
     const a=e.querySelector('.ix-app-art'),s=e.querySelector('.ix-story'),img=a.querySelector('img');
     const ar=a.getBoundingClientRect(),sr=s.getBoundingClientRect(),er=e.getBoundingClientRect();
-    return {artLeft:ar.right<=sr.left+1,storyFirst:sr.bottom<=ar.top+1,fit:[ar,sr].every(r=>r.left>=er.left-1&&r.right<=er.right+1&&r.bottom<=er.bottom+1),icon:img.getAttribute('src')==='/neposeda/assets/icon.svg'&&img.complete&&img.naturalWidth>0};
+    return {artLeft:ar.right<=sr.left+1,storyFirst:sr.bottom<=ar.top+1,artFirst:ar.bottom<=sr.top+1,legacyGlow:getComputedStyle(a,'::before').display,fit:[ar,sr].every(r=>r.left>=er.left-1&&r.right<=er.right+1&&r.bottom<=er.bottom+1),icon:img.getAttribute('src')==='/neposeda/assets/icon.svg'&&img.complete&&img.naturalWidth>0};
    });
-   assert.ok(appCover.fit&&appCover.icon&&(width>760?appCover.artLeft:appCover.storyFirst),label+' distinct app cover '+JSON.stringify(appCover));checks++;
+   assert.ok(appCover.fit&&appCover.icon&&appCover.legacyGlow==='none'&&(width>760?appCover.artLeft:width<=480?appCover.artFirst:appCover.storyFirst),label+' distinct app cover '+JSON.stringify(appCover));checks++;
    const appActionOrder=await page.locator('#project-neposeda .ix-panel-copy').evaluate(e=>{
     const a=e.querySelector('.ix-actions'),b=e.querySelector('.ix-route-control');
     return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
    });
    assert.ok(appActionOrder,label+' app actions before optional route demo');checks++;
+   if(width<=480){
+    const mobile=await page.evaluate(()=>{
+     const rail=document.querySelector('.ix-rail').getBoundingClientRect(),art=document.querySelector('#project-neposeda .ix-app-art').getBoundingClientRect(),actions=[...document.querySelectorAll('#project-neposeda .ix-actions a')].map(e=>e.getBoundingClientRect());
+     return {railHeight:rail.height,artBottom:art.bottom+scrollY,rows:actions[0].bottom<=actions[1].top+1&&Math.abs(actions[1].top-actions[2].top)<2,touch:actions.every(r=>r.height>=44)};
+    });
+    assert.ok(mobile.railHeight<=150&&mobile.artBottom<=900&&mobile.rows&&mobile.touch,label+' compact app opening '+JSON.stringify(mobile));checks++;
+   }
    const routeControl=page.locator('[data-ix-route-control]');
    assert.ok(await routeControl.isVisible());checks++;
    for(const step of ['discover','save','plan']){
@@ -466,7 +473,7 @@ const server=http.createServer(async(req,res)=>{try{
     });
     assert.ok(locationNav.current===1&&locationNav.home===route&&locationNav.fit&&locationNav.touch,dest+' location trail '+JSON.stringify(locationNav));checks++;
 
-    assert.equal(await p.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=9');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=10');checks++;
     const atmosphere=await p.evaluate(()=>{const s=getComputedStyle(document.body);return {background:s.backgroundColor,color:s.color,footer:getComputedStyle(document.querySelector('.ix-colophon')).borderTopLeftRadius}});
     assert.ok(atmosphere.background==='rgb(32, 27, 42)'&&atmosphere.color==='rgb(252, 250, 255)'&&atmosphere.footer!=='0px',dest+' dark editorial shell '+JSON.stringify(atmosphere));checks++;
 
@@ -476,20 +483,32 @@ const server=http.createServer(async(req,res)=>{try{
     });
     assert.ok(closing.fit&&closing.touch&&closing.home===route&&closing.links===4&&closing.top&&closing.colors.join('|')==='rgb(128, 255, 0)|rgb(200, 102, 255)',dest+' closing imprint '+JSON.stringify(closing));checks++;
     assert.ok(kind==='neposeda'?closing.privacy===(lang==='en'?'../privacy.html':'./privacy.html'):closing.privacy.includes('/PRIVACY.md'),dest+' original privacy destination');checks++;
+    if(width<=760){
+     const privacy=await p.locator('.ix-colophon-links').evaluate(e=>{
+      const a=e.firstElementChild,b=a.getBoundingClientRect(),r=e.getBoundingClientRect(),s=getComputedStyle(a);
+      return {full:Math.abs(b.width-r.width)<2,wrap:s.overflowWrap,wordBreak:s.wordBreak,fit:e.scrollWidth<=e.clientWidth+1};
+     });
+     assert.ok(privacy.full&&privacy.fit&&privacy.wrap==='normal'&&privacy.wordBreak==='normal',dest+' readable footer '+JSON.stringify(privacy));checks++;
+    }
 
     assert.equal(await p.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
 
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
     if(kind==='mods'){
-     const demo=p.locator('[data-feature-explainer]');await demo.locator('button[data-feature="up"]').click();assert.equal(await demo.getAttribute('data-mode'),'up');checks++;
+     const demo=p.locator('[data-feature-explainer]');
+     assert.equal(await demo.locator('.fr-shared-terrain use[href^="#fir"]').count(),145);checks++;
+     if([320,1440].includes(width))await demo.screenshot({path:'browser-check-output/index-mode-'+lang+'-'+width+'-long.png',animations:'disabled'});
+     await demo.locator('button[data-feature="up"]').click();assert.equal(await demo.getAttribute('data-mode'),'up');checks++;
      const scene=await demo.evaluate(e=>{
       const r=e.getBoundingClientRect(),svg=e.querySelector('.os-route-scene'),v=svg.getBoundingClientRect(),copy=e.querySelector('.os-feature-copy').getBoundingClientRect();
       return {fit:[v,copy].every(x=>x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1),open:getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(svg).borderTopLeftRadius==='0px',mask:!!svg.querySelector('g[mask="url(#fr-open-landscape)"]'),captions:[...e.querySelectorAll('[data-mode-caption]')].filter(n=>!n.hidden).map(n=>n.dataset.modeCaption),pressed:e.querySelectorAll('button[aria-pressed="true"]').length};
      });
      assert.ok(scene.fit&&scene.open&&scene.mask&&scene.pressed===1&&scene.captions.join()==='up',dest+' continuous interactive landscape '+JSON.stringify(scene));checks++;
+     if([320,1440].includes(width))await demo.screenshot({path:'browser-check-output/index-mode-'+lang+'-'+width+'-up.png',animations:'disabled'});
      await demo.locator('button[data-feature="logs"]').click();
      assert.equal(await demo.getAttribute('data-mode'),'logs');checks++;
      assert.ok(await demo.locator('.os-route-logs').isVisible());checks++;
+     if([320,1440].includes(width))await demo.screenshot({path:'browser-check-output/index-mode-'+lang+'-'+width+'-logs.png',animations:'disabled'});
      assert.ok(p.url().endsWith('#freeride-feature-logs'));checks++;
      assert.ok(await p.locator('.ix-language a[hreflang]').evaluateAll(nodes=>nodes.every(a=>a.hash==='#freeride-feature-logs')));checks++;
      await p.goBack();await p.waitForURL(base+dest+'#freeride-feature-up');
@@ -542,6 +561,11 @@ const server=http.createServer(async(req,res)=>{try{
       return {right:c.right<=a.left+1,below:c.bottom<=a.top+1,fit:[c,a].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),route:!!e.querySelector('.ix-product-route'),icon:img.complete&&img.naturalWidth>0&&img.getAttribute('src').endsWith('assets/icon.svg')};
      });
      assert.ok(product.fit&&product.route&&product.icon&&(width>760?product.right:product.below),dest+' '+width+' product cover '+JSON.stringify(product));checks++;
+     const spacing=await p.evaluate(()=>{
+      const hero=document.querySelector('.hero'),priv=document.querySelector('.os-app-privacy').getBoundingClientRect(),footer=document.querySelector('.ix-colophon').getBoundingClientRect();
+      return {bg:getComputedStyle(hero).backgroundColor,gradient:getComputedStyle(hero).backgroundImage,gap:footer.top-priv.bottom};
+     });
+     assert.ok(spacing.bg==='rgba(0, 0, 0, 0)'&&spacing.gradient.includes('radial-gradient')&&spacing.gap<=34,dest+' continuous product atmosphere '+JSON.stringify(spacing));checks++;
      assert.equal(await p.locator('.ix-adventure-story .neposeda-feature').count(),4);checks++;
      assert.equal(await p.locator('.ix-adventure-story .ix-adventure-glyph').count(),4);checks++;
      const story=await p.locator('.ix-adventure-story').evaluate(e=>{const b=e.getBoundingClientRect();return [...e.querySelectorAll('h3,.ix-adventure-glyph')].every(x=>{const a=x.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1})});

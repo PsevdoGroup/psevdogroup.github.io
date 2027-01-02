@@ -368,3 +368,98 @@
 @media(forced-colors:active){
  body.index-studio :is(.ix-primary,.button.primary,.ix-next-primary):focus-visible{outline:2px solid Highlight;outline-offset:4px}
 }
+
+/* Index 45 — corrections from the opened Index 43 Playwright screenshots.
+   Keep the brand palette, native controls, and source artwork intact. */
+
+/* 1. Privacy links need a full line, not a split Russian word. */
+@media(max-width:760px){
+ body.index-studio .ix-colophon .ix-colophon-links{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px
+ }
+ body.index-studio .ix-colophon .ix-colophon-links a:first-child{grid-column:1/-1}
+ body.index-studio .ix-colophon .ix-colophon-links a{
+  overflow-wrap:normal;word-break:normal;font-size:clamp(.75rem,2.4vw,.87rem)
+ }
+}
+
+/* 2. Use the actual cartographic artwork, not the obsolete bright backing. */
+body.index-studio.ix-home .ix-app .ix-app-art::before{display:none}
+
+/* 3. Compact mobile opening; every navigation target keeps its 44px hit area.
+   The map is visible before the long product description and optional controls. */
+@media(max-width:480px){
+ body.index-studio .ix-rail{padding-block:4px;gap:0 10px}
+ body.index-studio .ix-rail .ix-brand{min-height:44px}
+ body.index-studio .ix-rail .ix-brand img{width:34px;height:34px}
+ body.index-studio .ix-rail .ix-brand span{font-size:1.04rem}
+ body.index-studio .ix-rail .ix-main-nav{gap:0 10px}
+ body.index-studio.ix-home .ix-intro.ix-masthead{gap:4px;padding-block:12px 4px}
+ body.index-studio.ix-home .ix-masthead-info h1{font-size:clamp(2rem,9vw,2.65rem);margin-bottom:4px}
+ body.index-studio.ix-home .ix-masthead-info p{line-height:1.35;font-size:.81rem}
+ body.index-studio.ix-home .ix-chapter-index{gap:6px}
+ body.index-studio.ix-home .ix-chapter-index a{min-height:44px;padding:2px 0}
+ body.index-studio.ix-home .ix-project-index a{min-height:72px;padding-block:8px}
+ body.index-studio.ix-home .ix-choice-copy{gap:2px}
+ body.index-studio.ix-home .ix-app .ix-visual-composition{padding-block:8px 24px;gap:6px}
+ body.index-studio.ix-home .ix-app .ix-visual-composition .ix-app-art{
+  grid-row:1;aspect-ratio:auto;height:clamp(140px,44vw,205px);max-height:none
+ }
+ body.index-studio.ix-home .ix-app .ix-story{grid-row:2}
+ body.index-studio.ix-home .ix-app .ix-app-art img{width:clamp(65px,21vw,100px)}
+ body.index-studio.ix-home .ix-app .ix-visual-composition .ix-story h3{margin-bottom:10px}
+ body.index-studio.ix-home .ix-app .ix-panel-copy .ix-panel-meta{margin-bottom:8px!important}
+}
+
+/* 4. FreeRide's mode scene embeds the same unaltered forest terrain.
+   The outer mask fades the terrain only; the working travel paths stay crisp. */
+.ix-inner.ix-mod-catalog .os-route-scene .fr-shared-terrain{overflow:hidden}
+
+/* 5. Close the double vertical gap at the end of the app story. */
+body.index-studio.ix-inner.neposeda-page main{padding-bottom:0}
+body.index-studio.ix-inner.neposeda-page .ix-adventure-story{padding-block:clamp(26px,4vw,56px)}
+body.index-studio.ix-inner.neposeda-page .ix-journey-intro{margin-bottom:clamp(18px,2.8vw,36px)}
+body.index-studio.ix-inner.neposeda-page .os-app-privacy{padding-block:clamp(22px,3.5vw,50px)}
+body.index-studio.ix-inner.neposeda-page .ix-colophon{margin-top:clamp(16px,2.2vw,32px)}
+
+/* 6. Open lighting fades into the shell at both ends, rather than a slab. */
+@media(forced-colors:none){
+ body.index-studio.ix-inner.neposeda-page .hero{
+  border-radius:0;background-color:transparent;
+  background-image:radial-gradient(ellipse at 70% 48%,#355746a8,transparent 67%),radial-gradient(ellipse at 25% 44%,#203c32b3,transparent 74%)
+ }
+ body.index-studio.ix-inner.neposeda-page .os-app-privacy{
+  background-color:transparent;background-image:radial-gradient(ellipse at 64% 50%,#234d3c88,transparent 76%)
+ }
+ body.index-studio.ix-inner.ix-mod-catalog #published .project-stack{
+  background:radial-gradient(ellipse at 78% 30%,#243b3270,transparent 62%),linear-gradient(180deg,transparent 0%,#10181a 12%,#10181a 46%,#171f25 73%,transparent 100%)
+ }
+ body.index-studio.ix-home .ix-exhibition[data-active="project-neposeda"]{
+  background-image:radial-gradient(ellipse at 34% 50%,#35574688,transparent 72%)
+ }
+}
+
+/* 7. A deliberate primary row and a balanced row of secondary actions. */
+@media(max-width:480px){
+ body.index-studio.ix-home .ix-panel-copy .ix-actions,
+ body.index-studio.ix-inner #freeride .actions,
+ body.index-studio.ix-inner #neposeda .actions,
+ body.index-studio.ix-inner.neposeda-page .hero .actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;align-items:stretch
+ }
+ body.index-studio.ix-inner #neposeda .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+ body.index-studio.ix-home .ix-panel-copy .ix-actions .ix-primary,
+ body.index-studio.ix-inner #freeride .actions .button.primary,
+ body.index-studio.ix-inner #neposeda .actions .button.primary,
+ body.index-studio.ix-inner.neposeda-page .hero .actions .button.primary{
+  grid-column:1/-1;justify-self:start;max-width:100%;text-align:center
+ }
+ body.index-studio.ix-home .ix-panel-copy .ix-actions a:not(.ix-primary),
+ body.index-studio.ix-inner #freeride .actions .button.secondary,
+ body.index-studio.ix-inner #neposeda .actions .button.secondary,
+ body.index-studio.ix-inner.neposeda-page .hero .actions .button.secondary{
+  min-width:0;justify-content:center;text-align:center;line-height:1.3;
+  font-size:.8rem;overflow-wrap:normal
+ }
+ body.index-studio.ix-inner #neposeda .actions .button.secondary{font-size:.75rem}
+}
