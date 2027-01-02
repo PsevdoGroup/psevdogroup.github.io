@@ -184,3 +184,6 @@
 }
 @media(max-width:360px){.continuum{--gutter:16px}}
 @media(forced-colors:active){.continuum .art-caption{color:CanvasText}}
+
+/* Continuum 04 — preserve breathing room at 1920px. */
+@media(min-width:1440px){.continuum .hero{padding-block:10px}.continuum .emblem img{width:min(100%,242px)}.continuum .spread-heading{padding-block:2px}.continuum .project{padding-bottom:18px}}

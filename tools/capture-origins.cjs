@@ -44,6 +44,55 @@ try{
    }
   }finally{await page.close();await fs.writeFile(path.join(out,'concept-manifest.json'),JSON.stringify(manifest,null,2))}
  }
+ // Connected Continuum interior routes: screenshots and actual navigation.
+ for(const lang of ['ru','en'])for(const kind of ['mods','apps','neposeda','news','about'])for(const width of [320,375,761,1024,1440,1920]){
+  const home='/origins/'+(lang==='en'?'en/':'')+'continuum/',route=home+kind+'/',page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.status()+' '+r.url())});
+  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  try{
+   await page.goto(base+route);
+   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.loading!=='lazy').map(i=>i.decode()))});
+   const result=await page.evaluate(()=>({lang:document.documentElement.lang,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,header:!!document.querySelector('.site-header'),rail:!!document.querySelector('.ix-rail'),touch:[...document.querySelectorAll('.site-nav a,.language a')].every(e=>e.getBoundingClientRect().height>=44),home:document.querySelector('.brand').getAttribute('href'),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)}));
+   const entry={route,width,result,errors,files:[]};manifest.pages.push(entry);
+   if([320,1440].includes(width))for(const fullPage of [false,true]){const n=lang+'-continuum-'+kind+'-'+width+(fullPage?'-full':'-viewport')+'.png';await page.screenshot({path:path.join(out,n),fullPage,animations:'disabled'});entry.files.push(n)}
+   assert.ok(result.lang===lang&&result.overflow<=1&&result.header&&!result.rail&&result.touch&&result.home===home&&!result.broken.length&&!errors.length,JSON.stringify(entry));
+   if(kind==='mods'&&[320,1440].includes(width)){
+    const demo=page.locator('[data-feature-explainer]');
+    for(const mode of ['long','up','logs']){
+     await demo.locator('button[data-feature="'+mode+'"]').click();
+     await page.waitForFunction(m=>document.querySelector('[data-feature-explainer]').dataset.mode===m,mode);
+     assert.ok(await demo.locator('[data-mode-caption="'+mode+'"]').isVisible());
+     assert.ok(await demo.locator('.os-route-'+mode).isVisible());
+     assert.ok(page.url().endsWith('#freeride-feature-'+mode));
+     const n=lang+'-continuum-mode-'+width+'-'+mode+'.png';await demo.screenshot({path:path.join(out,n),animations:'disabled'});entry.files.push(n);
+    }
+    await page.locator('[data-catalog-tab="development"]').click();
+    assert.ok(await page.locator('#development').isVisible());assert.ok(!(await page.locator('#published').isVisible()));
+    const n=lang+'-continuum-development-'+width+'.png';await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(out,n),fullPage:true,animations:'disabled'});entry.files.push(n);
+   }
+   if(width===1440){
+    const links=await page.locator('a[href^="/"]').evaluateAll(nodes=>[...new Set(nodes.map(a=>a.getAttribute('href')))]);
+    for(const url of links){const u=new URL(url,base);const response=await page.request.get(u.origin+u.pathname);assert.ok(response.ok(),url);if(u.hash)assert.ok((await response.text()).includes('id="'+u.hash.slice(1)+'"'),url+' missing anchor')}
+   }
+  }finally{await page.close();await fs.writeFile(path.join(out,'concept-manifest.json'),JSON.stringify(manifest,null,2))}
+ }
+ for(const lang of ['ru','en']){
+  const home='/origins/'+(lang==='en'?'en/':'')+'continuum/',other='/origins/'+(lang==='en'?'':'en/')+'continuum/',p=await browser.newPage({viewport:{width:375,height:900},reducedMotion:'reduce'});
+  const go=async(locator,url)=>{await Promise.all([p.waitForURL(base+url),locator.click()])};
+  try{
+   await p.goto(base+home);
+   await go(p.locator('#project-freeride .primary'),home+'mods/#freeride');
+   await p.locator('[data-feature="up"]').click();await p.waitForURL(base+home+'mods/#freeride-feature-up');
+   await go(p.locator('.language a[hreflang="'+(lang==='en'?'ru':'en')+'"]'),other+'mods/#freeride-feature-up');
+   await p.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');
+   await go(p.locator('.brand'),other);
+   await go(p.locator('#project-neposeda .primary'),other+'neposeda/');
+   await go(p.locator('.hero .actions a[href="#features"]'),other+'neposeda/#features');
+   await go(p.locator('.hero .actions a[href$="#support-neposeda"]'),other+'about/#support-neposeda');
+   await go(p.locator('#support-neposeda a[href="'+other+'neposeda/"]'),other+'neposeda/');
+  }finally{await p.close()}
+ }
  console.log('Verified '+manifest.pages.length+' concept viewports');
 }finally{await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
