@@ -266,3 +266,44 @@
  }
 }
 @media(forced-colors:active){.ix-feature-kicker{color:CanvasText}}
+
+/* Index 36 — support as a clear directory of actions, not two promotional cards. */
+.ix-inner.ix-about-page .ix-about-intro{min-width:0}
+.ix-inner.ix-about-page .ix-support-shortcuts{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:12px}
+.ix-inner.ix-about-page .ix-support-shortcuts a{display:inline-flex;align-items:center;min-height:44px;font-size:.86rem;text-decoration:underline;text-underline-offset:5px}
+.ix-inner.ix-about-page .ix-support-shortcuts a::before{content:"";width:6px;height:6px;border-radius:50%;margin-right:9px;flex:none;background:var(--violet)}
+.ix-inner.ix-about-page .ix-support-shortcuts a:last-child::before{background:#c9efab}
+.ix-inner.ix-about-page .support-section .group-heading h2{margin-bottom:10px;font-size:clamp(2rem,4vw,4.2rem)}
+.ix-inner.ix-about-page .ix-support-intro{color:var(--muted);margin:0 0 18px;font-size:clamp(.94rem,1.3vw,1.13rem)}
+.ix-inner.ix-about-page .support-hub{display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:0;border-radius:0}
+.ix-inner.ix-about-page .support-entry,.ix-inner.ix-about-page .support-entry.app-support{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;
+ gap:clamp(20px,5vw,76px);padding:clamp(24px,3vw,48px) 0;
+ position:relative;min-width:0;border-top:1px solid var(--line);border-bottom:0;scroll-margin-top:24px;
+}
+.ix-inner.ix-about-page .support-entry:last-child{border-bottom:1px solid var(--line)}
+.ix-inner.ix-about-page .support-entry .ix-contact-channel{margin-bottom:10px}
+.ix-inner.ix-about-page .support-entry .actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-width:0}
+.ix-inner.ix-about-page .support-entry .button.secondary{justify-content:flex-start;text-align:left}
+.ix-inner.ix-about-page .support-entry p{max-width:48ch}
+.ix-inner.ix-about-page .ix-support-checklist{margin:12px 0;padding-left:22px;line-height:1.75}
+@media(forced-colors:none){
+ .ix-inner.ix-about-page .identity-stage{border-radius:0;background:linear-gradient(180deg,var(--ink) 0%,var(--ink) 58%,var(--atmosphere) 100%)}
+ .ix-inner.ix-about-page .ix-support-shortcuts a:hover{color:var(--atmosphere-link)}
+ .ix-inner.ix-about-page .support-hub{background:none}
+ .ix-inner.ix-about-page .support-entry{background:radial-gradient(ellipse at 10% 48%,#c866ff0a,transparent 58%)}
+ .ix-inner.ix-about-page .support-entry.app-support{background:radial-gradient(ellipse at 10% 48%,#80ff0008,transparent 58%)}
+ .ix-inner.ix-about-page .support-entry:target{background:radial-gradient(ellipse at 10% 45%,#c866ff22,transparent 72%);border-top-color:var(--violet)}
+ .ix-inner.ix-about-page .support-entry.app-support:target{background:radial-gradient(ellipse at 10% 45%,#80ff0018,transparent 72%);border-top-color:#c9efab}
+ .ix-inner.ix-about-page .support-entry:target h3{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-color:var(--violet)}
+ .ix-inner.ix-about-page .support-entry.app-support:target h3{text-decoration-color:#c9efab}
+}
+@media(max-width:1000px){
+ .ix-inner.ix-about-page .support-entry,.ix-inner.ix-about-page .support-entry.app-support{grid-template-columns:minmax(0,1fr);gap:18px}
+ .ix-inner.ix-about-page .support-entry .actions{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+}
+@media(forced-colors:active){
+ .ix-inner.ix-about-page .ix-support-shortcuts a::before,.ix-inner.ix-about-page .ix-support-shortcuts a:last-child::before{background:LinkText}
+ .ix-inner.ix-about-page .support-entry,.ix-inner.ix-about-page .support-entry.app-support{border:0;border-top:1px solid CanvasText}
+ .ix-inner.ix-about-page .support-entry:target{border-top:2px solid Highlight}
+}

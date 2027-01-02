@@ -504,10 +504,21 @@ const server=http.createServer(async(req,res)=>{try{
       const a=e.querySelector('#support-freeride').getBoundingClientRect(),b=e.querySelector('#support-neposeda').getBoundingClientRect(),r=e.getBoundingClientRect();
       return {fit:[a,b].every(x=>x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1),split:a.right<=b.left+1,stacked:a.bottom<=b.top+1,channels:e.querySelectorAll('.ix-contact-channel').length,actions:[...e.querySelectorAll('.actions a')].every(x=>x.getBoundingClientRect().height>=44)};
      });
-     assert.ok(support.fit&&support.channels===2&&support.actions&&(width>1100?support.split:support.stacked),dest+' support directory '+JSON.stringify(support));checks++;
+     assert.ok(support.fit&&support.channels===2&&support.actions&&support.stacked,dest+' open support directory '+JSON.stringify(support));checks++;
+     const contact=await p.locator('.support-hub').evaluate(e=>{
+      const rows=[...e.querySelectorAll('.support-entry')];
+      return rows.map(a=>{const c=a.firstElementChild.getBoundingClientRect(),b=a.querySelector('.actions').getBoundingClientRect();return {links:a.querySelectorAll('.actions a').length,side:c.right<=b.left+1,below:c.bottom<=b.top+1}});
+     });
+     assert.ok(contact.every(x=>x.links===3&&(width>1000?x.side:x.below)),dest+' project-specific help choices '+JSON.stringify(contact));checks++;
+     const shortcuts=await p.locator('.ix-support-shortcuts a').evaluateAll(a=>a.map(e=>({hash:e.hash,touch:e.getBoundingClientRect().height>=44})));
+     assert.deepEqual(shortcuts,[{hash:'#support-freeride',touch:true},{hash:'#support-neposeda',touch:true}]);checks++;
+     await p.locator('.ix-support-shortcuts a[href="#support-neposeda"]').click();
+     await p.waitForURL(base+dest+'#support-neposeda');checks++;
+     assert.equal(await p.locator('.support-entry:target').getAttribute('id'),'support-neposeda');checks++;
+
      const flush=await p.locator('.identity-stage').evaluate(e=>Math.abs(e.getBoundingClientRect().top-document.querySelector('main').getBoundingClientRect().top)<2);
      assert.ok(flush,dest+' flush identity cover');checks++;
-     const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;}
+     const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;assert.equal(await d.locator('.ix-support-checklist li:visible').count(),3);checks++;}
     if([320,1440].includes(width)){
      await p.goto(base+dest);await p.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0)});
      await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
