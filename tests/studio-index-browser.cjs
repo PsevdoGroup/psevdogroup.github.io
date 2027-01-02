@@ -297,6 +297,12 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(await compass.locator('.ix-context-nav').isHidden());checks++;
    await compass.close();
   }
+  const modFallback=await browser.newPage({viewport:{width:375,height:812},javaScriptEnabled:false});
+  await modFallback.goto(base+route+'mods/');
+  assert.equal(await modFallback.locator('.os-feature-caption:visible').count(),3);checks++;
+  assert.equal(await modFallback.locator('.ix-feature-fallback:visible').count(),3);checks++;
+  assert.ok(await modFallback.locator('.os-feature-options').isHidden());checks++;
+  await modFallback.close();
   const keys=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await keys.goto(base+route);
   await keys.locator('[data-project="project-freeride"]').focus();
@@ -395,6 +401,15 @@ const server=http.createServer(async(req,res)=>{try{
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),dest+' overflow');checks++;
     if(kind==='mods'){
      const demo=p.locator('[data-feature-explainer]');await demo.locator('button[data-feature="up"]').click();assert.equal(await demo.getAttribute('data-mode'),'up');checks++;
+     const scene=await demo.evaluate(e=>{
+      const r=e.getBoundingClientRect(),svg=e.querySelector('.os-route-scene'),v=svg.getBoundingClientRect(),copy=e.querySelector('.os-feature-copy').getBoundingClientRect();
+      return {fit:[v,copy].every(x=>x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1),open:getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(svg).borderTopLeftRadius==='0px',mask:!!svg.querySelector('g[mask="url(#fr-open-landscape)"]'),captions:[...e.querySelectorAll('[data-mode-caption]')].filter(n=>!n.hidden).map(n=>n.dataset.modeCaption),pressed:e.querySelectorAll('button[aria-pressed="true"]').length};
+     });
+     assert.ok(scene.fit&&scene.open&&scene.mask&&scene.pressed===1&&scene.captions.join()==='up',dest+' continuous interactive landscape '+JSON.stringify(scene));checks++;
+     await demo.locator('button[data-feature="logs"]').click();
+     assert.equal(await demo.getAttribute('data-mode'),'logs');checks++;
+     assert.ok(await demo.locator('.os-route-logs').isVisible());checks++;
+
      await p.locator('#tab-development').click();assert.ok(await p.locator('#forest-navigator').isVisible());checks++;
      assert.ok(await p.locator('.ix-language a[hreflang]').evaluateAll(a=>a.every(e=>e.hash==='#development')),dest+' language URLs updated before click');checks++;
      await p.evaluate(()=>{location.hash='#forest-navigator'});

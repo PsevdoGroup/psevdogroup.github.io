@@ -225,3 +225,44 @@
  .ix-inner.neposeda-page .ix-journey-finish .button.primary:hover{background:#e2f5ca}
 }
 @media(forced-colors:active){.ix-inner.neposeda-page .ix-journey::before{border-color:CanvasText}.ix-inner.neposeda-page .ix-journey-line{display:none}}
+
+/* Index 35 — one forest exhibition, with an unframed interactive landscape.
+   Native feature descriptions also remain available without JavaScript. */
+.ix-feature-kicker{font-size:.78rem;line-height:1.4;margin:0 0 12px;color:#bacac2}
+.ix-inner .ix-feature-fallback{display:block;color:inherit;font-weight:600;margin:0 0 4px}
+.ix-inner .os-feature-options:not([hidden])+div .ix-feature-fallback{display:none}
+.ix-inner .os-feature-options[hidden]+div .os-feature-caption+.os-feature-caption{margin-top:16px}
+@media(forced-colors:none){
+ .ix-inner.ix-mod-catalog #published .project-stack{
+  margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);
+  background:radial-gradient(ellipse at 82% 55%,#263b32 0%,transparent 42%),linear-gradient(180deg,#10181a 0%,#10181a 46%,#171f25 73%,transparent 100%);
+ }
+ .ix-inner.ix-mod-catalog #freeride{border-radius:0;background:transparent}
+ .ix-inner.ix-mod-catalog #freeride .project-art{
+  mask-image:linear-gradient(90deg,transparent,#000 38%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)
+ }
+ .ix-inner.ix-mod-catalog #freeride .project-art::before{
+  background:linear-gradient(90deg,#10181a 0%,#10181a60 38%,transparent 80%),linear-gradient(0deg,#10181a 0%,transparent 22%)
+ }
+ .ix-inner.ix-mod-catalog #published .os-feature{
+  border:0;border-radius:0;background:transparent;gap:clamp(20px,4vw,60px);
+  padding-block:clamp(36px,5vw,74px)
+ }
+ .ix-inner.ix-mod-catalog .os-feature-visual svg{border-radius:0}
+ .ix-inner.ix-mod-catalog .os-feature h3{font-size:clamp(1.7rem,3.8vw,4.2rem);line-height:1.07}
+ .ix-inner.ix-mod-catalog .os-feature-options{margin-block:20px}
+ .ix-inner.ix-mod-catalog .os-feature-options button{position:relative;padding-left:22px;border-bottom-color:#fcfaff24}
+ .ix-inner.ix-mod-catalog .os-feature-options button::before{content:"";position:absolute;left:2px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#a7b3ad}
+ .ix-inner.ix-mod-catalog .os-feature-options button[aria-pressed="true"]::before{background:currentColor;box-shadow:0 0 0 3px #80ff0020}
+ .ix-inner.ix-mod-catalog .os-feature-note{margin-top:10px}
+ .ix-inner.ix-mod-catalog .ix-next-step{border-top:0;padding:clamp(18px,3vw,42px) 0;background:none}
+ .ix-inner.ix-mod-catalog .ix-next-kicker{color:#cbd6d0}
+ @media(max-width:760px){
+  .ix-inner.ix-mod-catalog #freeride .project-art{mask-image:none;-webkit-mask-image:none}
+  .ix-inner.ix-mod-catalog #freeride .project-art::before{background:linear-gradient(0deg,#10181a,transparent 32%)}
+  .ix-inner.ix-mod-catalog #published .os-feature{padding-block:26px 18px}
+  .ix-inner.ix-mod-catalog .os-feature-options{margin-block:12px}
+ }
+}
+@media(forced-colors:active){.ix-feature-kicker{color:CanvasText}}
