@@ -141,3 +141,20 @@ body.index-studio.continuum-inner .section-intro{padding-bottom:20px;gap:14px}
  body.index-studio.continuum-inner .section-intro{padding-bottom:12px;gap:8px}
 }
 @media(max-width:360px){.continuum-inner .site-header{width:calc(100% - 24px)}}
+
+/* Heritage 05 — one forest identity and an open, atmospheric studio introduction. */
+@media(forced-colors:none){
+ body.index-studio.continuum-inner.ix-about-page .identity-stage{background:transparent}
+ body.index-studio.continuum-inner.ix-about-page .ix-identity-art{background:transparent}
+ body.index-studio.continuum-inner.ix-about-page .identity-stage .hero-copy{background:transparent;border-top-color:#c866ff40}
+ body.index-studio.continuum-inner.ix-about-page .ix-identity-art img{mix-blend-mode:screen}
+ body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-product-title>span{color:var(--lime)}
+ .continuum-inner #freeride .continuum-catalog-art img{mask-image:radial-gradient(ellipse at 50% 49%,#000 55%,#000d 70%,transparent 100%)}
+}
+body.index-studio.continuum-inner.ix-about-page .ix-identity-art{padding-top:clamp(16px,2.4vw,36px)}
+body.index-studio.continuum-inner.ix-about-page .identity-stage .hero-copy{margin-top:clamp(12px,2vw,24px);padding-bottom:clamp(18px,3vw,36px)}
+body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-catalog-art img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:760px){
+ body.index-studio.continuum-inner.ix-about-page .identity-stage .hero-copy{margin-top:12px;padding-top:14px;padding-bottom:22px}
+ body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-catalog-art img{aspect-ratio:850/430;object-fit:contain}
+}

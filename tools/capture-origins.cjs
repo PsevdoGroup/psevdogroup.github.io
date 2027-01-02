@@ -66,6 +66,9 @@ try{
    const entry={route,width,result,errors,files:[]};manifest.pages.push(entry);
    if([320,1440].includes(width))for(const fullPage of [false,true]){const n=lang+'-continuum-'+kind+'-'+width+(fullPage?'-full':'-viewport')+'.png';await page.screenshot({path:path.join(out,n),fullPage,animations:'disabled'});entry.files.push(n)}
    assert.ok(result.lang===lang&&result.overflow<=1&&result.header&&!result.rail&&result.touch&&result.home===home&&!result.broken.length&&!errors.length,JSON.stringify(entry));
+   if(kind==='mods')assert.equal(await page.locator('#freeride .continuum-catalog-art img').getAttribute('src'),'/forest-hero.svg','Catalog and home must use the same forest illustration');
+   if(kind==='about')assert.equal(await page.locator('.identity-stage').evaluate(e=>getComputedStyle(e).backgroundImage),'none','About must not restore an opaque background gradient');
+   if(kind==='about')assert.equal(await page.locator('.identity-stage').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)','About must blend with the studio background');
    if(kind==='mods'){
     const opening=await page.evaluate(()=>{const h=document.querySelector('#freeride .continuum-product-title'),primary=document.querySelector('#freeride .actions .primary'),specs=document.querySelector('#freeride .specs'),tabs=[...document.querySelectorAll('.catalog-tabs a')];return {title:h?.firstChild?.textContent,subtitle:!!h?.querySelector('small'),primaryBottom:primary.getBoundingClientRect().bottom+scrollY,actionsFirst:!!(primary.compareDocumentPosition(specs)&Node.DOCUMENT_POSITION_FOLLOWING),tabs:tabs.every(a=>getComputedStyle(a).backgroundColor==='rgba(0, 0, 0, 0)')}});
     entry.opening=opening;
