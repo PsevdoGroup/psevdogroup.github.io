@@ -17,7 +17,7 @@
  .ix-home .ix-dev-copy h3 a:hover,.ix-home .ix-dev-entry h3 a:hover{color:var(--atmosphere-link)}
  .ix-home .ix-lower h3 a:hover{text-decoration-color:var(--violet)}
  .ix-home .ix-development .ix-dev-entry .ix-dev-art{
-  border-radius:12% 4% 14% 5% / 15% 6% 18% 8%;
+  border-radius:0;
   background-color:transparent
  }
  .ix-home .ix-intro.ix-masthead{border-radius:0 0 6% 0 / 0 0 14% 0}

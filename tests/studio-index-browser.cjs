@@ -27,7 +27,7 @@ const server=http.createServer(async(req,res)=>{try{
     const body=getComputedStyle(document.body),art=getComputedStyle(document.querySelector('.ix-dev-art')),foot=getComputedStyle(document.querySelector('.ix-colophon'));
     return {base:body.backgroundColor,text:body.color,art:art.borderTopLeftRadius,footer:foot.borderTopLeftRadius};
    });
-   assert.ok(atmosphere.base==='rgb(32, 27, 42)'&&atmosphere.text==='rgb(252, 250, 255)'&&atmosphere.art!=='0px'&&atmosphere.footer!=='0px',label+' atmosphere '+JSON.stringify(atmosphere));checks++;
+   assert.ok(atmosphere.base==='rgb(32, 27, 42)'&&atmosphere.text==='rgb(252, 250, 255)'&&atmosphere.art==='0px'&&atmosphere.footer!=='0px',label+' atmosphere '+JSON.stringify(atmosphere));checks++;
 
    const navAudit=await page.evaluate(()=>{
     const nav=document.querySelector('.ix-main-nav'),skip=document.querySelector('.ix-skip'),rect=nav.getBoundingClientRect();
@@ -111,6 +111,20 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(studies.length===2&&studies[0].art.includes('index-navigator-study.svg')&&studies[1].art.includes('index-inventory-study.svg')&&studies.every(e=>e.rect>0&&e.hidden==='true'),label+' project studies');checks++;
    assert.equal(await page.locator('.ix-study-caption').count(),2);checks++;
    assert.ok(await page.locator('.ix-dev-art').evaluateAll(a=>a.every(e=>getComputedStyle(e).maskImage==='none')),label+' complete technical diagrams');checks++;
+   if(width===1440){
+    const graphics=await page.evaluate(async()=>{
+     return await Promise.all(['navigator','inventory'].map(async name=>{
+      const img=new Image();img.src='/assets/index-'+name+'-study.svg?v=3';await img.decode();
+      const canvas=document.createElement('canvas');canvas.width=640;canvas.height=420;
+      const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,640,420);
+      const data=ctx.getImageData(0,0,640,420).data;let transparent=0,light=0;
+      for(let i=0;i<data.length;i+=4){if(data[i+3]<8)transparent++;if(data[i+3]>200&&Math.min(data[i],data[i+1],data[i+2])>200)light++;}
+      return {name,transparent:transparent/(640*420),light:light/(640*420),corners:[0,639,640*419,640*420-1].every(i=>data[i*4+3]<8)};
+     }));
+    });
+    assert.ok(graphics.every(g=>g.corners&&g.transparent>.15&&g.light<.01),label+' open dark diagrams '+JSON.stringify(graphics));checks++;
+   }
+
 
    const editorial=await page.locator('.ix-dev-entry').evaluateAll(entries=>entries.every(e=>{
     const a=e.getBoundingClientRect(),b=e.querySelector('.ix-dev-art').getBoundingClientRect(),r=e.querySelector('h3').getBoundingClientRect();

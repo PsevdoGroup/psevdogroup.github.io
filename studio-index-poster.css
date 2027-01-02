@@ -105,8 +105,8 @@
  background-size:contain;background-repeat:no-repeat;aspect-ratio:640/420;
  mask-image:none;-webkit-mask-image:none
 }
-.ix-home .ix-development .ix-dev-nav .ix-dev-art{background-image:url("/assets/index-navigator-study.svg?v=2");order:0}
-.ix-home .ix-development .ix-dev-inventory .ix-dev-art{background-image:url("/assets/index-inventory-study.svg?v=2")}
+.ix-home .ix-development .ix-dev-nav .ix-dev-art{background-image:url("/assets/index-navigator-study.svg?v=3");order:0}
+.ix-home .ix-development .ix-dev-inventory .ix-dev-art{background-image:url("/assets/index-inventory-study.svg?v=3")}
 .ix-home .ix-development .ix-dev-entry{gap:12px}
 .ix-home .ix-dev-spread{column-gap:clamp(24px,4vw,70px)}
 .ix-home .ix-development .ix-dev-inventory{padding-top:clamp(24px,4vw,72px)}
@@ -150,3 +150,9 @@
 @media(max-width:1000px){.ix-home .ix-colophon{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.ix-home .ix-colophon{gap:20px;padding-block:26px}.ix-home .ix-colophon-brand>a{font-size:clamp(1.65rem,7.8vw,3rem)}}
 @media(forced-colors:active){.ix-home .ix-colophon{background:Canvas;color:CanvasText;border-top:1px solid CanvasText}.ix-home .ix-colophon-brand>a span,.ix-home .ix-colophon-brand p,.ix-home .ix-colophon-links a{color:CanvasText}}
+
+/* Index 32 — transparent, luminous studies share the surrounding atmosphere. */
+.ix-home .ix-development .ix-dev-entry .ix-dev-art{
+ background-color:transparent;border-radius:0;background-size:contain;background-position:center;
+}
+.ix-home .ix-dev-entry:hover .ix-dev-art,.ix-home .ix-dev-entry:focus-within .ix-dev-art{background-position:center}
