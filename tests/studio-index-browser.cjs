@@ -2,7 +2,34 @@ const {chromium,firefox,webkit}=require('playwright');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 const root=process.cwd(),engine=process.env.BROWSER||'chromium';
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.ttf':'font/ttf','.woff2':'font/woff2'};
-async function capture(page,file,fullPage=true){
+// Diagnostic contrast scan: composited CSS background colors, not pixel sampling.
+ // Gradients, images and shadows are reported separately for manual review.
+ async function contrastReport(page,file){
+  const report=await page.evaluate(()=>{
+   const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);
+   const lin=x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4;
+   const lum=c=>.2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2]);
+   const mix=(a,b)=>a.slice(0,3).map((x,i)=>x*(a[3]??1)+b[i]*(1-(a[3]??1)));
+   const ratio=(a,b)=>{const l=[lum(a),lum(b)].sort((x,y)=>y-x);return (l[0]+.05)/(l[1]+.05)};
+   const entries=[];
+   for(const e of document.querySelectorAll('body *')){
+    if(!e.getClientRects().length||e.closest('[hidden],svg,[aria-hidden="true"]')||!Array.from(e.childNodes).some(t=>t.nodeType===3&&t.textContent.trim()))continue;
+    const s=getComputedStyle(e),r=e.getBoundingClientRect();
+    if(s.visibility==='hidden'||s.opacity==='0'||r.width<1||r.height<1)continue;
+    let background=[255,255,255],layers=[],complex=false;
+    for(let n=e;n;n=n.parentElement){const a=getComputedStyle(n);layers.unshift(rgb(a.backgroundColor));if(a.backgroundImage!=='none'||a.opacity!=='1')complex=true;}
+    for(const a of layers)if(a.length>=3)background=mix(a,background);
+    const foreground=mix(rgb(s.color),background);
+    const threshold=parseFloat(s.fontSize)>=24||parseFloat(s.fontSize)>=18.66&&parseFloat(s.fontWeight)>=700?3:4.5;
+    const contrast=ratio(foreground,background);
+    entries.push({text:e.textContent.trim().slice(0,120),selector:e.tagName+'.'+e.className,foreground:s.color,background:background.map(Math.round),contrast:Math.round(contrast*100)/100,threshold,complex,below:contrast<threshold});
+   }
+   return {page:location.pathname+location.hash,width:innerWidth,method:'CSS solid background estimate; gradients/images require visual review',checked:entries.length,below:entries.filter(e=>e.below),solidBelow:entries.filter(e=>e.below&&!e.complex),entries};
+  });
+  await fs.writeFile(file,JSON.stringify(report,null,2));
+  return report;
+ }
+ async function capture(page,file,fullPage=true){
  await page.evaluate(async()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0);await document.fonts.ready});
  await page.screenshot({path:file,fullPage,animations:'disabled'});
 }
@@ -23,6 +50,8 @@ const server=http.createServer(async(req,res)=>{try{
    page.on('response',r=>{if(/\/assets\/type\/[^?]+\.(?:woff2|ttf)(?:\?|$)/.test(r.url()))fontResponses.push({url:new URL(r.url()).pathname,status:r.status()})});
    await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const label=lang+' '+width;
+   assert.equal(await page.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=9');checks++;
+
    const atmosphere=await page.evaluate(()=>{
     const body=getComputedStyle(document.body),art=getComputedStyle(document.querySelector('.ix-dev-art')),foot=getComputedStyle(document.querySelector('.ix-colophon'));
     return {base:body.backgroundColor,text:body.color,art:art.borderTopLeftRadius,footer:foot.borderTopLeftRadius};
@@ -175,6 +204,7 @@ const server=http.createServer(async(req,res)=>{try{
 
    assert.equal(await page.locator('a').evaluateAll(a=>a.filter(e=>/[↗→↓↑←]/u.test(e.textContent)).length),0);checks++;
    if([320,1440].includes(width)){
+    await contrastReport(page,'browser-check-output/contrast-'+lang+'-'+width+'-freeride.json');
     await capture(page,'browser-check-output/index-'+lang+'-'+width+'-freeride.png');
     await capture(page,'browser-check-output/index-'+lang+'-'+width+'-freeride-viewport.png',false);
    }
@@ -216,6 +246,7 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(page.url().endsWith('#project-neposeda'));checks++;
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),label+' app overflow');checks++;
    if([320,1440].includes(width)){
+    await contrastReport(page,'browser-check-output/contrast-'+lang+'-'+width+'-neposeda.json');
     await capture(page,'browser-check-output/index-'+lang+'-'+width+'-neposeda.png');
     await capture(page,'browser-check-output/index-'+lang+'-'+width+'-neposeda-viewport.png',false);
    }
@@ -386,6 +417,7 @@ const server=http.createServer(async(req,res)=>{try{
     });
     assert.ok(locationNav.current===1&&locationNav.home===route&&locationNav.fit&&locationNav.touch,dest+' location trail '+JSON.stringify(locationNav));checks++;
 
+    assert.equal(await p.locator('link[href^="/studio-index-atmosphere.css"]').getAttribute('href'),'/studio-index-atmosphere.css?v=9');checks++;
     const atmosphere=await p.evaluate(()=>{const s=getComputedStyle(document.body);return {background:s.backgroundColor,color:s.color,footer:getComputedStyle(document.querySelector('.ix-colophon')).borderTopLeftRadius}});
     assert.ok(atmosphere.background==='rgb(32, 27, 42)'&&atmosphere.color==='rgb(252, 250, 255)'&&atmosphere.footer!=='0px',dest+' dark editorial shell '+JSON.stringify(atmosphere));checks++;
 
@@ -525,8 +557,9 @@ const server=http.createServer(async(req,res)=>{try{
      const d=p.locator('.support-notes details');await d.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await d.evaluate(e=>e.open));checks++;assert.equal(await d.locator('.ix-support-checklist li:visible').count(),3);checks++;}
     if([320,1440].includes(width)){
      await p.goto(base+dest);await p.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0)});
+     await contrastReport(p,'browser-check-output/contrast-'+lang+'-'+width+'-'+kind+'.json');
      await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-'+kind+'-'+width+'.png',fullPage:true});
-     if(kind==='mods'){await p.locator('#tab-development').click();await p.evaluate(()=>{document.activeElement.blur();window.scrollTo(0,0)});await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-development-'+width+'.png',fullPage:true});}
+     if(kind==='mods'){await p.locator('#tab-development').click();await p.evaluate(()=>{document.activeElement.blur();window.scrollTo(0,0)});await contrastReport(p,'browser-check-output/contrast-'+lang+'-'+width+'-development.json');await p.screenshot({path:'browser-check-output/index-inner-'+lang+'-development-'+width+'.png',fullPage:true});}
     }
     assert.deepEqual(errors,[]);checks++;await p.close();
    }

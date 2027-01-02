@@ -348,3 +348,23 @@
  .ix-inner.ix-news-edition .ix-edition-mark{display:none}
  .ix-inner.ix-news-edition .ix-news-destinations a::before,.ix-inner.ix-news-edition .ix-news-destinations a:first-child::before,.ix-inner.ix-news-edition .ix-news-destinations a:nth-child(2)::before{background:LinkText}
 }
+
+/* Index 38 — shared interaction contrast and consistent keyboard focus.
+   Preserve the original brand colors and let system high contrast take precedence. */
+@media(forced-colors:none){
+ body.index-studio :is(.ix-section-link,.ix-news-destinations a,.ix-support-shortcuts a,.ix-next-links a:not(.ix-next-primary),.ix-location a):hover{
+  text-decoration:underline;text-underline-offset:5px;color:var(--atmosphere-link)
+ }
+ body.index-studio.ix-home .ix-app .ix-actions a:not(.ix-primary):hover{color:#c9efab}
+ body.index-studio :is(.ix-primary,.button.primary,.ix-next-primary):focus-visible{
+  outline:2px solid #fcfaff;outline-offset:4px
+ }
+ .ix-inner.ix-about-page .support-entry .email-link:hover{color:#e2b9ff}
+ .ix-home .ix-chapter-index a:focus-visible,.ix-context-track a:focus-visible{outline-offset:3px}
+ .ix-inner .catalog-tabs a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:5px}
+ .ix-inner .development-group>p a{text-decoration:underline;text-underline-offset:4px;color:var(--atmosphere-link)}
+ .ix-inner .development-group>p a:hover{color:var(--paper)}
+}
+@media(forced-colors:active){
+ body.index-studio :is(.ix-primary,.button.primary,.ix-next-primary):focus-visible{outline:2px solid Highlight;outline-offset:4px}
+}
