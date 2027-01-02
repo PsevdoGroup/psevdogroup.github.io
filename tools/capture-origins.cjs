@@ -1,0 +1,38 @@
+'use strict';
+const fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'design-concept-output');
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.json':'application/json','.woff2':'font/woff2'};
+const server=http.createServer(async(req,res)=>{try{
+ let p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+ if(p!==root&&!p.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
+ if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');
+ res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});res.end(await fs.readFile(p));
+}catch{res.writeHead(404);res.end('Not found')}});
+(async()=>{await fs.mkdir(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch();
+const manifest={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runId:process.env.GITHUB_RUN_ID||null,browser:'chromium',pages:[]};
+try{
+ for(const lang of ['ru','en'])for(const concept of ['identity','worlds','signal'])for(const width of [320,375,761,1024,1440,1920]){
+  const route='/origins/'+(lang==='en'?'en/':'')+concept+'/',page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.status()+' '+r.url())});
+  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  try{
+   await page.goto(base+route);
+   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});
+   const result=await page.evaluate(()=>({lang:document.documentElement.lang,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,projects:[...document.querySelectorAll('.project')].map(e=>({id:e.id,visible:e.getBoundingClientRect().height>0})),images:[...document.images].every(i=>i.complete&&i.naturalWidth>0),logo:document.querySelector('.brand img').getAttribute('src'),touch:[...document.querySelectorAll('.site-nav a,.language a,.project-actions a')].every(e=>e.getBoundingClientRect().height>=44),arrows:[...document.querySelectorAll('a')].some(a=>/[↗→↓↑←]/u.test(a.textContent))}));
+   const entry={route,width,result,errors,files:[]};manifest.pages.push(entry);
+   for(const fullPage of [false,true]){const n=lang+'-'+concept+'-'+width+(fullPage?'-full':'-viewport')+'.png';await page.screenshot({path:path.join(out,n),fullPage,animations:'disabled'});entry.files.push(n)}
+   assert.ok(result.lang===lang&&result.overflow<=1&&result.projects.length===2&&result.projects.every(p=>p.visible)&&result.images&&result.logo==='/brand.webp'&&result.touch&&!result.arrows&&errors.length===0,JSON.stringify(entry));
+   if(width===1440){
+    const links=await page.locator('a[href^="/"]').evaluateAll(nodes=>[...new Set(nodes.map(a=>a.getAttribute('href')))]);
+    for(const url of links){
+     const u=new URL(url,base);const response=await page.request.get(u.origin+u.pathname);assert.ok(response.ok(),url);
+     if(u.hash){const body=await response.text();assert.ok(body.includes('id="'+u.hash.slice(1)+'"'),url+' missing anchor')}
+    }
+   }
+  }finally{await page.close();await fs.writeFile(path.join(out,'concept-manifest.json'),JSON.stringify(manifest,null,2))}
+ }
+ console.log('Verified '+manifest.pages.length+' concept viewports');
+}finally{await browser.close();await new Promise(r=>server.close(r))}
+})().catch(e=>{console.error(e);process.exitCode=1});

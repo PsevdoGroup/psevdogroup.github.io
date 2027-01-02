@@ -56,6 +56,7 @@ pause
     "Сервер слушает только 127.0.0.1, порт выбирается автоматически.\n"
     "Не открывайте site/index.html напрямую: абсолютные ссылки требуют HTTP.\n"
     "Сайт не устанавливается и не публикуется. Внешние ссылки ведут на реальные сайты.\n"
+    "Сравнение концепций: после запуска откройте /origins/ в локальном браузере.\n\n"
     "Исходная ревизия: " + revision + "\n", encoding="utf-8")
 (out / "manifest.json").write_text(json.dumps({"revision": revision, "files": manifest}, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"Packaged {len(manifest)} site files, {sum(m['bytes'] for m in manifest)} bytes from {revision}")
