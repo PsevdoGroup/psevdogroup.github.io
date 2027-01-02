@@ -238,3 +238,10 @@
 
 /* Index 41 — a more layered original forest, shared with the mod catalogue. */
 .ix-home .ix-forest-art{background-image:url("/assets/index-freeride-landscape.svg?v=2")}
+
+/* Index 43 — the selected demonstration leads to its actual feature description. */
+.ix-home .ix-app .ix-route-details .ix-route-more{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:#c9efab;font-weight:600;white-space:nowrap}
+.ix-home .ix-app .ix-route-details .ix-route-more:hover{color:#fcfaff}
+.ix-home .ix-app .ix-route-details{min-height:calc(4.6em + 30px)}
+@media(max-width:760px){.ix-home .ix-app .ix-route-details{min-height:0}}
+@media(forced-colors:active){.ix-home .ix-app .ix-route-details .ix-route-more{color:LinkText}}

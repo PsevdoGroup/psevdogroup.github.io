@@ -537,3 +537,18 @@
  .ix-inner .ix-colophon-brand>a span,.ix-inner .ix-colophon-brand p,.ix-inner .ix-colophon-links a{color:CanvasText}
  .ix-inner .ix-colophon-links a{border-color:CanvasText}
 }
+
+/* Index 43 — shared app cartography and meaningful feature destinations. */
+body.index-studio.ix-inner.ix-app-catalog #neposeda .neposeda-art::before,
+body.index-studio.ix-inner.neposeda-page .hero-logo::before{display:none}
+.ix-inner.neposeda-page .neposeda-feature[id]{scroll-margin-top:24px}
+@media(forced-colors:none){
+ body.index-studio.ix-inner.ix-app-catalog #neposeda{
+  border:0;border-radius:0;background-color:transparent;
+  background-image:radial-gradient(ellipse at 30% 45%,#35574670,transparent 58%),radial-gradient(ellipse at 70% 45%,#203c3270,transparent 68%);
+  padding-block:clamp(20px,4vw,60px)
+ }
+ .ix-inner.neposeda-page .neposeda-feature:target .ix-adventure-glyph{filter:drop-shadow(0 0 8px #c9efab70)}
+ .ix-inner.neposeda-page .neposeda-feature:target h3{text-decoration:underline;text-decoration-color:#c9efab;text-decoration-thickness:1px;text-underline-offset:5px}
+}
+@media(forced-colors:active){.ix-inner.neposeda-page .neposeda-feature:target h3{text-decoration:underline;text-decoration-color:Highlight}}

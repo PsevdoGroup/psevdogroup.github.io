@@ -268,6 +268,9 @@ const server=http.createServer(async(req,res)=>{try{
     assert.equal(await button.getAttribute('aria-pressed'),'true');checks++;
     assert.equal(await routeControl.locator('[data-route-detail]:visible').count(),1);checks++;
     assert.ok(await routeControl.locator('[data-route-detail="'+step+'"]').isVisible());checks++;
+    const more=routeControl.locator('[data-route-detail="'+step+'"] .ix-route-more');
+    assert.equal(await more.getAttribute('href'),(lang==='ru'?'/neposeda/':'/neposeda/en/')+'#feature-'+step);checks++;
+    assert.ok(await more.evaluate(e=>e.getBoundingClientRect().height>=44));checks++;
     assert.ok(await page.locator('[data-route-art="'+step+'"]').isVisible());checks++;
    }
    await routeControl.locator('[data-route-choice="discover"]').click();
@@ -336,6 +339,13 @@ const server=http.createServer(async(req,res)=>{try{
    await go(journey.locator('#support-neposeda a[href="'+appPath+'"]'),appPath);
    await go(journey.locator('.ix-location a').nth(1),route+'apps/#neposeda');
    await journey.locator('#neposeda').waitFor({state:'visible'});checks++;
+   await go(journey.locator('#neposeda .actions a[href="'+appPath+'#features"]'),appPath+'#features');
+   await journey.locator('#features').waitFor({state:'visible'});checks++;
+   await journey.goto(base+route+'#project-neposeda');
+   await journey.locator('[data-route-choice="plan"]').click();
+   await go(journey.locator('[data-route-detail="plan"] .ix-route-more'),appPath+'#feature-plan');
+   assert.equal(await journey.locator('.neposeda-feature:target').getAttribute('id'),'feature-plan');checks++;
+   await journey.waitForFunction(()=>[...document.querySelectorAll('.ix-language a[hreflang]')].every(e=>e.hash==='#feature-plan'));checks++;
    await journey.close();
   }
   // Page compass follows scroll without modifying the URL or browser history.
@@ -444,7 +454,7 @@ const server=http.createServer(async(req,res)=>{try{
     const shell=await p.evaluate(()=>{const rail=document.querySelector('.ix-rail'),main=document.querySelector('main'),r=rail.getBoundingClientRect(),m=main.getBoundingClientRect();return {logo:rail.querySelector('img').getAttribute('src'),nav:rail.querySelectorAll('.ix-main-nav a').length,active:rail.querySelectorAll('.ix-main-nav a[aria-current]').length,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1,legacy:[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('/open-studio'))}});
     assert.ok(shell.logo==='/brand.webp'&&shell.nav===5&&shell.active===1&&shell.fit&&!shell.legacy,dest+' shell '+JSON.stringify(shell));checks++;
     assert.equal(await p.locator('link[href^="/studio-index.css"]').getAttribute('href'),'/studio-index.css?v=16');checks++;
-    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=14');checks++;
+    assert.equal(await p.locator('link[href^="/studio-index-inner.css"]').getAttribute('href'),'/studio-index-inner.css?v=15');checks++;
     const locationNav=await p.locator('.ix-location').evaluate(e=>{
      const b=e.getBoundingClientRect();return {current:e.querySelectorAll('[aria-current="page"]').length,home:e.querySelector('a').getAttribute('href'),fit:[...e.children].every(n=>{const r=n.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.bottom<=b.bottom+1}),touch:[...e.querySelectorAll('a')].every(n=>n.getBoundingClientRect().height>=44)};
     });
@@ -506,6 +516,8 @@ const server=http.createServer(async(req,res)=>{try{
       return {left:a.right<=c.left+1,below:c.bottom<=a.top+1,fit:[a,c].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),icon:i.getAttribute('src')==='/neposeda/assets/icon.svg'&&i.complete&&i.naturalWidth>0,route:e.querySelectorAll('.ix-catalog-route').length};
      });
      assert.ok(art.fit&&art.icon&&art.route===1&&(width>760?art.left:art.below),dest+' '+width+' app catalog spread '+JSON.stringify(art));checks++;
+     assert.equal(await p.locator('#neposeda').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');checks++;
+     assert.equal(await p.locator('.neposeda-art').evaluate(e=>getComputedStyle(e,'::before').display),'none');checks++;
     }
     if(kind==='mods'||kind==='apps'){
      const intro=await p.locator('.section-intro').evaluate(e=>{
@@ -531,6 +543,8 @@ const server=http.createServer(async(req,res)=>{try{
      const n=journeyLayout.nodes;
      assert.ok(n.length===4&&journeyLayout.background&&(width>=1250?n.every((v,i)=>!i||v.x>=n[i-1].right-1)&&journeyLayout.route!=='none':width<=760?n.every((v,i)=>!i||v.y>=n[i-1].bottom-1)&&journeyLayout.route==='none':n[1].x>n[0].x&&n[2].y>=n[0].bottom-1),dest+' sequential adventure route '+JSON.stringify(journeyLayout));checks++;
      assert.equal(await p.locator('.ix-journey-finish .button.primary').getAttribute('href'),'https://www.rustore.ru/catalog/app/ru.neposeda.app');checks++;
+     const anchors=await p.locator('.ix-journey article').evaluateAll(nodes=>nodes.map(e=>({id:e.id,title:e.querySelector('h3').id,label:e.getAttribute('aria-labelledby')})));
+     assert.deepEqual(anchors,['discover','save','plan','memories'].map(k=>({id:'feature-'+k,title:'feature-'+k+'-title',label:'feature-'+k+'-title'})));checks++;
 
      await p.locator('.hero a[href="#features"]').click();assert.ok(p.url().endsWith('#features'));checks++;
      assert.ok(await p.locator('.os-app-privacy').isVisible());checks++;
