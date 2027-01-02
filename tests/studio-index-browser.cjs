@@ -479,13 +479,17 @@ const server=http.createServer(async(req,res)=>{try{
       const h=e.querySelector('.ix-news-headline'),a=h.querySelector('h3').getBoundingClientRect(),m=h.querySelector('.news-meta').getBoundingClientRect(),b=h.getBoundingClientRect(),c=e.querySelector('.news-copy').getBoundingClientRect();
       return {fit:[a,m].every(x=>x.left>=b.left-1&&x.right<=b.right+1&&x.bottom<=b.bottom+1),below:b.bottom<=c.top+1,background:getComputedStyle(h).backgroundColor};
      });
-     assert.ok(edition.fit&&edition.below&&edition.background==='rgb(9, 9, 16)',dest+' news edition '+JSON.stringify(edition));checks++;
+     assert.ok(edition.fit&&edition.below&&edition.background==='rgba(0, 0, 0, 0)',dest+' open news edition '+JSON.stringify(edition));checks++;
+     const destinations=await entry.locator('.ix-news-destinations a').evaluateAll(a=>a.map(e=>({path:e.getAttribute('href'),touch:e.getBoundingClientRect().height>=44})));
+     assert.deepEqual(destinations,[{path:route+'mods/',touch:true},{path:route+'apps/',touch:true},{path:route+'about/#support',touch:true}]);checks++;
+     assert.ok(await entry.locator('.ix-edition-mark').isVisible());checks++;
+
      if(width===1440){
       const archive=await entry.evaluate(e=>{
        const clone=e.cloneNode(true);clone.removeAttribute('id');clone.removeAttribute('aria-labelledby');clone.querySelector('h3').removeAttribute('id');e.after(clone);
        const rect=clone.getBoundingClientRect(),feed=e.parentElement.getBoundingClientRect();
        const fit=rect.left>=feed.left-1&&rect.right<=feed.right+1&&rect.top>=e.getBoundingClientRect().bottom-1;
-       const notCover=getComputedStyle(clone.querySelector('.ix-news-headline')).backgroundColor!=='rgb(9, 9, 16)';
+       const notCover=getComputedStyle(clone.querySelector('.ix-edition-mark')).display==='none';
        clone.remove();return fit&&notCover;
       });
       assert.ok(archive,dest+' expanding archive');checks++;
