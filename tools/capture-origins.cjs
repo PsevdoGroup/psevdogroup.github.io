@@ -57,6 +57,19 @@ try{
    const entry={route,width,result,errors,files:[]};manifest.pages.push(entry);
    if([320,1440].includes(width))for(const fullPage of [false,true]){const n=lang+'-continuum-'+kind+'-'+width+(fullPage?'-full':'-viewport')+'.png';await page.screenshot({path:path.join(out,n),fullPage,animations:'disabled'});entry.files.push(n)}
    assert.ok(result.lang===lang&&result.overflow<=1&&result.header&&!result.rail&&result.touch&&result.home===home&&!result.broken.length&&!errors.length,JSON.stringify(entry));
+   if(['mods','apps','neposeda'].includes(kind)){
+    const art=await page.evaluate(k=>{
+     const root=document.querySelector(k==='mods'?'#freeride':k==='apps'?'#neposeda':'.hero');
+     const figure=root.querySelector(k==='mods'?'.continuum-catalog-art':'.continuum-catalog-map');
+     const field=k==='mods'?figure:figure.querySelector('.continuum-map-field');
+     const img=field.querySelector(k==='mods'?'img':'.continuum-map-image');
+     const f=field.getBoundingClientRect(),r=figure.getBoundingClientRect(),i=img.getBoundingClientRect(),p=root.getBoundingClientRect(),copy=root.querySelector('.project-copy,.hero-copy').getBoundingClientRect();
+     const icon=k==='mods'?null:field.querySelector('.continuum-map-icon').getBoundingClientRect();
+     return {figureWidth:r.width,fieldWidth:f.width,imageWidth:i.width,iconWidth:icon?.width??null,projectWidth:p.width,imageFit:getComputedStyle(img).objectFit,relative:getComputedStyle(figure).position==='relative',separated:r.right<=copy.left+1||copy.right<=r.left+1||r.bottom<=copy.top+1||copy.bottom<=r.top+1};
+    },kind);
+    entry.art=art;
+    assert.ok(art.imageWidth>=art.fieldWidth*.97&&art.fieldWidth>=art.figureWidth*.97&&art.figureWidth>=art.projectWidth*(width>760?.36:.9)&&art.imageFit==='contain'&&art.relative&&art.separated&&(kind==='mods'||art.iconWidth/art.fieldWidth>=.18&&art.iconWidth/art.fieldWidth<=.26),JSON.stringify(entry));
+   }
    if(kind==='mods'&&[320,1440].includes(width)){
     const demo=page.locator('[data-feature-explainer]');
     for(const mode of ['long','up','logs']){

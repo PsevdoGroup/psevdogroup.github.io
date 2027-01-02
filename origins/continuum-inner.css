@@ -20,8 +20,8 @@ body.index-studio.continuum-inner .section-intro h1{font-size:clamp(2.35rem,5.3v
 .continuum-inner .ix-location{margin-bottom:12px}
 .continuum-inner .catalog-tabs{margin-bottom:20px}
 body.index-studio.continuum-inner.ix-mod-catalog #published .project-stack{margin-inline:0;padding:0;gap:clamp(24px,4vw,52px)}
-body.index-studio.continuum-inner.ix-mod-catalog #freeride{margin:0;padding:clamp(18px,3vw,38px) 0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,4vw,64px)}
-body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-catalog-art{grid-column:2;grid-row:1;display:grid;align-content:center;aspect-ratio:auto;margin:0;min-height:0;background:none;mask-image:none;-webkit-mask-image:none;border-radius:0;overflow:visible}
+body.index-studio.continuum-inner.ix-mod-catalog #freeride{margin:0;padding:clamp(18px,3vw,38px) 0;display:grid;min-height:0;overflow:visible;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:center;gap:clamp(20px,4vw,64px)}
+body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-catalog-art{position:relative;inset:auto;z-index:auto;grid-column:2;grid-row:1;display:block;align-self:center;aspect-ratio:auto;margin:0;width:100%;height:auto;min-height:0;background:none;mask-image:none;-webkit-mask-image:none;border-radius:0;overflow:visible}
 .continuum-inner #freeride .continuum-catalog-art img{width:100%;height:auto;object-fit:contain}
 .continuum-inner #freeride .continuum-catalog-art::before{display:none}
 .continuum-inner .continuum-catalog-art figcaption,.continuum-inner .continuum-catalog-map figcaption{font-size:.76rem;line-height:1.4;color:var(--muted);text-align:center;margin-top:8px}
@@ -30,16 +30,18 @@ body.index-studio.continuum-inner #freeride .project-copy h3{font-size:clamp(2re
 body.index-studio.continuum-inner.ix-mod-catalog #published .os-feature{margin:0;padding:clamp(24px,4vw,48px) 0;border-top:1px solid var(--line);border-radius:0;gap:clamp(20px,4vw,48px)}
 body.index-studio.continuum-inner.ix-app-catalog #neposeda,body.index-studio.continuum-inner.neposeda-page .hero{margin:0;padding:clamp(18px,3vw,42px) 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 body.index-studio.continuum-inner.ix-app-catalog #neposeda .project-copy{grid-column:1;grid-row:1}
-body.index-studio.continuum-inner .continuum-catalog-map{grid-column:2;grid-row:1;aspect-ratio:auto;min-height:0;height:auto;max-height:none;overflow:visible;margin:0;display:block}
+body.index-studio.continuum-inner .continuum-catalog-map{grid-column:2;grid-row:1;aspect-ratio:auto;min-height:0;width:100%;height:auto;max-height:none;overflow:visible;margin:0;display:block}
 .continuum-inner .continuum-map-field{position:relative;aspect-ratio:760/300;width:100%;isolation:isolate}
-body.index-studio.continuum-inner .continuum-map-field .continuum-map-image{width:100%;max-width:none;height:100%;object-fit:contain;filter:none}
-body.index-studio.continuum-inner .continuum-map-field .continuum-map-icon{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);width:23%;max-width:160px;height:auto;filter:drop-shadow(0 10px 24px #09091050)}
+body.index-studio.continuum-inner .continuum-map-field .continuum-map-image,body.index-studio.continuum-inner.ix-app-catalog #neposeda .continuum-map-field .continuum-map-image{width:100%;max-width:none;height:100%;object-fit:contain;filter:none}
+body.index-studio.continuum-inner .continuum-map-field .continuum-map-icon,body.index-studio.continuum-inner.ix-app-catalog #neposeda .continuum-map-field .continuum-map-icon{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);width:23%;max-width:160px;height:auto;filter:drop-shadow(0 10px 24px #09091050)}
 body.index-studio.continuum-inner.neposeda-page .hero h1{font-size:clamp(2.7rem,6.5vw,7.2rem)}
 body.index-studio.continuum-inner.ix-app-catalog #neposeda h2{font-size:clamp(2.5rem,5vw,5.2rem)}
 body.index-studio.continuum-inner.neposeda-page .ix-adventure-story{padding-block:clamp(28px,4vw,56px)}
 body.index-studio.continuum-inner.ix-about-page .identity-stage{margin-top:0}
 body.index-studio.continuum-inner .ix-colophon{margin-top:18px;padding-block:28px;gap:12px 30px}
 .continuum-inner .ix-colophon::before{background:var(--line)}
+/* Blend the opaque background of the original emblem, without changing its pixels. */
+@media(forced-colors:none){.continuum-inner .ix-identity-art img{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}}
 .continuum-inner .ix-colophon-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 20px}
 .continuum-inner .ix-colophon-links a{border:0;min-height:44px;display:inline-flex;align-items:center;font-size:.85rem;word-break:normal;overflow-wrap:normal}
 .continuum-inner .continuum-compare{margin:0;padding:0 var(--gutter) 18px;font-size:.85rem;color:var(--muted)}
@@ -66,6 +68,7 @@ body.index-studio.continuum-inner .ix-colophon{margin-top:18px;padding-block:28p
  body.index-studio.continuum-inner.ix-mod-catalog #freeride .continuum-catalog-art,body.index-studio.continuum-inner .continuum-catalog-map{grid-column:1;grid-row:1}
  body.index-studio.continuum-inner.ix-mod-catalog #freeride .project-copy,body.index-studio.continuum-inner.ix-app-catalog #neposeda .project-copy,body.index-studio.continuum-inner.neposeda-page .hero-copy{grid-column:1;grid-row:2}
  body.index-studio.continuum-inner.ix-app-catalog #neposeda h2{font-size:clamp(2.4rem,10vw,4.8rem)}
+ body.index-studio.continuum-inner.ix-app-catalog #neposeda .continuum-catalog-map{width:100%;height:auto;max-height:none;min-height:0}
  .continuum-inner .ix-colophon-links{justify-content:flex-start}
  .continuum-inner .ix-colophon-links a:first-child{flex-basis:100%}
 }
