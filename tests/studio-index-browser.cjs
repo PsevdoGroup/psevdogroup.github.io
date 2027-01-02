@@ -62,6 +62,12 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(await page.locator('#project-freeride').isVisible());checks++;
    assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-freeride');checks++;
    assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 24, 26)');checks++;
+   const continuity=await page.evaluate(()=>{
+    const cover=document.querySelector('.ix-masthead'),ex=document.querySelector('.ix-exhibition'),lower=document.querySelector('.ix-lower'),summary=document.querySelector('.ix-news-summary');
+    const coverStyle=getComputedStyle(cover),exStyle=getComputedStyle(ex),r=summary.getBoundingClientRect(),news=summary.closest('.ix-news').getBoundingClientRect();
+    return {tone:getComputedStyle(document.body).getPropertyValue('--ix-scene').trim(),gradient:coverStyle.backgroundImage.includes('gradient'),edge:exStyle.borderTopLeftRadius,fade:getComputedStyle(ex,'::after').backgroundImage.includes('gradient'),divider:getComputedStyle(lower,'::before').display,summary:summary.textContent.trim().length,fit:r.left>=news.left-1&&r.right<=news.right+1&&r.bottom<=news.bottom+1};
+   });
+   assert.ok(continuity.tone==='#10181a'&&continuity.gradient&&continuity.edge==='0px'&&continuity.fade&&continuity.divider==='none'&&continuity.summary>30&&continuity.fit,label+' continuous editorial scene '+JSON.stringify(continuity));checks++;
    assert.equal(await page.locator('[data-project][aria-current=true]').count(),1);checks++;
    const layout=await page.evaluate(()=>{const root=document.documentElement,r=document.querySelector('.ix-rail').getBoundingClientRect(),m=document.querySelector('main').getBoundingClientRect();return {w:root.clientWidth,s:root.scrollWidth,original:document.querySelector('.ix-brand img').getAttribute('src'),old:document.querySelectorAll('.os-hero,.os-chapters,.os-feature').length,rail:getComputedStyle(document.querySelector('.ix-rail')).position,fit:innerWidth>760?r.right<=m.left+1:r.bottom<=m.top+1}});
    assert.ok(layout.s<=layout.w+1&&layout.fit,label+' '+JSON.stringify(layout));checks++;
@@ -176,6 +182,8 @@ const server=http.createServer(async(req,res)=>{try{
    assert.ok(await page.locator('#project-neposeda').isVisible());checks++;
    assert.equal(await page.locator('.ix-exhibition').getAttribute('data-active'),'project-neposeda');checks++;
    assert.equal(await page.locator('.ix-exhibition').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(32, 60, 50)');checks++;
+   assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--ix-scene').trim()),'#203c32');checks++;
+
    assert.ok(await page.locator('#project-neposeda .ix-story .ix-panel-copy').isVisible());checks++;
    const appCover=await page.locator('#project-neposeda .ix-visual-composition').evaluate(e=>{
     const a=e.querySelector('.ix-app-art'),s=e.querySelector('.ix-story'),img=a.querySelector('img');

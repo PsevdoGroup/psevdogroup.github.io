@@ -136,3 +136,44 @@
  .ix-context-track a[aria-current="location"]{color:Highlight;text-decoration:underline}
  .ix-context-track a[aria-current="location"]::before{background:Highlight;box-shadow:none}
 }
+
+/* Index 33 — a continuous exhibition rather than stacked horizontal cards.
+   Only atmosphere changes: the selected project, content and native navigation remain. */
+@media(forced-colors:none){
+ .ix-home{--ix-scene:#10181a;--ix-scene-light:#22332f}
+ .ix-home:has(.ix-exhibition[data-active="project-neposeda"]){--ix-scene:#203c32;--ix-scene-light:#355746}
+ .ix-home .ix-intro.ix-masthead{
+  border-radius:0;border-bottom:0;
+  background:radial-gradient(ellipse at 92% 98%,var(--ix-scene-light),transparent 65%),linear-gradient(180deg,var(--ink) 0%,var(--ink) 40%,var(--ix-scene) 100%);
+ }
+ .ix-home .ix-exhibition{border-radius:0;position:relative;padding-bottom:clamp(24px,3vw,46px)}
+ .ix-home .ix-exhibition::after{
+  content:"";position:absolute;inset:auto 0 0;height:clamp(24px,3vw,46px);
+  background:linear-gradient(180deg,transparent,var(--atmosphere));pointer-events:none
+ }
+ .ix-home .ix-exhibition[data-active="project-neposeda"]{
+  background-image:radial-gradient(ellipse at 30% 52%,#355746 0%,transparent 74%)
+ }
+ .ix-home .ix-lower{padding-top:clamp(20px,3vw,44px)}
+ .ix-home .ix-lower::before{display:none}
+ .ix-home .ix-development h2,.ix-home .ix-news h2{border:0}
+ .ix-home .ix-development h2{padding-bottom:clamp(12px,2vw,24px)}
+ .ix-home .ix-dev-spread{background:radial-gradient(ellipse at 28% 42%,#c866ff09,transparent 55%),radial-gradient(ellipse at 84% 70%,#80ff0007,transparent 42%)}
+ .ix-home .ix-news{
+  margin-top:clamp(28px,4vw,60px);padding-top:clamp(24px,4vw,52px);
+  border-top:0;position:relative;
+  background:radial-gradient(ellipse at 67% 46%,#c866ff0a,transparent 68%)
+ }
+ .ix-home .ix-news::before{
+  content:"";position:absolute;inset:0 12% auto 0;height:1px;
+  background:linear-gradient(90deg,#c866ff80,transparent);pointer-events:none
+ }
+ .ix-home .ix-news-story h3{max-width:23ch}
+ .ix-home .ix-news-summary{font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.6;max-width:52ch;margin:16px 0 0;color:var(--muted)}
+ .ix-home .ix-news-story .ix-section-link{margin-top:8px}
+ .ix-home .ix-colophon{margin-top:clamp(24px,4vw,60px)}
+ @media(max-width:760px){
+  .ix-home .ix-exhibition{padding-bottom:24px}
+  .ix-home .ix-news-summary{margin-top:12px}
+ }
+}
