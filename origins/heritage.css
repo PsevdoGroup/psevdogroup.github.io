@@ -136,3 +136,23 @@ body.heritage{
  .heritage .project-actions a.heritage-download:is(:hover,:focus-visible){color:#acff60}
  .heritage .neposeda .project-actions a.heritage-download:is(:hover,:focus-visible){color:#e1b4ff}
 }
+
+/* Heritage 07 — compact mobile identity and a direct choice between both worlds. */
+.heritage .intro-actions .heritage-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+@media(forced-colors:none){
+ .heritage .intro-actions .heritage-jump{color:#acff60}
+ .heritage .intro-actions .heritage-jump-app{color:#e1b4ff}
+ .heritage .intro-actions .heritage-jump:is(:hover,:focus-visible){color:var(--paper)}
+}
+.heritage .project{scroll-margin-top:16px}
+@media(max-width:480px){
+ .heritage .hero{grid-template-columns:minmax(0,1fr) clamp(56px,17vw,80px);gap:4px 8px;align-items:center;padding:12px}
+ .heritage .hero-copy{display:contents}
+ .heritage .hero h1{grid-area:1/1;font-size:clamp(1.65rem,6.8vw,2.4rem);text-align:left}
+ .heritage .hero h1 .brand-word{justify-content:flex-start}
+ .heritage .hero .emblem{grid-area:1/2}
+ .heritage .emblem img{width:100%;height:auto}
+ .heritage .hero .intro{grid-column:1/-1;margin-top:3px}
+ .heritage .hero-description{grid-column:1/-1;margin-top:3px}
+ .heritage .intro-actions{grid-column:1/-1;justify-content:center;gap:4px 24px;margin-top:0}
+}

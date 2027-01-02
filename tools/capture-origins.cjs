@@ -45,7 +45,10 @@ try{
     }
     assert.ok(layout.logoSrc==='/brand.webp'&&layout.mask&&layout.fit&&layout.artFit&&layout.artSources.join()==='/forest-hero.svg,/origins/continuum-map.svg'&&(width>760?layout.sideBySide:layout.stacked),JSON.stringify(entry));
     if(width>=1440)assert.ok(layout.wordLine&&layout.firstActions.every(y=>y<=900),JSON.stringify(entry));
-    if(width<=375)assert.ok(layout.headingBottom<=650&&layout.firstActions[0]<=920,JSON.stringify(entry));
+    const jumps=await page.locator('.intro-actions .heritage-jump').evaluateAll(nodes=>nodes.map(a=>({href:a.getAttribute('href'),height:a.getBoundingClientRect().height,bottom:a.getBoundingClientRect().bottom})));
+    assert.deepEqual(jumps.map(a=>a.href),['#project-freeride','#project-neposeda']);
+    assert.ok(jumps.every(a=>a.height>=44),JSON.stringify(jumps));
+    if(width<=375)assert.ok(layout.headingBottom<=480&&layout.firstActions[0]<=850&&jumps.every(a=>a.bottom<=480),JSON.stringify(entry));
    }
    if(width===1440){
     const links=await page.locator('a[href^="/"]').evaluateAll(nodes=>[...new Set(nodes.map(a=>a.getAttribute('href')))]);
