@@ -143,3 +143,44 @@
  .continuum .forest-art img,.continuum .emblem img,.continuum .map-art .map{mask-image:none}
  .continuum .product-copy{padding:8px}
 }
+
+/* Continuum 03 — purpose-built panoramic artwork, not a crop of a tall image.
+   The old illustrations remain available on Index and the other concepts. */
+.continuum{--gutter:clamp(20px,5vw,72px)}
+.continuum .projects{max-width:1440px}
+.continuum .project{grid-template-rows:clamp(164px,16vw,206px) auto;min-height:0;padding-top:0;align-items:end}
+.continuum .product-art{min-height:0;height:100%;align-self:stretch}
+.continuum .forest-art img{object-fit:contain;object-position:center;mask-image:none}
+.continuum .map-art{display:grid;place-items:center}
+.continuum .map-plate{position:relative;aspect-ratio:760/300;height:100%;width:auto;max-width:100%;min-width:0}
+.continuum .map-art .map{object-fit:contain;mask-image:none}
+.continuum .map-art .app-icon{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);width:23%;max-width:120px;filter:drop-shadow(0 10px 24px #09091050)}
+.continuum .art-caption{top:4px;bottom:auto;color:var(--muted);font-size:.67rem}
+.continuum .forest-art .art-caption{left:var(--gutter)}
+.continuum .map-art .art-caption{right:var(--gutter)}
+.continuum .product-copy{padding-top:2px;align-self:end}
+.continuum .project h3{font-size:clamp(2.6rem,5vw,5rem)}
+@media(min-width:1025px){
+ .continuum .hero{padding-block:14px;min-height:0}
+ .continuum .hero h1{font-size:clamp(3rem,6.8vw,6.2rem)}
+ .continuum .hero h1 .brand-word{flex-wrap:nowrap}
+ .continuum .hero .intro{font-size:clamp(1.05rem,2vw,1.65rem)}
+ .continuum .emblem img{width:min(100%,260px)}
+ .continuum .project{padding-bottom:22px}
+ .continuum .description{font-size:clamp(.95rem,1.25vw,1.1rem)}
+}
+@media(min-width:761px) and (max-width:1024px){
+ .continuum .project{grid-template-rows:clamp(145px,18vw,185px) auto}
+ .continuum .forest-art .art-caption{left:28px}
+ .continuum .map-art .art-caption{right:28px}
+ .continuum .project h3{font-size:clamp(2.6rem,5vw,4.2rem)}
+}
+@media(max-width:760px){
+ .continuum{--gutter:20px}
+ .continuum .project{grid-template-rows:clamp(145px,39vw,220px) auto;min-height:0}
+ .continuum .map-plate{width:min(100%,500px)}
+ .continuum .art-caption{top:0}
+ .continuum .project h3{font-size:clamp(2.65rem,10vw,4.8rem)}
+}
+@media(max-width:360px){.continuum{--gutter:16px}}
+@media(forced-colors:active){.continuum .art-caption{color:CanvasText}}
