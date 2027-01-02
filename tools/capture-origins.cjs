@@ -72,6 +72,9 @@ try{
    const entry={route,width,result,errors,files:[]};manifest.pages.push(entry);
    if([320,1440].includes(width))for(const fullPage of [false,true]){const n=lang+'-continuum-'+kind+'-'+width+(fullPage?'-full':'-viewport')+'.png';await page.screenshot({path:path.join(out,n),fullPage,animations:'disabled'});entry.files.push(n)}
    assert.ok(result.lang===lang&&result.overflow<=1&&result.header&&!result.rail&&result.touch&&result.home===home&&!result.broken.length&&!errors.length,JSON.stringify(entry));
+   const github=page.locator('.site-header .heritage-github');
+   assert.equal(await github.getAttribute('href'),'https://github.com/PsevdoGroup');
+   assert.ok(await github.evaluate(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=innerWidth}),'GitHub header link must fit and be reachable');
    if(kind==='mods')assert.equal(await page.locator('#freeride .continuum-catalog-art img').getAttribute('src'),'/forest-hero.svg','Catalog and home must use the same forest illustration');
    if(kind==='about')assert.equal(await page.locator('.identity-stage').evaluate(e=>getComputedStyle(e).backgroundImage),'none','About must not restore an opaque background gradient');
    if(kind==='about')assert.equal(await page.locator('.identity-stage').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)','About must blend with the studio background');
@@ -118,6 +121,14 @@ try{
   const home='/origins/'+(lang==='en'?'en/':'')+'continuum/',other='/origins/'+(lang==='en'?'':'en/')+'continuum/',p=await browser.newPage({viewport:{width:375,height:900},reducedMotion:'reduce'});
   const go=async(locator,url)=>{await Promise.all([p.waitForURL(base+url),locator.click()])};
   try{
+   await p.goto(base+home);
+   await go(p.locator('.heritage-jump-app'),home+'#project-neposeda');
+   assert.ok(await p.locator('#project-neposeda:target').isVisible());
+   await p.waitForFunction(()=>document.querySelector('.language a[hreflang]')?.hash==='#project-neposeda');
+   await go(p.locator('.language a[hreflang="'+(lang==='en'?'ru':'en')+'"]'),other+'#project-neposeda');
+   assert.ok(await p.locator('#project-neposeda:target').isVisible());
+   await p.goBack();await p.waitForURL(base+home+'#project-neposeda');
+   assert.ok(await p.locator('#project-neposeda:target').isVisible());
    await p.goto(base+home);
    await go(p.locator('a[data-continuum-feature="freeride-feature-up"]'),home+'mods/#freeride-feature-up');
    await p.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');

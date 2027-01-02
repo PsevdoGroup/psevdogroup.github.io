@@ -156,3 +156,12 @@ body.heritage{
  .heritage .hero-description{grid-column:1/-1;margin-top:3px}
  .heritage .intro-actions{grid-column:1/-1;justify-content:center;gap:4px 24px;margin-top:0}
 }
+
+/* Heritage 08 — a recognisable destination for the two project shortcuts. */
+@media(forced-colors:none){
+ .heritage .map-art .map{opacity:.52}
+ .heritage .freeride:target{border-color:#80ff00;box-shadow:0 0 0 1px #80ff0066,0 8px 36px #80ff0010}
+ .heritage .neposeda:target{border-color:#c866ff;box-shadow:0 0 0 1px #c866ff66,0 8px 36px #c866ff15}
+ .heritage .project-actions .primary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+}
+@media(forced-colors:active){.heritage .project:target{outline:2px solid Highlight;outline-offset:-3px}}
