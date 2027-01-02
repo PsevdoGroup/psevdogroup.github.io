@@ -109,3 +109,35 @@ body.index-studio.continuum-inner.neposeda-page .hero h1{font-family:"Golos Text
  body.index-studio.continuum-inner #freeride .continuum-catalog-art figcaption{margin-top:3px}
 }
 @media(forced-colors:active){body.index-studio.continuum-inner .continuum-product-title small{color:CanvasText}}
+
+/* Heritage 04 — carry the studio identity into existing bilingual interiors.
+   Layout and all interactive selectors remain intact. */
+body.index-studio.continuum-inner{--gutter:clamp(16px,3vw,40px)}
+.continuum-inner .site-header{width:min(1160px,calc(100% - 48px));padding:12px 0;gap:8px 16px}
+.continuum-inner .site-nav{gap:4px;justify-content:center}
+.continuum-inner .site-nav a{font-size:.81rem;font-weight:650;line-height:1.3;padding:7px 9px;border:1px solid transparent;border-radius:8px}
+.continuum-inner .ix-page{width:min(1240px,100%)}
+body.index-studio.continuum-inner .section-intro h1{font-family:"Golos Text",system-ui,sans-serif;font-size:clamp(2rem,4.2vw,3.8rem);font-weight:750;line-height:1.12;letter-spacing:-.045em}
+body.index-studio.continuum-inner .section-intro{padding-bottom:20px;gap:14px}
+@media(forced-colors:none){
+ body.index-studio.continuum-inner{background:radial-gradient(ellipse at 0 0,#301640 0,transparent 33rem),radial-gradient(ellipse at 100% 20%,#1d3213 0,transparent 34rem),#090910}
+ .continuum-inner .site-nav a[aria-current]{background:#80ff0015;border-color:#80ff0060;color:#bbff75;text-decoration:none}
+ .continuum-inner .site-nav a:hover{background:#ffffff0b}
+ body.index-studio.continuum-inner.ix-mod-catalog #published .project-stack{background:radial-gradient(ellipse at 72% 20%,#38234655,transparent 64%)}
+ body.index-studio.continuum-inner.ix-app-catalog #neposeda,body.index-studio.continuum-inner.neposeda-page .hero{background:radial-gradient(ellipse at 72% 45%,#245e3d55,transparent 68%)}
+ body.index-studio.continuum-inner .continuum-map-field .continuum-map-icon{border-radius:22%;mask-image:radial-gradient(ellipse at center,#000 65%,transparent 100%)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .continuum-inner .site-header{grid-template-columns:1fr auto}
+ .continuum-inner .site-nav{grid-row:2;grid-column:1/-1;justify-content:flex-start}
+ .continuum-inner .language{grid-row:1;grid-column:2}
+}
+@media(max-width:760px){
+ body.index-studio.continuum-inner{--gutter:16px}
+ .continuum-inner .site-header{width:calc(100% - 32px);padding:8px 0;gap:2px 8px}
+ .continuum-inner .site-nav{gap:0 4px}
+ .continuum-inner .site-nav a{font-size:.76rem;padding:4px 6px}
+ body.index-studio.continuum-inner .section-intro h1{font-size:clamp(1.9rem,8vw,3.5rem)}
+ body.index-studio.continuum-inner .section-intro{padding-bottom:12px;gap:8px}
+}
+@media(max-width:360px){.continuum-inner .site-header{width:calc(100% - 24px)}}

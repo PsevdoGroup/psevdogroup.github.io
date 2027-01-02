@@ -120,3 +120,9 @@ body.heritage{
  .heritage .map-art .app-icon{mask-image:none}
  .heritage .project-actions .primary:is(:hover,:focus-visible,:active){color:LinkText;background:Canvas}
 }
+
+/* Heritage 04 — override the more specific Continuum application CTA. */
+@media(forced-colors:none){
+ .heritage .neposeda .project-actions .primary{background:transparent;color:#e1b4ff}
+ .heritage .neposeda .project-actions .primary:is(:hover,:focus-visible,:active){background:transparent;color:#f2dfff}
+}
