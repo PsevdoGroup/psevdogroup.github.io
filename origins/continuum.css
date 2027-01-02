@@ -62,7 +62,7 @@
 .continuum .study-list a{grid-template-columns:minmax(72px,110px) minmax(0,1fr);padding-block:8px}
 .continuum .news{border-top:0;padding-top:0}
 .continuum footer nav a:last-child{color:var(--muted)}
-.chooser:has(link[href^="/origins/continuum.css"]) .chooser-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chooser .chooser-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:761px) and (max-width:1024px){
  .continuum .hero{grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);min-height:260px}
  .continuum .hero h1{font-size:clamp(3rem,7.2vw,5.4rem)}
@@ -88,7 +88,7 @@
  .continuum .project h3{font-size:clamp(2.65rem,10vw,4.8rem)}
  .continuum .project-actions{gap:4px 16px}
  .continuum .news{border-top:1px solid var(--rule);padding-top:16px}
- .chooser:has(link[href^="/origins/continuum.css"]) .chooser-list{grid-template-columns:minmax(0,1fr)}
+ .chooser .chooser-list{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:360px){.continuum .project{min-height:370px}.continuum .intro-actions{gap:2px 14px}.continuum .intro-actions a{font-size:.81rem}}
 @media(forced-colors:active){
@@ -98,4 +98,48 @@
  .continuum .product-copy{background:Canvas;padding:8px}
  .continuum .project-type,.continuum .description,.continuum .intro-actions a,.continuum .spread-heading a,.continuum .project-actions a:not(.primary){color:LinkText}
  .continuum .neposeda .project-actions .primary{background:ButtonFace;color:ButtonText}
+}
+
+/* Continuum 02 — first real screenshot correction. The image field ends before
+   the copy begins; the original art remains recognisable without crossing text. */
+@media(forced-colors:none){
+ .continuum .hero::before{background:radial-gradient(ellipse at 16% 43%,var(--hero-violet),transparent 51%)}
+ .continuum .emblem img{mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+}
+.continuum .project{display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:0}
+.continuum .product-art{position:relative;grid-row:1;inset:auto;min-height:0;height:100%;margin-inline:calc(-1 * var(--gutter));width:auto;z-index:auto;isolation:isolate}
+.continuum .freeride .product-art{margin-right:calc(-1 * clamp(20px,3vw,48px))}
+.continuum .neposeda .product-art{margin-left:calc(-1 * clamp(20px,3vw,48px))}
+.continuum .forest-art img{position:absolute;inset:0;object-position:center 34%;mask-image:linear-gradient(90deg,#000 0%,#000 75%,transparent 100%),linear-gradient(180deg,#000 0%,#000 56%,transparent 100%);mask-composite:intersect}
+.continuum .forest-art .art-caption{top:8px}
+.continuum .map-art{min-height:138px}
+.continuum .map-art .map{mask-image:linear-gradient(#000 0%,#000 77%,transparent)}
+.continuum .map-art .app-icon{width:clamp(72px,8vw,116px);transform:translateY(-4%)}
+.continuum .product-copy{grid-row:2;align-self:end;padding-top:8px}
+@media(min-width:1025px){
+ .continuum .hero{min-height:0;padding-block:20px;gap:clamp(16px,3vw,52px)}
+ .continuum .emblem img{width:min(100%,290px)}
+ .continuum .hero .intro{margin-top:12px}
+ .continuum .intro-actions{margin-top:12px}
+ .continuum .spread-heading{padding-block:4px}
+ .continuum .project{min-height:clamp(380px,27vw,465px);padding-top:0;padding-bottom:24px}
+}
+@media(min-width:761px) and (max-width:1024px){
+ .continuum .emblem img{width:min(100%,250px)}
+ .continuum .project{padding-top:0;padding-bottom:22px}
+ .continuum .product-art{margin-inline:-28px}
+ .continuum .freeride .product-art{margin-right:-28px}
+ .continuum .neposeda .product-art{margin-left:-28px}
+}
+@media(max-width:760px){
+ .continuum .hero{padding-block:8px 16px}
+ .continuum .hero .intro-actions{margin-top:4px}
+ .continuum .project{min-height:0;padding-top:0;padding-bottom:28px;grid-template-rows:clamp(150px,38vw,240px) auto}
+ .continuum .product-art,.continuum .freeride .product-art,.continuum .neposeda .product-art{margin-inline:calc(-1 * var(--gutter))}
+ .continuum .forest-art img{mask-image:linear-gradient(#000 0%,#000 60%,transparent);mask-composite:add}
+ .continuum .map-art .app-icon{width:clamp(74px,20vw,120px)}
+}
+@media(forced-colors:active){
+ .continuum .forest-art img,.continuum .emblem img,.continuum .map-art .map{mask-image:none}
+ .continuum .product-copy{padding:8px}
 }
