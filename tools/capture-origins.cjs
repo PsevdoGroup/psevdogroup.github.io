@@ -31,8 +31,15 @@ try{
      return {logoSrc:logo.getAttribute('src'),mask:mask!=='none',sideBySide:ar.right<=br.left+1&&Math.abs(ar.top-br.top)<2,stacked:ar.bottom<=br.top+1,headingBottom:heading.bottom,firstActions:links.map(x=>x.bottom),artFit:[...projects.querySelectorAll('.project')].every(p=>{const art=p.querySelector('.product-art'),copy=p.querySelector('.product-copy'),img=art.querySelector('img');return rect(art).bottom<=rect(copy).top+1&&getComputedStyle(img).objectFit==='contain'&&getComputedStyle(img).maskImage==='none'}),artSources:[...projects.querySelectorAll('.product-art > img,.map-plate > img.map')].map(img=>img.getAttribute('src')),wordLine:Math.abs(rect(hero.querySelector('.brand-word span:first-child')).top-rect(hero.querySelector('.brand-word span:last-child')).top)<2,fit:[...projects.querySelectorAll('.product-copy')].every(e=>{const r=rect(e),p=rect(e.closest('.project'));return r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1})};
     });
     entry.layout=layout;
-    const featureLinks=await page.locator('.project-copy .description a').evaluateAll(nodes=>nodes.map(a=>a.hash));
-    assert.deepEqual(featureLinks,['#freeride-feature-long','#freeride-feature-up','#freeride-feature-logs','#feature-discover','#feature-save','#feature-plan']);
+    const expectedFeatures=['freeride-feature-long','freeride-feature-up','freeride-feature-logs','feature-discover','feature-save','feature-plan'];
+    const featureLinks=await page.evaluate(()=>Array.from(document.querySelectorAll('a[data-continuum-feature]'),a=>({key:a.getAttribute('data-continuum-feature'),href:a.getAttribute('href')})));
+    entry.featureLinks=featureLinks;
+    assert.deepEqual(featureLinks.map(a=>a.key),expectedFeatures,JSON.stringify(entry));
+    for(const key of expectedFeatures){
+     const link=page.locator('a[data-continuum-feature="'+key+'"]');
+     assert.equal(await link.getAttribute('href'),route+(key.startsWith('freeride-')?'mods/':'neposeda/')+'#'+key);
+     assert.ok(await link.isVisible(),key+' not visible');
+    }
     assert.ok(layout.logoSrc==='/brand.webp'&&layout.mask&&layout.fit&&layout.artFit&&layout.artSources.join()==='/origins/continuum-forest.svg,/origins/continuum-map.svg'&&(width>760?layout.sideBySide:layout.stacked),JSON.stringify(entry));
     if(width>=1440)assert.ok(layout.wordLine&&layout.firstActions.every(y=>y<=900),JSON.stringify(entry));
     if(width<=375)assert.ok(layout.headingBottom<=650&&layout.firstActions[0]<=920,JSON.stringify(entry));
@@ -103,12 +110,12 @@ try{
   const go=async(locator,url)=>{await Promise.all([p.waitForURL(base+url),locator.click()])};
   try{
    await p.goto(base+home);
-   await go(p.locator('#project-freeride .description a[href$="#freeride-feature-up"]'),home+'mods/#freeride-feature-up');
+   await go(p.locator('a[data-continuum-feature="freeride-feature-up"]'),home+'mods/#freeride-feature-up');
    await p.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');
    await go(p.locator('.language a[hreflang="'+(lang==='en'?'ru':'en')+'"]'),other+'mods/#freeride-feature-up');
    await p.waitForFunction(()=>document.querySelector('[data-feature-explainer]').dataset.mode==='up');
    await go(p.locator('.brand'),other);
-   await go(p.locator('#project-neposeda .description a[href$="#feature-plan"]'),other+'neposeda/#feature-plan');
+   await go(p.locator('a[data-continuum-feature="feature-plan"]'),other+'neposeda/#feature-plan');
    assert.ok(await p.locator('#feature-plan:target').isVisible());
    await go(p.locator('.hero .actions a[href$="#support-neposeda"]'),other+'about/#support-neposeda');
    await go(p.locator('#support-neposeda a[href="'+other+'neposeda/"]'),other+'neposeda/');
